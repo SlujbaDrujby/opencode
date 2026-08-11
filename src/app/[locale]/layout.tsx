@@ -11,8 +11,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { isRtl } from "@/i18n/routing";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { SideNav } from "@/components/SideNav";
 import "../globals.css";
 
 const notoSans = Noto_Sans({
@@ -83,11 +82,12 @@ export default async function LocaleLayout({
       dir={isRtl[locale as keyof typeof isRtl] ? "rtl" : "ltr"}
       className={`${notoSans.variable} ${notoSansArabic.variable} ${notoSansEthiopic.variable} ${notoSansGeorgian.variable} ${notoSansArmenian.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="h-full overflow-hidden">
         <NextIntlClientProvider messages={messages} locale={locale}>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <div className="flex h-full">
+            <SideNav />
+            <main className="min-w-0 flex-1">{children}</main>
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>

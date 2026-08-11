@@ -33,5 +33,20 @@
   "footer": {
     "disclaimer": "Este sitio es una herramienta informativa y no sustituye el asesoramiento legal.",
     "rights": "Derechos del niño y de las familias — Maine-et-Loire"
+  },
+  "docs": {
+    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
+    "empty": "Aucun document publié pour le moment.",
+    "effective": "En vigueur depuis le",
+    "single": {
+      "collapsed": "replié…",
+      "effective": "En vigueur depuis le",
+      "downloadPdf": "Télécharger le PDF original",
+      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
+      "searchPlaceholder": "Rechercher dans le texte…",
+      "results": "{count} résultat(s)",
+      "toc": "Sommaire",
+      "updated": "Mis à jour"
+    }
   }
 }

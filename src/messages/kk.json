@@ -33,5 +33,20 @@
   "footer": {
     "disclaimer": "Бұл сайт — ақпараттық құрал, заңгерлік кеңес бермейді.",
     "rights": "Балалар мен отбасылардың құқықтары — Maine-et-Loire"
+  },
+  "docs": {
+    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
+    "empty": "Aucun document publié pour le moment.",
+    "effective": "En vigueur depuis le",
+    "single": {
+      "collapsed": "replié…",
+      "effective": "En vigueur depuis le",
+      "downloadPdf": "Télécharger le PDF original",
+      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
+      "searchPlaceholder": "Rechercher dans le texte…",
+      "results": "{count} résultat(s)",
+      "toc": "Sommaire",
+      "updated": "Mis à jour"
+    }
   }
 }

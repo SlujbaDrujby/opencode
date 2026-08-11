@@ -33,5 +33,20 @@
   "footer": {
     "disclaimer": "This website is an information tool and does not replace legal advice.",
     "rights": "Rights of children and families — Maine-et-Loire"
+  },
+  "docs": {
+    "subtitle": "Document database of département 49: regulations, laws, conventions.",
+    "empty": "No published documents yet.",
+    "effective": "In force since",
+    "single": {
+      "collapsed": "collapsed…",
+      "effective": "In force since",
+      "downloadPdf": "Download original PDF",
+      "translationNote": "Original version. Translations have no legal value.",
+      "searchPlaceholder": "Search in the text…",
+      "results": "{count} result(s)",
+      "toc": "Table of contents",
+      "updated": "Updated"
+    }
   }
 }

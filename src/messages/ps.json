@@ -33,5 +33,20 @@
   "footer": {
     "disclaimer": "دا ویب پاڼه د معلوماتو وسیله ده او د حقوقي مشورې ځای نه نیسي.",
     "rights": "د ماشومانو او کورنیو حقونه — Maine-et-Loire"
+  },
+  "docs": {
+    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
+    "empty": "Aucun document publié pour le moment.",
+    "effective": "En vigueur depuis le",
+    "single": {
+      "collapsed": "replié…",
+      "effective": "En vigueur depuis le",
+      "downloadPdf": "Télécharger le PDF original",
+      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
+      "searchPlaceholder": "Rechercher dans le texte…",
+      "results": "{count} résultat(s)",
+      "toc": "Sommaire",
+      "updated": "Mis à jour"
+    }
   }
 }
