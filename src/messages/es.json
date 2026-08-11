@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Derechos del niño y de las familias — Maine-et-Loire",
+    "description": "Todo sobre los derechos del niño y de las familias en Francia. Ayudas previstas por la ley, documentos oficiales, formularios de solicitud de ayuda para el MDS."
+  },
+  "nav": {
+    "home": "Inicio",
+    "docs": "Documentos",
+    "forms": "Formularios",
+    "assistant": "Asistente jurídico",
+    "forum": "Foro",
+    "account": "Mi cuenta"
+  },
+  "hero": {
+    "badge": "Maine-et-Loire · Francia",
+    "title": "Todo sobre los derechos del ser humano, del niño y de las familias",
+    "subtitle": "Descubre qué ayuda prevé la ley francesa para tu situación",
+    "ctaAssistant": "Verificar mi situación",
+    "ctaDocs": "Ver documentos",
+    "ctaForms": "Rellenar solicitud"
+  },
+  "changelog": {
+    "title": "Documentos legislativos modificados recientemente",
+    "empty": "Aún no hay cambios",
+    "seeAll": "Todos los documentos"
+  },
+  "emergency": {
+    "title": "Ayuda de urgencia",
+    "phone119": "119 — menores en peligro",
+    "phone3919": "3919 — ayuda a mujeres",
+    "phone15": "15 — emergencias"
+  },
+  "footer": {
+    "disclaimer": "Este sitio es una herramienta informativa y no sustituye el asesoramiento legal.",
+    "rights": "Derechos del niño y de las familias — Maine-et-Loire"
+  }
+}

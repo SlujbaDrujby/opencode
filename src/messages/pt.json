@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Direitos da criança e das famílias — Maine-et-Loire",
+    "description": "Tudo sobre os direitos da criança e das famílias em França. Apoios previstos na lei, documentos oficiais, formulários de pedido de ajuda para o MDS."
+  },
+  "nav": {
+    "home": "Início",
+    "docs": "Documentos",
+    "forms": "Formulários",
+    "assistant": "Assistente jurídico",
+    "forum": "Fórum",
+    "account": "Minha conta"
+  },
+  "hero": {
+    "badge": "Maine-et-Loire · França",
+    "title": "Tudo sobre os direitos humanos, da criança e das famílias",
+    "subtitle": "Descubra que ajuda está prevista na lei francesa para a sua situação",
+    "ctaAssistant": "Verificar a minha situação",
+    "ctaDocs": "Ver documentos",
+    "ctaForms": "Preencher pedido"
+  },
+  "changelog": {
+    "title": "Documentos legislativos alterados recentemente",
+    "empty": "Sem alterações por enquanto",
+    "seeAll": "Todos os documentos"
+  },
+  "emergency": {
+    "title": "Ajuda de emergência",
+    "phone119": "119 — crianças em perigo",
+    "phone3919": "3919 — ajuda a mulheres",
+    "phone15": "15 — urgências"
+  },
+  "footer": {
+    "disclaimer": "Este site é uma ferramenta informativa e não substitui aconselhamento jurídico.",
+    "rights": "Direitos da criança e das famílias — Maine-et-Loire"
+  }
+}

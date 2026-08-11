@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Droits de l'enfant et des familles — Maine-et-Loire",
+    "description": "Tout sur les droits de l'enfant et des familles en France. Aides prévues par la loi, documents officiels, formulaires de demande d'aide pour le MDS."
+  },
+  "nav": {
+    "home": "Accueil",
+    "docs": "Documents",
+    "forms": "Formulaires",
+    "assistant": "Assistant juridique",
+    "forum": "Forum",
+    "account": "Mon compte"
+  },
+  "hero": {
+    "badge": "Maine-et-Loire · France",
+    "title": "Tout sur les droits de l'homme, de l'enfant et des familles",
+    "subtitle": "Découvrez quelle aide est prévue par la loi française pour votre situation",
+    "ctaAssistant": "Vérifier ma situation",
+    "ctaDocs": "Consulter les documents",
+    "ctaForms": "Remplir une demande"
+  },
+  "changelog": {
+    "title": "Documents législatifs récemment modifiés",
+    "empty": "Aucune modification pour le moment",
+    "seeAll": "Tous les documents"
+  },
+  "emergency": {
+    "title": "Aide d'urgence",
+    "phone119": "119 — Enfance en danger",
+    "phone3919": "3919 — Violences femmes",
+    "phone15": "15 — SAMU"
+  },
+  "footer": {
+    "disclaimer": "Ce site est un outil d'information. Il ne remplace pas une consultation juridique.",
+    "rights": "Droits de l'enfant et des familles — Maine-et-Loire"
+  }
+}

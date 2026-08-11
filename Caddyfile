@@ -1,0 +1,7 @@
+enfance-famille.site {
+	encode zstd gzip
+
+	handle {
+		reverse_proxy app:3000
+	}
+}

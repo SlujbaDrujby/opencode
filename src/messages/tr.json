@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Çocuk ve aile hakları — Maine-et-Loire",
+    "description": "Fransa'da çocuk ve aile hakları hakkında her şey. Yasaların öngördüğü yardımlar, resmi belgeler, MDS'ye sunulacak yardım başvuru formları."
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "docs": "Belgeler",
+    "forms": "Formlar",
+    "assistant": "Hukuk Danışmanı",
+    "forum": "Forum",
+    "account": "Hesabım"
+  },
+  "hero": {
+    "badge": "Maine-et-Loire · Fransa",
+    "title": "İnsan, çocuk ve aile hakları hakkında her şey",
+    "subtitle": "Fransız yasalarının senin durumun için ne gibi yardımlar öngördüğünü öğren",
+    "ctaAssistant": "Durumumu kontrol et",
+    "ctaDocs": "Belgeleri incele",
+    "ctaForms": "Başvuru doldur"
+  },
+  "changelog": {
+    "title": "Son değiştirilen yasal belgeler",
+    "empty": "Henüz değişiklik yok",
+    "seeAll": "Tüm belgeler"
+  },
+  "emergency": {
+    "title": "Acil yardım",
+    "phone119": "119 — risk altındaki çocuklar",
+    "phone3919": "3919 — kadınlara destek",
+    "phone15": "15 — ambulans"
+  },
+  "footer": {
+    "disclaimer": "Bu site bilgilendirme amaçlıdır; hukuki danışmanlık yerine geçmez.",
+    "rights": "Çocuk ve aile hakları — Maine-et-Loire"
+  }
+}
