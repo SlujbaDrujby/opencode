@@ -16,19 +16,33 @@ export default async function DocsPage({
   const t = await getTranslations("nav");
   const docsT = await getTranslations("docs");
 
-  const docs = await db
-    .select({
-      id: documents.id,
-      slug: documents.slug,
-      title: documents.title,
-      authority: documents.authority,
-      type: documents.type,
-      effectiveDate: documents.effective_date,
-      updatedAt: documents.updated_at,
-    })
-    .from(documents)
-    .where(eq(documents.status, "published"))
-    .orderBy(desc(documents.updated_at));
+  let docs: Array<{
+    id: string;
+    slug: string;
+    title: string;
+    authority: string;
+    type: string;
+    effectiveDate: Date | null;
+    updatedAt: Date;
+  }> = [];
+
+  try {
+    docs = await db
+      .select({
+        id: documents.id,
+        slug: documents.slug,
+        title: documents.title,
+        authority: documents.authority,
+        type: documents.type,
+        effectiveDate: documents.effective_date,
+        updatedAt: documents.updated_at,
+      })
+      .from(documents)
+      .where(eq(documents.status, "published"))
+      .orderBy(desc(documents.updated_at));
+  } catch {
+    // Database not available
+  }
 
   return (
     <div className="mx-auto h-full max-w-4xl overflow-y-auto px-6 py-10">

@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "Tümünü aç",
+      "collapseAll": "Tümünü kapat"
     }
+  },
+  "cine": {
+    "kicker": "Oyuncular",
+    "title": "Bu yönetmeliği kim yönetiyor?",
+    "subtitle": "Yönetmeliği yazan, kabul eden ve uygulayan kurumlar.",
+    "credits": "Katılımlarıyla"
+  },
+  "toy": {
+    "hint": "Balona tıkla!",
+    "thanks": "Aferin!"
   }
 }

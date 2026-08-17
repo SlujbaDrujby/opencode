@@ -1,7 +1,16 @@
-enfance-famille.site {
+:80 {
 	encode zstd gzip
 
 	handle {
 		reverse_proxy app:3000
 	}
 }
+
+# enfance-famille.site — раскомментировать после настройки DNS (A-запись -> 158.178.205.193)
+# enfance-famille.site {
+# 	encode zstd gzip
+#
+# 	handle {
+# 		reverse_proxy app:3000
+# 	}
+# }

@@ -18,23 +18,24 @@ services:
         condition: service_started
     networks: [internal]
 
-  worker:
-    build:
-      context: .
-      dockerfile: Dockerfile.worker
-    restart: unless-stopped
-    env_file: .env
-    environment:
-      - DATABASE_URL=postgres://ef:${POSTGRES_PASSWORD}@postgres:5432/enfance_famille
-      - REDIS_URL=redis://redis:6379
-      - MEILISEARCH_URL=http://meilisearch:7700
-      - MINIO_ENDPOINT=minio
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_started
-    networks: [internal]
+  # worker: заглушка — src/workers/index.mjs отсутствует в проекте, включить после появления кода
+  # worker:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.worker
+  #   restart: unless-stopped
+  #   env_file: .env
+  #   environment:
+  #     - DATABASE_URL=postgres://ef:${POSTGRES_PASSWORD}@postgres:5432/enfance_famille
+  #     - REDIS_URL=redis://redis:6379
+  #     - MEILISEARCH_URL=http://meilisearch:7700
+  #     - MINIO_ENDPOINT=minio
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_started
+  #   networks: [internal]
 
   postgres:
     image: pgvector/pgvector:pg16

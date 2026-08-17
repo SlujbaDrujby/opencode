@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "Բացել բոլորը",
+      "collapseAll": "Փակել բոլորը"
     }
+  },
+  "cine": {
+    "kicker": "Դերակատարներ",
+    "title": "Ո՞վ է ղեկավարում այս կանոնակարգը",
+    "subtitle": "Ինստիտուտները, որոնք գրում, ընդունում և իրականացնում են այս կանոնակարգը:",
+    "credits": "Մասնակցությամբ"
+  },
+  "toy": {
+    "hint": "Սեղմի՛ր փուչիկին!",
+    "thanks": "Ապրե՛ս!"
   }
 }

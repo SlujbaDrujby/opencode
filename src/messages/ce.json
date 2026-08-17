@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "Дерриге схьадала",
+      "collapseAll": "Дерриге дӀало"
     }
+  },
+  "cine": {
+    "kicker": "Ролаш",
+    "title": "ХӀара регламент ларна юхь чохь бу?",
+    "subtitle": "ХӀокху регламент йаздеш, тӀеэцийнарг а, кхочушдеш а йолу институташ.",
+    "credits": "Дакъа лацарца"
+  },
+  "toy": {
+    "hint": "Пенах тӀехьа таӀа!",
+    "thanks": "Хьоме!"
   }
 }

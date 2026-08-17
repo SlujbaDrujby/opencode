@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "Expandir tudo",
+      "collapseAll": "Recolher tudo"
     }
+  },
+  "cine": {
+    "kicker": "O Elenco",
+    "title": "Quem governa este regulamento?",
+    "subtitle": "As instituições que redigem, aprovam e aplicam o regulamento departamental.",
+    "credits": "Com a participação de"
+  },
+  "toy": {
+    "hint": "Toque na bolha!",
+    "thanks": "Muito bem!"
   }
 }

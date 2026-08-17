@@ -1,14 +1,4 @@
-DGA PVS- Direction enfance famille
-Règlement départemental
-Enfance-Famille 2025
-Approuvé par délibération n° 2025_06_CD_0078
-du Conseil départemental, le 25 juin 2025.
-Le suivi, l’accompagnement et le contrôle des obligations professionnelles des assistants maternels et familiaux .. 28
-L'aide à la famille par l’intervention d’une technicienne de l’intervention sociale et familiale ou d’une aide-
-Les indemnités destinées aux mineurs et majeurs de moins de 21 ans accueillis chez un assistant familial, chez un
-La prise en charge des frais liés à certaines dépenses quotidiennes du jeune confié à l’Aide sociale à l’Enfance .. 56
-L’accompagnement des femmes qui souhaitent accoucher dans le secret ou remettre leur enfant au service
-Préambule
+## Préambule
 Le Département de Maine-et-Loire s'est doté d'un règlement départemental enfance famille depuis
 plusieurs années.
 Les réformes législatives et les évolutions de pratiques professionnelles sont intégrées régulièrement
@@ -23,8 +13,6 @@ conditions et montants.
 Le règlement départemental et l’ensemble des documents d’information relatifs à la prévention et
 protection de l’enfance en Maine-et-Loire sont disponibles sur le site internet du CD49.
 https://www.maine-et-loire.fr/
-
-**Références :** Plan
 
 ## I- PRINCIPES GENERAUX
 ### A- COMPÉTENCE ET ORGANISATION

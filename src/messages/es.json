@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "Desplegar todo",
+      "collapseAll": "Plegar todo"
     }
+  },
+  "cine": {
+    "kicker": "El Reparto",
+    "title": "¿Quién gobierna este reglamento?",
+    "subtitle": "Las instituciones que redactan, aprueban y aplican el reglamento departamental.",
+    "credits": "Con la participación de"
+  },
+  "toy": {
+    "hint": "¡Toca la burbuja!",
+    "thanks": "¡Bien hecho!"
   }
 }

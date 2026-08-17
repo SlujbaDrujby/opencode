@@ -12,18 +12,30 @@ const eventLabels: Record<string, { text: string; cls: string }> = {
 export async function ChangelogPanel() {
   const t = await getTranslations("changelog");
 
-  const rows = await db
-    .select({
-      slug: documents.slug,
-      title: documents.title,
-      authority: documents.authority,
-      event: changelog.event,
-      createdAt: changelog.created_at,
-    })
-    .from(changelog)
-    .innerJoin(documents, eq(changelog.document_id, documents.id))
-    .orderBy(desc(changelog.created_at))
-    .limit(10);
+  let rows: Array<{
+    slug: string;
+    title: string;
+    authority: string | null;
+    event: string;
+    createdAt: Date;
+  }> = [];
+
+  try {
+    rows = await db
+      .select({
+        slug: documents.slug,
+        title: documents.title,
+        authority: documents.authority,
+        event: changelog.event,
+        createdAt: changelog.created_at,
+      })
+      .from(changelog)
+      .innerJoin(documents, eq(changelog.document_id, documents.id))
+      .orderBy(desc(changelog.created_at))
+      .limit(10);
+  } catch {
+    // Database not available
+  }
 
   return (
     <div className="space-y-4 p-4">

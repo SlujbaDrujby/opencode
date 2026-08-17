@@ -78,13 +78,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 1. **Скаффолд**: Next.js 16.3, React 19.2, Tailwind 4, TS strict, ESLint, Turbopack, `output: standalone`
 2. **i18n**: next-intl 4, маршрутизация `/[locale]/`, middleware→proxy (`src/proxy.ts`), RTL для ar/fa/ps, 16 файлов сообщений
-3. **Главная** (`src/app/[locale]/page.tsx`): hero с градиентом + 3D-сцена (парящие книги законов, щит, тор, частицы, параллакс за мышью) + лента изменений (`src/components/Changelog.tsx`, данные статические в `src/lib/changelog.ts`)
+3. **Главная** (`src/app/[locale]/page.tsx`): **кинематографичная заставка** (CinematicIntro: 5 «студий»-госструктур по 3 сек каждая + голливудский титул «Règlement départemental Enfance-Famille 2025» с золотым градиентом) → hero с градиентом + 3D-сцена (парящие книги законов, щит, тор, частицы, параллакс за мышью) → секция **Cast** «В ролях» (вся иерархия: 5 актов, 21 участник, эмблемы) → **полный регламент** через `DocShell`
 4. **3D**: `src/components/three/HeroScene.tsx` (R3F 9 + drei 10), `HeroSceneClient.tsx` — клиентская обёртка (в Server Component `ssr:false` запрещён в Next 16!)
-5. **Docker**: `docker-compose.yml` (app, worker, postgres+pgvector, redis, meilisearch, minio, createbuckets, caddy), `Dockerfile`, `Dockerfile.worker`, `Caddyfile`
-6. **Документация**: `PLAN.md` (роадмап по фазам), `ARCHITECTURE.md` (полная архитектура)
-7. **Бэкап**: `scripts/backup.sh` (rsync-снапшоты на HDD `/media/cyberdj/HDD_1/backup/ef-site/`, ротация 30, шифрованный pg_dump)
-8. **Миграция сессий**: `scripts/migrate-session.sh` — см. ниже
-9. Git-репозиторий с одним коммитом «Каркас: ...» (пользователь сам решает когда коммитить)
+5. **Документы**: сайт = одна страница. Регламент читается напрямую из `data/documents/dep49-rdef-2025.md` (fs, без БД!), PDF оригинала скачан в `public/documents/DEP49_202507_RDEF.pdf` (ссылка в DocShell). `DocShell.tsx` (`src/components/doc/`) — спойлеры по уровням вложенности (цветное кодирование уровней 2-6), оглавление, поиск по тексту, «Скачать PDF»
+6. **Docker**: `docker-compose.yml` (app, worker, postgres+pgvector, redis, meilisearch, minio, createbuckets, caddy), `Dockerfile`, `Dockerfile.worker`, `Caddyfile`
+7. **Документация**: `PLAN.md` (роадмап по фазам), `ARCHITECTURE.md` (полная архитектура)
+8. **Бэкап**: `scripts/backup.sh` (rsync-снапшоты на HDD `/media/cyberdj/HDD_1/backup/ef-site/`, ротация 30, шифрованный pg_dump)
+9. **Миграция сессий**: `scripts/migrate-session.sh` — см. ниже
+10. Git-репозиторий (пользователь сам решает когда коммитить)
+11. **Кинематографичная заставка + иерархия власти**: `src/components/cine/` — `CinematicIntro.tsx` (клиентский оверлей, 5 студий × 3 сек + титул 5.2 сек, пропуск кликом/Esc/кнопкой, уважает prefers-reduced-motion), `Cast.tsx` (серверная секция со всей иерархией), `Emblem.tsx` (21 SVG-эмблема в золотом стиле кинокомпаний). Данные: `src/lib/power-hierarchy.ts` (`POWER_HIERARCHY`, `INTRO_STUDIOS`, `DOC_TITLE/YEAR/SUB`). Анимации: `cine-*` keyframes в `globals.css`. i18n: ключи `cine.*` в 16 messages.
+
+## Что убрано по требованию пользователя (август 2026)
+
+- **Все демо-кнопки**: nav-ссылки на несуществующие страницы (docs/forms/assistant/forum/account) убраны из Header/Footer, `SideNav` отключён в layout, CTA-кнопки hero удалены, `SidePanel`/`ChangelogPanel` больше не используются
+- Layout теперь: Header (лого + переключатель языка) сверху, контент ниже. Роуты `/docs` и `/api/doc/[slug]/pdf` остались в коде (БД-зависимые), но ссылок на них в UI нет
 
 ## ⚠️ ВАЖНЫЕ ФАКТЫ О СРЕДЕ (читать обязательно!)
 
@@ -99,6 +106,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 0. Каркас — ✅ сделано
 1. i18n + главная — ✅ сделано
+1b. Кинозаставка + иерархия власти (Cast) — ✅ сделано (идея: «постеры» на фото в киностиле — след. шаг)
 2. База документов: загрузка PDF регламента (FR), просмотр, версии, проверка источников, поиск
 3. Переводы: AI-пайплайн + статусы вычитки, 16 языков
 4. Формы → PDF (pdf-lib в браузере, данные не покидают клиент) — для MDS
@@ -107,7 +115,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 7. LLM-юрист (RAG, цитаты, контроль источников)
 8. Другие регионы, PWA, приложение
 
-**Следующий логичный шаг**: фаза 2 — модель `documents` (Drizzle), поднять Docker-стек, Meilisearch, загрузка PDF.
+**Следующий логичный шаг**: фаза 2 — модель `documents` (Drizzle), поднять Docker-стек, Meilisearch, загрузка PDF. Пока сайт работает как одна страница без БД (регламент с диска).
 
 ## Стиль общения с пользователем
 

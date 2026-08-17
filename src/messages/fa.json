@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "باز کردن همه",
+      "collapseAll": "جمع کردن همه"
     }
+  },
+  "cine": {
+    "kicker": "بازیگران",
+    "title": "چه کسی پشت این آیین‌نامه است؟",
+    "subtitle": "نهادهایی که این آیین‌نامه را می‌نویسند، تصویب و اجرا می‌کنند.",
+    "credits": "با مشارکت"
+  },
+  "toy": {
+    "hint": "روی حباب کلیک کن!",
+    "thanks": "آفرین!"
   }
 }

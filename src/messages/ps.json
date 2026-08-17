@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "ټول پراخول",
+      "collapseAll": "ټول تړل"
     }
+  },
+  "cine": {
+    "kicker": "لوبغاړي",
+    "title": "د دې مقرراتو تر شا څوک دی؟",
+    "subtitle": "هغه ادارې چې دا مقررات لیکي، تصویب او پلي کوي.",
+    "credits": "د ګډون سره"
+  },
+  "toy": {
+    "hint": "پر بلبل کلیک وکړئ!",
+    "thanks": "ښه کار!"
   }
 }

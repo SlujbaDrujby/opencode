@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { Components } from "react-markdown";
 import { useTranslations } from "next-intl";
 import type { DocNode } from "@/lib/doc-tree";
 import { walk } from "@/lib/doc-tree";
@@ -12,6 +13,81 @@ export type DocData = {
   authority: string;
   effectiveDate: string | null;
   updatedAt: string;
+};
+
+const LEVEL_ACCENT: Record<number, { bar: string; chip: string; guide: string }> = {
+  2: {
+    bar: "border-sky-400 dark:border-sky-500",
+    chip: "bg-sky-100 text-sky-700 dark:bg-sky-900/60 dark:text-sky-300",
+    guide: "border-sky-200 dark:border-sky-800",
+  },
+  3: {
+    bar: "border-indigo-400 dark:border-indigo-500",
+    chip: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300",
+    guide: "border-indigo-200 dark:border-indigo-800",
+  },
+  4: {
+    bar: "border-violet-400 dark:border-violet-500",
+    chip: "bg-violet-100 text-violet-700 dark:bg-violet-900/60 dark:text-violet-300",
+    guide: "border-violet-200 dark:border-violet-800",
+  },
+  5: {
+    bar: "border-fuchsia-400 dark:border-fuchsia-500",
+    chip: "bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-900/60 dark:text-fuchsia-300",
+    guide: "border-fuchsia-200 dark:border-fuchsia-800",
+  },
+  6: {
+    bar: "border-amber-400 dark:border-amber-500",
+    chip: "bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300",
+    guide: "border-amber-200 dark:border-amber-800",
+  },
+};
+
+const LEVEL_INDENT: Record<number, string> = {
+  2: "ms-0",
+  3: "ms-3",
+  4: "ms-6",
+  5: "ms-9",
+  6: "ms-12",
+};
+
+const mdComponents: Components = {
+  a: ({ href, children }) => {
+    const external = href?.startsWith("http");
+    return (
+      <a
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noreferrer" : undefined}
+        className="rounded bg-sky-100/80 px-0.5 font-medium text-sky-700 underline decoration-sky-300 underline-offset-2 transition-colors hover:bg-sky-200/70 hover:text-sky-900 dark:bg-sky-900/40 dark:text-sky-300 dark:decoration-sky-700 dark:hover:bg-sky-900/70 dark:hover:text-sky-200"
+      >
+        {children}
+      </a>
+    );
+  },
+  p: ({ children }) => <p className="my-2.5 leading-relaxed">{children}</p>,
+  strong: ({ children }) => (
+    <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
+      {children}
+    </strong>
+  ),
+  ul: ({ children }) => (
+    <ul className="my-2.5 list-disc space-y-1.5 ps-6 marker:text-sky-500">
+      {children}
+    </ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="my-2.5 list-decimal space-y-1.5 ps-6 marker:text-sky-500">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+  blockquote: ({ children }) => (
+    <blockquote className="my-3 rounded-r-lg border-s-2 border-amber-400 bg-amber-50/70 px-4 py-2 text-zinc-700 dark:border-amber-500 dark:bg-amber-950/30 dark:text-zinc-300">
+      {children}
+    </blockquote>
+  ),
+  hr: () => <hr className="my-4 border-zinc-200 dark:border-zinc-800" />,
 };
 
 export function DocShell({
@@ -41,14 +117,18 @@ export function DocShell({
     });
   }, []);
 
+  const expandAll = useCallback(() => setCollapsed(new Set()), []);
+
+  const collapseAll = useCallback(() => {
+    setCollapsed(new Set(all.map((n) => n.id)));
+  }, [all]);
+
   const expandPath = useCallback((id: string) => {
     setCollapsed((prev) => {
       const next = new Set(prev);
-      const map = new Map<string, DocNode>();
       const parents: string[] = [];
       const find = (nodes: DocNode[]): boolean => {
         for (const n of nodes) {
-          map.set(n.id, n);
           if (n.id === id) return true;
           if (find(n.children)) {
             parents.push(n.id);
@@ -104,16 +184,18 @@ export function DocShell({
 
   const renderNode = (node: DocNode) => {
     const isCollapsed = collapsed.has(node.id);
+    const accent = LEVEL_ACCENT[node.level] ?? LEVEL_ACCENT[6];
+    const indent = LEVEL_INDENT[node.level] ?? "ms-12";
     return (
-      <section key={node.id} id={node.id} data-section className="scroll-mt-2">
+      <section key={node.id} id={node.id} data-section className={`scroll-mt-2 ${indent}`}>
         <button
           type="button"
           onClick={() => toggle(node.id)}
-          className="sticky top-0 z-10 flex w-full items-center gap-2 border-b border-zinc-200 bg-white/95 px-1 py-2.5 text-start backdrop-blur transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950/95 dark:hover:bg-zinc-900"
+          className={`flex w-full items-center gap-2 border-s-4 border-b border-zinc-100 bg-white/95 px-1 py-2.5 text-start backdrop-blur transition-colors hover:bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-950/95 dark:hover:bg-zinc-900 ${accent.bar}`}
         >
           <span
-            className={`shrink-0 text-xs text-zinc-400 transition-transform ${
-              isCollapsed ? "" : "rotate-90"
+            className={`shrink-0 text-xs transition-transform ${
+              isCollapsed ? "text-zinc-400" : "rotate-90"
             }`}
             aria-hidden
           >
@@ -130,14 +212,22 @@ export function DocShell({
           >
             {node.title}
           </span>
-          {isCollapsed && <span className="text-xs text-zinc-400">{t("collapsed")}</span>}
+          {isCollapsed && (
+            <span
+              className={`ms-auto shrink-0 rounded-full px-2 py-0.5 text-xs ${accent.chip}`}
+            >
+              {t("collapsed")}
+            </span>
+          )}
         </button>
 
         {!isCollapsed && (
-          <div className="py-3">
+          <div className={`border-s-2 py-3 ps-4 ${accent.guide}`}>
             {node.content && (
-              <div className="prose prose-zinc dark:prose-invert max-w-none text-[15px] leading-relaxed">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{node.content}</ReactMarkdown>
+              <div className="prose prose-zinc dark:prose-invert max-w-none text-[15px]">
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+                  {node.content}
+                </ReactMarkdown>
               </div>
             )}
             {node.children.map(renderNode)}
@@ -146,6 +236,33 @@ export function DocShell({
       </section>
     );
   };
+
+  const renderToc = (nodes: DocNode[], depth: number) => (
+    <div className={depth > 0 ? "ms-2 border-s border-zinc-200 ps-2 dark:border-zinc-800" : undefined}>
+      {nodes.map((n) => (
+        <div key={n.id}>
+          <button
+            type="button"
+            onClick={() => goTo(n.id)}
+            className={`flex w-full items-center gap-2 truncate rounded-md px-2 py-1.5 text-start text-sm transition-colors ${
+              active === n.id
+                ? "bg-sky-50 font-medium text-sky-700 dark:bg-sky-950 dark:text-sky-300"
+                : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            }`}
+          >
+            <span
+              className={`size-2 shrink-0 rounded-full ${
+                LEVEL_ACCENT[n.level]?.bar.split(" ")[0]
+              }`}
+              aria-hidden
+            />
+            <span className="truncate">{n.title}</span>
+          </button>
+          {n.children.length > 0 && renderToc(n.children, depth + 1)}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div className="grid h-full grid-cols-[minmax(0,1fr)_auto]">
@@ -163,13 +280,31 @@ export function DocShell({
               <a href={pdfUrl} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline dark:text-sky-400">
                 {t("downloadPdf")} (PDF)
               </a>
+              <span className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={expandAll}
+                  className="rounded-md border border-zinc-300 px-2.5 py-0.5 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                >
+                  {t("expandAll")}
+                </button>
+                <button
+                  type="button"
+                  onClick={collapseAll}
+                  className="rounded-md border border-zinc-300 px-2.5 py-0.5 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                >
+                  {t("collapseAll")}
+                </button>
+              </span>
             </div>
             <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">{t("translationNote")}</p>
           </header>
 
           {intro && (
             <div className="prose prose-zinc dark:prose-invert max-w-none pb-6 text-[15px]">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{intro}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+                {intro}
+              </ReactMarkdown>
             </div>
           )}
 
@@ -205,24 +340,13 @@ export function DocShell({
             ))}
           </div>
         ) : (
-          <div className="mt-3 space-y-1">
+          <div className="mt-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">
               {t("toc")}
             </p>
-            {tree.map((n) => (
-              <button
-                key={n.id}
-                type="button"
-                onClick={() => goTo(n.id)}
-                className={`block w-full truncate rounded-md px-2 py-1.5 text-start text-sm transition-colors ${
-                  active === n.id
-                    ? "bg-sky-50 font-medium text-sky-700 dark:bg-sky-950 dark:text-sky-300"
-                    : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900"
-                }`}
-              >
-                {n.title}
-              </button>
-            ))}
+            <div className="mt-1 max-h-[calc(100vh-16rem)] space-y-1 overflow-y-auto">
+              {renderToc(tree, 0)}
+            </div>
           </div>
         )}
 

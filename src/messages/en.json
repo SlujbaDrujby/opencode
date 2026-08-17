@@ -46,7 +46,19 @@
       "searchPlaceholder": "Search in the text…",
       "results": "{count} result(s)",
       "toc": "Table of contents",
-      "updated": "Updated"
+      "updated": "Updated",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all"
     }
+  },
+  "cine": {
+    "kicker": "The Cast",
+    "title": "Who governs this regulation?",
+    "subtitle": "The institutions that write, adopt and enforce the departmental regulation.",
+    "credits": "With the participation of"
+  },
+  "toy": {
+    "hint": "Click the bubble!",
+    "thanks": "Well done!"
   }
 }

@@ -43,3 +43,166 @@ html[lang="ka"] body {
 html[lang="hy"] body {
   font-family: var(--font-noto-armenian), var(--font-noto-sans), sans-serif;
 }
+
+.toy-root {
+  position: fixed;
+  bottom: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: toy-bob 2.6s ease-in-out infinite;
+}
+
+.toy-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fcd34d,
+    #fb923c 55%,
+    #ef4444 100%
+  );
+  cursor: pointer;
+  box-shadow:
+    0 12px 30px -6px rgba(239, 68, 68, 0.5),
+    inset 0 -6px 12px rgba(185, 28, 28, 0.35),
+    inset 0 6px 12px rgba(255, 255, 255, 0.5);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toy-button:hover {
+  transform: scale(1.08);
+}
+
+.toy-button:active {
+  transform: scale(0.9);
+}
+
+.toy-ring {
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.toy-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 5;
+}
+
+.toy-ring-fg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 339.29;
+  transition: stroke-dashoffset 0.2s ease;
+}
+
+.toy-face {
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  user-select: none;
+}
+
+.toy-label {
+  background: rgba(255, 255, 255, 0.92);
+  color: #ef4444;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
+
+.toy-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: toy-fly 0.9s ease-out forwards;
+}
+
+.toy-celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.25), transparent 65%);
+  pointer-events: none;
+  animation: toy-celebrate-in 0.3s ease both;
+}
+
+.toy-celebrate-text {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 #ef4444,
+    0 8px 24px rgba(239, 68, 68, 0.6);
+  animation: toy-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes toy-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes toy-fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(0.3);
+  }
+}
+
+@keyframes toy-pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toy-celebrate-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toy-root {
+    animation: none;
+  }
+}

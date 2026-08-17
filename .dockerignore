@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+opencode.exe
+oc-ef.bat
+oc-ef.sh
+*.log
+npm-debug.log*

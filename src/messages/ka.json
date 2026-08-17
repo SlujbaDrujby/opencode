@@ -46,7 +46,19 @@
       "searchPlaceholder": "Rechercher dans le texte…",
       "results": "{count} résultat(s)",
       "toc": "Sommaire",
-      "updated": "Mis à jour"
+      "updated": "Mis à jour",
+      "expandAll": "ყველას გაშლა",
+      "collapseAll": "ყველას დახურვა"
     }
+  },
+  "cine": {
+    "kicker": "მსახიობები",
+    "title": "ვინ მართავს ამ რეგლამენტს?",
+    "subtitle": "ინსტიტუციები, რომლებიც ამ რეგლამენტს წერენ, იღებენ და ახორციელებენ.",
+    "credits": "მონაწილეობით"
+  },
+  "toy": {
+    "hint": "დააჭირე ბუშტს!",
+    "thanks": "ბრავო!"
   }
 }

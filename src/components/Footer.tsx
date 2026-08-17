@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 
 export function Footer() {
   const t = useTranslations();
@@ -7,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
       <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2">
           <div>
             <h3 className="mb-3 text-sm font-semibold">
               {t("emergency.title")}
@@ -27,27 +26,6 @@ export function Footer() {
                 <a href="tel:15" className="hover:underline">
                   {t("emergency.phone15")}
                 </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="mb-3 text-sm font-semibold">{t("nav.docs")}</h3>
-            <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-              <li>
-                <Link href="/docs" className="hover:underline">
-                  {t("nav.docs")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/forms" className="hover:underline">
-                  {t("nav.forms")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/assistant" className="hover:underline">
-                  {t("nav.assistant")}
-                </Link>
               </li>
             </ul>
           </div>

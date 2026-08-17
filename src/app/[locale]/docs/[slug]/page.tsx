@@ -17,19 +17,33 @@ export default async function DocPage({
   setRequestLocale(locale);
   const t = await getTranslations("docs.single");
 
-  const rows = await db
-    .select({
-      id: documents.id,
-      title: documents.title,
-      authority: documents.authority,
-      effectiveDate: documents.effective_date,
-      updatedAt: documents.updated_at,
-      contentMd: documents.content_md,
-      status: documents.status,
-    })
-    .from(documents)
-    .where(eq(documents.slug, slug))
-    .limit(1);
+  let rows: Array<{
+    id: string;
+    title: string;
+    authority: string;
+    effectiveDate: Date | null;
+    updatedAt: Date;
+    contentMd: string;
+    status: string;
+  }> = [];
+
+  try {
+    rows = await db
+      .select({
+        id: documents.id,
+        title: documents.title,
+        authority: documents.authority,
+        effectiveDate: documents.effective_date,
+        updatedAt: documents.updated_at,
+        contentMd: documents.content_md,
+        status: documents.status,
+      })
+      .from(documents)
+      .where(eq(documents.slug, slug))
+      .limit(1);
+  } catch {
+    // Database not available
+  }
 
   if (rows.length === 0 || rows[0].status !== "published") {
     notFound();
