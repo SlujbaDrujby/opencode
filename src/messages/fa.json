@@ -35,18 +35,18 @@
     "rights": "حقوق کودک و خانواده‌ها — مَن-اِ-لوآر"
   },
   "docs": {
-    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
-    "empty": "Aucun document publié pour le moment.",
-    "effective": "En vigueur depuis le",
+    "subtitle": "پایگاه اسناد اداری منطقه ۴۹: مقررات، قوانین، کنوانسیون‌ها.",
+    "empty": "هنوز هیچ سندی منتشر نشده است.",
+    "effective": "لازم‌الاجرا از تاریخ",
     "single": {
-      "collapsed": "replié…",
-      "effective": "En vigueur depuis le",
-      "downloadPdf": "Télécharger le PDF original",
-      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
-      "searchPlaceholder": "Rechercher dans le texte…",
-      "results": "{count} résultat(s)",
-      "toc": "Sommaire",
-      "updated": "Mis à jour",
+      "collapsed": "جمع شده…",
+      "effective": "لازم‌الاجرا از تاریخ",
+      "downloadPdf": "دانلود نسخه اصلی PDF",
+      "translationNote": "فقط نسخه اصلی معتبر است. ترجمه‌ها فاقد ارزش قانونی هستند.",
+      "searchPlaceholder": "جستجو در متن…",
+      "results": "{count} نتیجه",
+      "toc": "فهرست",
+      "updated": "آخرین به‌روزرسانی",
       "expandAll": "باز کردن همه",
       "collapseAll": "جمع کردن همه"
     }
@@ -56,6 +56,13 @@
     "title": "چه کسی پشت این آیین‌نامه است؟",
     "subtitle": "نهادهایی که این آیین‌نامه را می‌نویسند، تصویب و اجرا می‌کنند.",
     "credits": "با مشارکت"
+  },
+  "translationDisclaimer": {
+    "banner": "این ترجمه صرفاً جنبه اطلاع‌رسانی دارد.",
+    "legalNote": "تنها متن اصلی فرانسوی دارای ارزش قانونی است. در صورت تعارض، فقط متن فرانسوی معتبر است.",
+    "certifiedNote": "برای هر اداری نزد مقامات فرانسوی (MDS، دادگاه...)، باید ترجمه رسمی توسط مترجم تأیید شده (traducteur assermenté) ثبت شده در دادگاه تجدیدنظر ارائه شود.",
+    "linkToOriginal": "مشاهده متن اصلی فرانسوی",
+    "certifiedLink": "یافتن مترجم رسمی"
   },
   "toy": {
     "hint": "روی حباب کلیک کن!",

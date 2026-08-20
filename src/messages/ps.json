@@ -35,18 +35,18 @@
     "rights": "د ماشومانو او کورنیو حقونه — Maine-et-Loire"
   },
   "docs": {
-    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
-    "empty": "Aucun document publié pour le moment.",
-    "effective": "En vigueur depuis le",
+    "subtitle": "د ۴۹ حېوادي اداري اسناد: مقررات، قوانين، کنوانسونونه.",
+    "empty": "تر اوسه هیڅ مستند نشر نشوي.",
+    "effective": "له دې نیټې څخه په قوت کې",
     "single": {
-      "collapsed": "replié…",
-      "effective": "En vigueur depuis le",
-      "downloadPdf": "Télécharger le PDF original",
-      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
-      "searchPlaceholder": "Rechercher dans le texte…",
-      "results": "{count} résultat(s)",
-      "toc": "Sommaire",
-      "updated": "Mis à jour",
+      "collapsed": "تړل شوی…",
+      "effective": "له دې نیټې څخه په قوت کې",
+      "downloadPdf": "اصلي PDF ډاونلوډ کړئ",
+      "translationNote": "یوازې اصلي تکتونک وړ دی. ژبه وژباني قانوني ارزښت نه لري.",
+      "searchPlaceholder": "په تکتونک کې لټون…",
+      "results": "{count} پایلې",
+      "toc": "فهرست",
+      "updated": "تازه شوی",
       "expandAll": "ټول پراخول",
       "collapseAll": "ټول تړل"
     }
@@ -56,6 +56,13 @@
     "title": "د دې مقرراتو تر شا څوک دی؟",
     "subtitle": "هغه ادارې چې دا مقررات لیکي، تصویب او پلي کوي.",
     "credits": "د ګډون سره"
+  },
+  "translationDisclaimer": {
+    "banner": "دا ژبه وژباني د معلوماتو لپاره یوازې دی.",
+    "legalNote": "یوازې فرانسوي اصلي تکتونک د قانوني ارزښت لري. که تېرېدل شوي، یوازې فرانسوي تکتونک وړ دی.",
+    "certifiedNote": "د فرانسوي ادارو (MDS، محکمه...) سره د اداري کاروو لپاره، باید د غوړ شوو ژبه وژبان (traducteur assermenté) لخوا ترجمه وشته وي چې په استینسی محکمه کې ثبت شوې وي.",
+    "linkToOriginal": "اصلي فرانسوي وګورئ",
+    "certifiedLink": "د غوړ شوو ژبه وژبان ومومئ"
   },
   "toy": {
     "hint": "پر بلبل کلیک وکړئ!",

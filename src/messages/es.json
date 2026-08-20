@@ -35,18 +35,18 @@
     "rights": "Derechos del niño y de las familias — Maine-et-Loire"
   },
   "docs": {
-    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
-    "empty": "Aucun document publié pour le moment.",
-    "effective": "En vigueur depuis le",
+    "subtitle": "Base documental del departamento 49: reglamentos, leyes, convenios.",
+    "empty": "No hay documentos publicados por el momento.",
+    "effective": "En vigor desde el",
     "single": {
-      "collapsed": "replié…",
-      "effective": "En vigueur depuis le",
-      "downloadPdf": "Télécharger le PDF original",
-      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
-      "searchPlaceholder": "Rechercher dans le texte…",
-      "results": "{count} résultat(s)",
-      "toc": "Sommaire",
-      "updated": "Mis à jour",
+      "collapsed": "plegado…",
+      "effective": "En vigor desde el",
+      "downloadPdf": "Descargar el PDF original",
+      "translationNote": "Versión original. Las traducciones no tienen valor jurídico.",
+      "searchPlaceholder": "Buscar en el texto…",
+      "results": "{count} resultado(s)",
+      "toc": "Índice",
+      "updated": "Actualizado",
       "expandAll": "Desplegar todo",
       "collapseAll": "Plegar todo"
     }
@@ -56,6 +56,13 @@
     "title": "¿Quién gobierna este reglamento?",
     "subtitle": "Las instituciones que redactan, aprueban y aplican el reglamento departamental.",
     "credits": "Con la participación de"
+  },
+  "translationDisclaimer": {
+    "banner": "Esta traducción se proporciona únicamente con fines informativos.",
+    "legalNote": "Solo la versión original en francés tiene valor jurídico. En caso de divergencia, solo el texto francés es autoritativo.",
+    "certifiedNote": "Para cualquier trámite administrativo ante las autoridades francesas (MDS, tribunal…), debe proporcionar una traducción certificada realizada por un traductor jurado (traducteur assermenté) inscrito en una Cour d'Appel francesa.",
+    "linkToOriginal": "Ver el original en francés",
+    "certifiedLink": "Encontrar un traductor jurado"
   },
   "toy": {
     "hint": "¡Toca la burbuja!",

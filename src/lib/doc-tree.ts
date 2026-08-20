@@ -22,7 +22,7 @@ export function buildDocTree(md: string): {
   intro: string;
   tree: DocNode[];
 } {
-  const lines = md.split("\n");
+  const lines = md.split(/\r?\n/);
   const fragments: string[] = [];
   const intro: string[] = [];
 

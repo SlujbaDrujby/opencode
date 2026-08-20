@@ -35,18 +35,18 @@
     "rights": "Берийн а, доьзалан а бакъонаш — Maine-et-Loire"
   },
   "docs": {
-    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
-    "empty": "Aucun document publié pour le moment.",
-    "effective": "En vigueur depuis le",
+    "subtitle": "49-ий департаментан документан база: регламенташ, законkash, келешкеш.",
+    "empty": "ХӀинца документ хийцам бац.",
+    "effective": "КӀоьйу санна хьуна",
     "single": {
-      "collapsed": "replié…",
-      "effective": "En vigueur depuis le",
-      "downloadPdf": "Télécharger le PDF original",
-      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
-      "searchPlaceholder": "Rechercher dans le texte…",
-      "results": "{count} résultat(s)",
-      "toc": "Sommaire",
-      "updated": "Mis à jour",
+      "collapsed": "гӀутта…",
+      "effective": "КӀоьйу санна хьуна",
+      "downloadPdf": "Оригиналан PDF хьуна хьажар",
+      "translationNote": "Оригиналан версия. КертолгIаш юридически куwers сийла хьуна.",
+      "searchPlaceholder": "Мелахь хьажар…",
+      "results": "{count} результаташ",
+      "toc": "Мазмун",
+      "updated": "Хийцам хила",
       "expandAll": "Дерриге схьадала",
       "collapseAll": "Дерриге дӀало"
     }
@@ -56,6 +56,13 @@
     "title": "ХӀара регламент ларна юхь чохь бу?",
     "subtitle": "ХӀокху регламент йаздеш, тӀеэцийнарг а, кхочушдеш а йолу институташ.",
     "credits": "Дакъа лацарца"
+  },
+  "translationDisclaimer": {
+    "banner": "ХӀинца кертолг хьош мелахь ду илли маалумат лацарца.",
+    "legalNote": "Юридически куwers сийла француз а гӀалгӀай а кертолгIа кхинца ду. Бахьил лаьцна хьуна, илли француз а кӀерла мелахь ду.",
+    "certifiedNote": "Франц а административни органаш (MDS, суд…) лаьцна хьуна, куwers кхинца кертолгIа (traducteur assermenté) лаьцна илли хьуна апелляцион суд къа老дархь注册.",
+    "linkToOriginal": "Француз а оригинаlan кӀERAL",
+    "certifiedLink": "Куwers кертолгIа хьунана хьажар"
   },
   "toy": {
     "hint": "Пенах тӀехьа таӀа!",

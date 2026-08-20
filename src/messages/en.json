@@ -57,6 +57,13 @@
     "subtitle": "The institutions that write, adopt and enforce the departmental regulation.",
     "credits": "With the participation of"
   },
+  "translationDisclaimer": {
+    "banner": "This translation is provided for informational purposes only.",
+    "legalNote": "Only the original French version has legal value. In case of divergence, only the French text is authoritative.",
+    "certifiedNote": "For any administrative procedure with French authorities (MDS, court…), you must provide a certified translation by a sworn translator (traducteur assermenté) registered with a French Court of Appeal.",
+    "linkToOriginal": "View the French original",
+    "certifiedLink": "Find a certified translator"
+  },
   "toy": {
     "hint": "Click the bubble!",
     "thanks": "Well done!"

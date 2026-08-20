@@ -1,8 +1,8 @@
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { db } from "@/lib/db";
-import { documents } from "@/db/schema";
+import { documents, translations } from "@/db/schema";
 import { buildDocTree } from "@/lib/doc-tree";
 import { DocShell } from "@/components/doc/DocShell";
 
@@ -50,12 +50,37 @@ export default async function DocPage({
   }
 
   const doc = rows[0];
-  const { intro, tree } = buildDocTree(doc.contentMd);
+  let contentMd = doc.contentMd;
+  let docTitle = doc.title;
+
+  if (locale !== "fr") {
+    try {
+      const [tr] = await db
+        .select({ contentMd: translations.content_md, title: translations.title })
+        .from(translations)
+        .where(
+          and(
+            eq(translations.document_id, doc.id),
+            eq(translations.lang, locale),
+            eq(translations.status, "published"),
+          ),
+        )
+        .limit(1);
+      if (tr) {
+        contentMd = tr.contentMd;
+        docTitle = tr.title;
+      }
+    } catch {
+      // fall through to French
+    }
+  }
+
+  const { intro, tree } = buildDocTree(contentMd);
 
   return (
     <DocShell
       doc={{
-        title: doc.title,
+        title: docTitle,
         authority: doc.authority,
         effectiveDate: doc.effectiveDate
           ? doc.effectiveDate.toLocaleDateString("fr-FR")
@@ -65,6 +90,7 @@ export default async function DocPage({
       intro={intro}
       tree={tree}
       pdfUrl={`/api/doc/${slug}/pdf`}
+      slug={slug}
     />
   );
 }

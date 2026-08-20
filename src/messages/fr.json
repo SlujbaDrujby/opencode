@@ -57,6 +57,13 @@
     "subtitle": "Les institutions qui écrivent, adoptent et appliquent le règlement départemental.",
     "credits": "Avec la participation de"
   },
+  "translationDisclaimer": {
+    "banner": "Cette traduction est fournie à titre informatif uniquement.",
+    "legalNote": "Seule la version originale en français a une valeur juridique. En cas de divergence, seul le texte français fait foi.",
+    "certifiedNote": "Pour toute démarche administrative auprès des services français (MDS, tribunal…), vous devez fournir une traduction assermentée réalisée par un traducteur certifié auprès d'une Cour d'Appel.",
+    "linkToOriginal": "Voir l'original français",
+    "certifiedLink": "Trouver un traducteur assermenté"
+  },
   "toy": {
     "hint": "Clique sur la bulle !",
     "thanks": "Bravo !"

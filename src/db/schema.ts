@@ -36,6 +36,32 @@ export const documents = pgTable(
   ],
 );
 
+export const translations = pgTable(
+  "translations",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => randomUUID()),
+    document_id: text("document_id")
+      .notNull()
+      .references(() => documents.id, { onDelete: "cascade" }),
+    lang: text("lang").notNull(),
+    title: text("title").notNull(),
+    content_md: text("content_md").notNull(),
+    status: text("status").notNull().default("ai_draft"),
+    ai_model: text("ai_model"),
+    ai_prompt_version: text("ai_prompt_version"),
+    reviewed_by: text("reviewed_by"),
+    reviewed_at: timestamp("reviewed_at"),
+    created_at: timestamp("created_at").notNull().defaultNow(),
+    updated_at: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("translations_doc_lang_idx").on(t.document_id, t.lang),
+    index("translations_status_idx").on(t.status),
+  ],
+);
+
 export const documentVersions = pgTable(
   "document_versions",
   {

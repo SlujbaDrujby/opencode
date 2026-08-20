@@ -35,18 +35,18 @@
     "rights": "መሰላት ቆልዑን ስድራታትን — Maine-et-Loire"
   },
   "docs": {
-    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
-    "empty": "Aucun document publié pour le moment.",
-    "effective": "En vigueur depuis le",
+    "subtitle": "ሰነዳት ናይ ዞባ 49: ሕጎቃት፣ ሕጋዊ ሰነዳት፣ ስምምዓታት።",
+    "empty": "ክሳብ ሕጂ ሰነዳት ኣይተሰፍሩን።",
+    "effective": "ከምዝ ገ찔 ይጠቃም",
     "single": {
-      "collapsed": "replié…",
-      "effective": "En vigueur depuis le",
-      "downloadPdf": "Télécharger le PDF original",
-      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
-      "searchPlaceholder": "Rechercher dans le texte…",
-      "results": "{count} résultat(s)",
-      "toc": "Sommaire",
-      "updated": "Mis à jour",
+      "collapsed": "ዝዕጻወ…",
+      "effective": "ከምዝ ገ찔 ይጠቃም",
+      "downloadPdf": "ን ኦሪጅናል PDF ወርድ",
+      "translationNote": "ኦሪጅናል ቅርጻ እዩ። ትርጉማት ሕጋዊ ዋጋ የብሎምን።",
+      "searchPlaceholder": "ኣብ ጽሑፍ ውስጥ ፈትን…",
+      "results": "{count} ውጤታት",
+      "toc": "ይዘት",
+      "updated": "ዝተሓደሰ",
       "expandAll": "ኩሉ ምፍትሕ",
       "collapseAll": "ኩሉ ምዕጻው"
     }
@@ -54,8 +54,15 @@
   "cine": {
     "kicker": "ተዋንያን",
     "title": "መንግስት እዚ ሕጊ እንታይ ይገብር?",
-    "subtitle": "እቶም ነዚ ሕጊ ዝጽሕፉን ዝውስንዎን ዘውዕልዎን ትካላት.",
+    "subtitle": "እቶም ነዚ ሕጊ ዝጽሕፉን ዝውስንዎን ዝውዕልዎን ትካላት.",
     "credits": "ብምትሕብካል"
+  },
+  "translationDisclaimer": {
+    "banner": "እቲ ትርጉም ብቻ ሓበሬታ ንምሃብ ዝቀረበ እዩ።",
+    "legalNote": "ሕጋዊ ዋጋ ብቻ ን ፈረንሳዊ ቋንቋ ኦሪጅናል እዩ። እንተ ፍልልይ ኮይንካ፣ ብቻ ፈረንሳዊ ጽሑፍ እዩ ዝምልከቶ።",
+    "certifiedNote": "ን ኩሉ ኣመራርሓ ኣብ ፈረንሳዊ ባህርይ (MDS፣ ቤተ ፍርሕን…)፣ traducteur assermenté ዝተኣመነ ተርጉም መስጠም አለዎ።",
+    "linkToOriginal": "ን ፈረንሳዊ ኦሪጅናል ተመልከት",
+    "certifiedLink": "ስንሰሽን ሳርንሳ ረስሰቫ"
   },
   "toy": {
     "hint": "ኣብ ቡልቡል ጠውቕ!",

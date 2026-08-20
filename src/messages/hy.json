@@ -35,18 +35,18 @@
     "rights": "Երեխաների և ընտանիքների իրավունքներ — Maine-et-Loire"
   },
   "docs": {
-    "subtitle": "Base documentaire du département 49 : règlements, lois, conventions.",
-    "empty": "Aucun document publié pour le moment.",
-    "effective": "En vigueur depuis le",
+    "subtitle": "49-րդ դեպարտամենտի փաստաթղթային հիմքը՝ կանոնակարգեր, օրենքներ, համաձայնություններ:",
+    "empty": "Դեռևս հրապարակված փաստաթուղթ չկա:",
+    "effective": "Ուժի մեջ է սկսած",
     "single": {
-      "collapsed": "replié…",
-      "effective": "En vigueur depuis le",
-      "downloadPdf": "Télécharger le PDF original",
-      "translationNote": "Version originale. Les traductions n’ont pas valeur juridique.",
-      "searchPlaceholder": "Rechercher dans le texte…",
-      "results": "{count} résultat(s)",
-      "toc": "Sommaire",
-      "updated": "Mis à jour",
+      "collapsed": "փակված…",
+      "effective": "Ուժի մեջ է սկսած",
+      "downloadPdf": "Ներբեռնել բնօրինակ PDF-ը",
+      "translationNote": "Բնօրինակ տարբերակ։ Թարգմանություններն իրավական ուժ չունեն:",
+      "searchPlaceholder": "Որոնել տեքստում…",
+      "results": "{count} արդյունք(ներ)",
+      "toc": "Բովանդակություն",
+      "updated": "Թարմացված",
       "expandAll": "Բացել բոլորը",
       "collapseAll": "Փակել բոլորը"
     }
@@ -56,6 +56,13 @@
     "title": "Ո՞վ է ղեկավարում այս կանոնակարգը",
     "subtitle": "Ինստիտուտները, որոնք գրում, ընդունում և իրականացնում են այս կանոնակարգը:",
     "credits": "Մասնակցությամբ"
+  },
+  "translationDisclaimer": {
+    "banner": "Այս թարգմանությունը տրամադրվում է բացառապես տեղեկատվական նպատակներով։",
+    "legalNote": "Միայն բնօրինակ ֆրանսերեն տարբերակն ունի իրավական ուժ։ Հակառակ դեպքում միայն ֆրանսերեն տեքստն է վավեր։",
+    "certifiedNote": "Ֆրանսիայի վարչական մարմինների (MDS, դատարան…) հետ ցանկացած վարչական գործընթացի համար անհրաժեշտ է ներկայացնել վստահված թարգմանչի (traducteur assermenté) կողմից հաստատված թարգմանություն։",
+    "linkToOriginal": "Դիտել ֆրանսերեն բնօրինակը",
+    "certifiedLink": "Գտնել վստահված թարգմանիչ"
   },
   "toy": {
     "hint": "Սեղմի՛ր փուչիկին!",

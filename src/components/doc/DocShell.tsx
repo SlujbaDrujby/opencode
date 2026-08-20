@@ -7,6 +7,7 @@ import type { Components } from "react-markdown";
 import { useTranslations } from "next-intl";
 import type { DocNode } from "@/lib/doc-tree";
 import { walk } from "@/lib/doc-tree";
+import { TranslationBanner } from "@/components/TranslationBanner";
 
 export type DocData = {
   title: string;
@@ -45,10 +46,18 @@ const LEVEL_ACCENT: Record<number, { bar: string; chip: string; guide: string }>
 
 const LEVEL_INDENT: Record<number, string> = {
   2: "ms-0",
-  3: "ms-3",
-  4: "ms-6",
-  5: "ms-9",
-  6: "ms-12",
+  3: "ms-4",
+  4: "ms-8",
+  5: "ms-12",
+  6: "ms-16",
+};
+
+const LEVEL_FONT: Record<number, string> = {
+  2: "text-xl",
+  3: "text-lg",
+  4: "text-base",
+  5: "text-sm",
+  6: "text-xs",
 };
 
 const mdComponents: Components = {
@@ -95,15 +104,19 @@ export function DocShell({
   intro,
   tree,
   pdfUrl,
+  slug,
 }: {
   doc: DocData;
   intro: string;
   tree: DocNode[];
   pdfUrl: string;
+  slug?: string;
 }) {
   const t = useTranslations("docs.single");
   const all = useMemo(() => walk(tree), [tree]);
-  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [collapsed, setCollapsed] = useState<Set<string>>(
+    () => new Set(walk(tree).map((n) => n.id)),
+  );
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -185,16 +198,18 @@ export function DocShell({
   const renderNode = (node: DocNode) => {
     const isCollapsed = collapsed.has(node.id);
     const accent = LEVEL_ACCENT[node.level] ?? LEVEL_ACCENT[6];
-    const indent = LEVEL_INDENT[node.level] ?? "ms-12";
+    const indent = LEVEL_INDENT[node.level] ?? "ms-16";
+    const font = LEVEL_FONT[node.level] ?? "text-sm";
     return (
       <section key={node.id} id={node.id} data-section className={`scroll-mt-2 ${indent}`}>
         <button
           type="button"
           onClick={() => toggle(node.id)}
+          aria-expanded={!isCollapsed}
           className={`flex w-full items-center gap-2 border-s-4 border-b border-zinc-100 bg-white/95 px-1 py-2.5 text-start backdrop-blur transition-colors hover:bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-950/95 dark:hover:bg-zinc-900 ${accent.bar}`}
         >
           <span
-            className={`shrink-0 text-xs transition-transform ${
+            className={`shrink-0 text-xs transition-transform duration-300 ${
               isCollapsed ? "text-zinc-400" : "rotate-90"
             }`}
             aria-hidden
@@ -202,13 +217,7 @@ export function DocShell({
             ▸
           </span>
           <span
-            className={`font-semibold text-zinc-900 dark:text-zinc-100 ${
-              node.level === 2
-                ? "text-lg"
-                : node.level === 3
-                  ? "text-base"
-                  : "text-sm"
-            }`}
+            className={`font-semibold text-zinc-900 dark:text-zinc-100 ${font}`}
           >
             {node.title}
           </span>
@@ -221,18 +230,24 @@ export function DocShell({
           )}
         </button>
 
-        {!isCollapsed && (
-          <div className={`border-s-2 py-3 ps-4 ${accent.guide}`}>
-            {node.content && (
-              <div className="prose prose-zinc dark:prose-invert max-w-none text-[15px]">
-                <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
-                  {node.content}
-                </ReactMarkdown>
-              </div>
-            )}
-            {node.children.map(renderNode)}
+        <div
+          className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+            isCollapsed ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
+          }`}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className={`border-s-2 py-3 ps-5 ${accent.guide}`}>
+              {node.content && (
+                <div className="prose prose-zinc dark:prose-invert max-w-none text-[15px]">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+                    {node.content}
+                  </ReactMarkdown>
+                </div>
+              )}
+              {node.children.map(renderNode)}
+            </div>
           </div>
-        )}
+        </div>
       </section>
     );
   };
@@ -265,11 +280,13 @@ export function DocShell({
   );
 
   return (
-    <div className="grid h-full grid-cols-[minmax(0,1fr)_auto]">
+    <div className="flex h-full flex-col">
+      <TranslationBanner docSlug={slug ?? ""} />
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto]">
       <div ref={scrollRef} className="min-w-0 overflow-y-auto">
         <div className="mx-auto max-w-3xl px-8 pb-16 pt-10">
           <header className="mb-8 border-b border-zinc-200 pb-6 dark:border-zinc-800">
-            <h1 className="text-2xl font-bold tracking-tight">{doc.title}</h1>
+            <h1 className="text-3xl font-bold tracking-tight">{doc.title}</h1>
             <p className="mt-2 text-sm text-zinc-500">{doc.authority}</p>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-400">
               {doc.effectiveDate && (
@@ -354,6 +371,7 @@ export function DocShell({
           <p className="text-xs text-zinc-400">{t("updated")}: {doc.updatedAt}</p>
         </div>
       </aside>
+      </div>
     </div>
   );
 }
