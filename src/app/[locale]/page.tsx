@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { eq, and } from "drizzle-orm";
 import { setRequestLocale } from "next-intl/server";
 import { DocShell } from "@/components/doc/DocShell";
-import { ClickToy } from "@/components/toy/ClickToy";
 import { buildDocTree } from "@/lib/doc-tree";
 import { db } from "@/lib/db";
 import { documents, translations } from "@/db/schema";
@@ -66,8 +65,6 @@ export default async function HomePage({
           slug={DOC_SLUG}
         />
       </div>
-
-      <ClickToy />
     </div>
   );
 }
