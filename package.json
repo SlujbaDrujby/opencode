@@ -6,7 +6,14 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "node scripts/start-standalone.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:fast": "node scripts/deploy.mjs --no-build",
+    "tunnel": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/db-tunnel.ps1",
+    "tunnel:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/db-tunnel.ps1 -Stop",
+    "db:test": "node scripts/test-remote-db.mjs",
+    "logs": "ssh -o BatchMode=yes oci-a1 \"cd /home/ubuntu/ef-site && sudo docker compose logs -f app\"",
+    "status": "ssh -o BatchMode=yes oci-a1 \"sudo docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'\""
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

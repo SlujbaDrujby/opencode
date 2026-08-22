@@ -1,22 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+
+const DISMISS_KEY = "translationBannerDismissed";
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  return () => window.removeEventListener("storage", onStoreChange);
+}
 
 export function TranslationBanner({ docSlug }: { docSlug: string }) {
   const locale = useLocale();
   const t = useTranslations("translationDisclaimer");
-  const [dismissed, setDismissed] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem("translationBannerDismissed") === "true";
-  });
+  const [dismissedHere, setDismissedHere] = useState(false);
+  const dismissedStored = useSyncExternalStore(
+    subscribe,
+    useCallback(() => window.localStorage.getItem(DISMISS_KEY) === "true", []),
+    () => false,
+  );
 
-  if (locale === "fr" || dismissed) return null;
+  if (locale === "fr" || dismissedHere || dismissedStored) return null;
 
   const dismiss = () => {
-    setDismissed(true);
-    localStorage.setItem("translationBannerDismissed", "true");
+    setDismissedHere(true);
+    window.localStorage.setItem(DISMISS_KEY, "true");
   };
 
   return (

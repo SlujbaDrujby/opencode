@@ -15,3 +15,10 @@ build/
 # Local configuration / IDE / Opencode
 opencode.exe
 opencode.jsonc
+
+# Local junk
+.vscode/
+consoleLog.txt
+tsconfig.tsbuildinfo
+opencode.exe.*
+*.bak

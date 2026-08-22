@@ -8,27 +8,77 @@ export type DocNode = {
 
 const HEADING_RE = /^(#{2,6})\s+(.+)$/;
 
+const LABEL_MAX_LEN = 60;
+
+const BLOCK_START_RE = /^(?:#{1,6}\s|>|\{|\||[-‐‑‒–—―*•·‣▪◦→]|\d+[.)])/u;
+
+function labelShape(t: string): boolean {
+  if (t.length < 4 || t.length > LABEL_MAX_LEN) return false;
+  if (BLOCK_START_RE.test(t)) return false;
+  if (!/\p{L}/u.test(t)) return false;
+  const core = t.replace(/[:：]\s*$/u, "").trimEnd();
+  if (!core || /[:\p{P}\p{S}]$/u.test(core)) return false;
+  return /^[\p{Lu}\p{Lt}«"'(]/u.test(core);
+}
+
+const REPEATED_LABEL_MAX_WORDS = 5;
+
+export function normalizeDocLabels(md: string): string {
+  const lines = md.split(/\r?\n/);
+  const freq = new Map<string, number>();
+  for (const l of lines) {
+    const t = l.trim();
+    if (
+      labelShape(t) &&
+      !t.endsWith(":") &&
+      !t.endsWith("：") &&
+      t.split(/\s+/u).length <= REPEATED_LABEL_MAX_WORDS
+    )
+      freq.set(t, (freq.get(t) ?? 0) + 1);
+  }
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    const isLabel =
+      labelShape(t) &&
+      (t.endsWith(":") ||
+        t.endsWith("：") ||
+        (t.split(/\s+/u).length <= REPEATED_LABEL_MAX_WORDS &&
+          (freq.get(t) ?? 0) >= 2));
+    if (!isLabel) {
+      out.push(lines[i]);
+      continue;
+    }
+    if (out.length > 0 && out[out.length - 1].trim() !== "") out.push("");
+    out.push(lines[i]);
+    if (i + 1 < lines.length && lines[i + 1].trim() !== "") out.push("");
+  }
+  return out.join("\n");
+}
+
 export function slugify(text: string): string {
   return text
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
+    .slice(0, 80)
+    .replace(/^-+|-+$/g, "");
 }
 
 export function buildDocTree(md: string): {
   intro: string;
   tree: DocNode[];
 } {
-  const lines = md.split(/\r?\n/);
+  const lines = normalizeDocLabels(md).split(/\r?\n/);
   const fragments: string[] = [];
   const intro: string[] = [];
 
   const root: DocNode = { id: "", level: 2, title: "", content: "", children: [] };
   const stack: DocNode[] = [root];
   let started = false;
+  const usedIds = new Set<string>();
 
   const flush = () => {
     const current = stack[stack.length - 1];
@@ -52,8 +102,15 @@ export function buildDocTree(md: string): {
 
     const level = m[1].length;
     const title = m[2].trim();
+    let id = slugify(title) || "section";
+    if (usedIds.has(id)) {
+      let i = 2;
+      while (usedIds.has(`${id}-${i}`)) i++;
+      id = `${id}-${i}`;
+    }
+    usedIds.add(id);
     const node: DocNode = {
-      id: slugify(title),
+      id,
       level,
       title,
       content: "",

@@ -91,7 +91,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Что убрано по требованию пользователя (август 2026)
 
 - **Все демо-кнопки**: nav-ссылки на несуществующие страницы (docs/forms/assistant/forum/account) убраны из Header/Footer, `SideNav` отключён в layout, CTA-кнопки hero удалены, `SidePanel`/`ChangelogPanel` больше не используются
+- **Шарик-игрушка** (`ClickToy`) убран с главной (август 2026, компонент остался в `src/components/toy/`)
 - Layout теперь: Header (лого + переключатель языка) сверху, контент ниже. Роуты `/docs` и `/api/doc/[slug]/pdf` остались в коде (БД-зависимые), но ссылок на них в UI нет
+
+## Деплой и команды (август 2026)
+
+- **Сервер**: `oci-a1` = 89.168.57.4 (SSH-алиас из `~/.ssh/config`, user ubuntu, ключ). Стек Docker Compose в `/home/ubuntu/ef-site`, приложение — standalone-сборка в `/home/ubuntu/ef-site-app` (монтируется в контейнер app read-only)
+- **Деплой**: `npm run deploy` (= `node scripts/deploy.mjs`: build → staging standalone+static+public → tar.gz → scp → замена на сервере с бэкапом → restart app → health check). `npm run deploy:fast` — без пересборки. Бэкапы: `/home/ubuntu/ef-site-app.bak-*`, ротация 3
+- **БД удалённо**: postgres проброшен на loopback сервера (`127.0.0.1:5432:5432` в compose), локально — SSH-туннель `npm run tunnel` / `npm run tunnel:stop` (скрипт `scripts/db-tunnel.ps1`). После туннеля локальный сайт читает БД сервера (переводы!). Проверка: `npm run db:test`
+- **Прочее**: `npm run logs` (логи app), `npm run status` (контейнеры сервера). Makefile дублирует всё это для WSL/Linux (make на Windows не установлен)
+- **Важно**: правки кода НЕ попадают на сервер сами — только через deploy. Git push ≠ деплой
 
 ## ⚠️ ВАЖНЫЕ ФАКТЫ О СРЕДЕ (читать обязательно!)
 
