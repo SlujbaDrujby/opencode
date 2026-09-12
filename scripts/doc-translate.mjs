@@ -115,8 +115,13 @@ const scriptOk = (s, frText) => {
 };
 const markerKind = (x) =>
   /^#{1,6}\s/.test(x) ? "h" : /^- /.test(x) ? "b" : /^\|/.test(x) ? "t" : /^\*\*/.test(x) ? "*" : "p";
+const cyrRatio = (s) => {
+  const cyr = (s.match(/[\u0400-\u04FF]/g) ?? []).length;
+  const letters = (s.match(/[A-Za-zÀ-ÿ\u0400-\u04FF]/g) ?? []).length;
+  return letters === 0 ? 1 : cyr / letters;
+};
 
-function qaSegment(kind, fr, tr) {
+function qaSegment(kind, fr, tr, skipMarker = false) {
   const issues = [];
   if (!tr || !tr.trim()) issues.push("empty");
   else {
@@ -124,9 +129,11 @@ function qaSegment(kind, fr, tr) {
     if (ratio < 0.45 || ratio > 2.3) issues.push("ratio:" + ratio.toFixed(2));
     if (hasCJK(tr)) issues.push("cjk");
     if (!digitsOk(fr, tr)) issues.push("digits");
-    if (markerKind(fr) !== markerKind(tr)) issues.push("marker");
+    if (!skipMarker && markerKind(fr) !== markerKind(tr)) issues.push("marker");
     const frAcronyms = fr;
     if (!scriptOk(tr, frAcronyms)) issues.push("script");
+    if (["ru", "uk"].includes(LANG) && !/<!--|!\[|^https?:/u.test(tr) && cyrRatio(tr) < 0.25)
+      issues.push("cyr");
   }
   return issues;
 }
@@ -190,7 +197,7 @@ await sql`
 const pendingRows = await sql`
   select s.seq, s.kind, s.fr_text from translation_segments s
   where s.document_id = ${doc.id} and s.lang = ${LANG}
-    and coalesce(s.status,'missing') not in ('verified','published') and s.seq > 0
+    and coalesce(s.status,'missing') not in ('verified','published')
   order by s.seq`;
 console.log(`segments total: ${frRows.length - 1} (excl. title), pending: ${pendingRows.length}`);
 
@@ -222,11 +229,12 @@ for (let i = 0; i < pendingRows.length && done + failed < LIMIT; i += BATCH_SIZE
   for (let j = 0; j < batch.length; j++) {
     const seg = batch[j];
     const tr = out[j];
-    const issues = qaSegment(seg.kind, seg.fr_text, tr);
+    const issues = qaSegment(seg.kind, seg.fr_text, tr, seg.seq === 0);
+    const clean = seg.seq === 0 ? tr.trim().replace(/^#\s+/, "") : tr.trim();
     updates.push(
       issues.length === 0
-        ? { seq: seg.seq, text: tr.trim(), status: "verified", issues: null }
-        : { seq: seg.seq, text: tr.trim(), status: "failed", issues: issues.join(",") },
+        ? { seq: seg.seq, text: clean, status: "verified", issues: null }
+        : { seq: seg.seq, text: clean, status: "failed", issues: issues.join(",") },
     );
   }
   for (const u of updates) {
