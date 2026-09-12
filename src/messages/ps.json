@@ -9,7 +9,9 @@
     "forms": "فورمې",
     "assistant": "حقوقي مرستیال",
     "forum": "فورم",
-    "account": "زما حساب"
+    "account": "زما حساب",
+    "login": "ننوتل",
+    "logout": "وتل"
   },
   "hero": {
     "badge": "Maine-et-Loire · فرانسه",
@@ -40,6 +42,8 @@
     "effective": "له دې نیټې څخه په قوت کې",
     "single": {
       "collapsed": "تړل شوی…",
+      "expand": "پراخول",
+      "collapse": "تړل",
       "effective": "له دې نیټې څخه په قوت کې",
       "downloadPdf": "اصلي PDF ډاونلوډ کړئ",
       "translationNote": "اصلي بڼه فرانسوي ده. ژباړې قانوني ارزښت نه لري.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "پر بلبل کلیک وکړئ!",
     "thanks": "ښه کار!"
+  },
+  "auth": {
+    "loginTitle": "ننوتل",
+    "loginSubtitle": "د فورم کې برخه اخیستو او پوښتنو کولو لپاره وننوځئ",
+    "registerTitle": "حساب جوړول",
+    "registerSubtitle": "ټولنې ته راشئ — وړیا او خوندي",
+    "name": "نوم",
+    "email": "بریښنالیک",
+    "password": "پټ نوم",
+    "passwordHint": "لږ تر لږه ۸ توري",
+    "signIn": "ننوتل",
+    "signUp": "زما حساب جوړول",
+    "busy": "صبر وکړئ…",
+    "toRegister": "لا حساب نه لرئ؟",
+    "signUpLink": "جوړ یې کړئ",
+    "toLogin": "لا مخکې ثبت نام کړی؟",
+    "signInLink": "ننوتل",
+    "invalidCredentials": "بریښنالیک یا پټ نوم سم نه دی.",
+    "registerError": "ثبت نام ناکام شو. ښایي دا بریښنالیک له مخه کارېدلی وي.",
+    "passwordShort": "پټ نوم باید لږ تر لږه ۸ توري ولري."
+  },
+  "forum": {
+    "title": "فورم",
+    "subtitle": "پوښتنې وکړئ، خپله تجربه شریکه کړئ — سره مرسته وکړو",
+    "threadsCount": "{count, plural, other {# موضوعونه}}",
+    "messagesCount": "{count, plural, other {# پیغامونه}}",
+    "replies": "{count, plural, other {# ځوابونه}}",
+    "backToForum": "ټولې کټګورۍ",
+    "topicsTitle": "موضوعات",
+    "emptyCategory": "تر اوسه موضوع نشته. لومړۍ پیل کړئ!",
+    "pinned": "ټومبل شوی",
+    "locked": "بند شوی",
+    "by": "د {name} لخوا",
+    "lastActivity": "وروستۍ فعالیت:",
+    "author": "لیکوال",
+    "autoTranslated": "اوتومات ژباړه",
+    "showOriginal": "اصلي متن وګورئ",
+    "newTopic": "نوې موضوع",
+    "topicTitle": "سرلیک",
+    "topicBody": "ستاسو پیغام",
+    "languageLabel": "ژبه",
+    "markdownHint": "Markdown فارمت ملاتړ کیږي (**کلن**، لیستونه، اړیکې).",
+    "submitTopic": "موضوع خپرول",
+    "submitting": "لېږل کیږي…",
+    "loginToPost": "د موضوع جوړولو لپاره وننوځئ.",
+    "loginCta": "ننوتل",
+    "reply": "ځواب",
+    "replyPlaceholder": "خپل ځواب ولیکئ…",
+    "submitReply": "ځواب واستوئ",
+    "loginToReply": "ځواب ورکولو لپاره وننوځئ.",
+    "errAuth": "باید وننوځئ.",
+    "errTooShort": "سرلیک یا پیغام ډېر لنډ دی.",
+    "errTooLong": "سرلیک یا پیغام ډېر اوږد دی.",
+    "errRate": "په دوامداره توګه ډېر پیغامونه. لږ صبر وکړئ.",
+    "errLocked": "دا موضوع بنده ده.",
+    "errGeneric": "تیروتنه رامنځته شوه. بیا هڅه وکړئ.",
+    "categories": {
+      "help": {
+        "title": "مرستې او امتیازات",
+        "description": "مالي مرستې، CAF، RSA او کورني امتیازات: څنګه ترلاسه کړو."
+      },
+      "legal": {
+        "title": "حقونه او قانوني ګامه",
+        "description": "ستاسو او ستاسو د ماشومانو حقونه: پروسیجرې، شکایتونه، MDS، محکمه."
+      },
+      "documents": {
+        "title": "مقرره او اسناد",
+        "description": "د Enfance-Famille 2025 مقرره: ژباړې او تشریحات."
+      },
+      "feedback": {
+        "title": "د سایټ وړاندیزونه",
+        "description": "ستاسو اندونه او نظرونه د سایټ د ښه کولو لپاره."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "سمول حالت",
+    "exit": "پای ته",
+    "saved": "خوندي شو",
+    "save": "خوندي کول",
+    "saving": "خونديول کیږي…",
+    "reset": "بدلون بیرته راګرځول",
+    "overridden": "بدل شوی"
+  },
+  "account": {
+    "title": "زما حساب",
+    "currentPassword": "اوسنی پټ نوم",
+    "newPassword": "نوی پټ نوم",
+    "save": "پټ نوم بدلول",
+    "busy": "خونديول کیږي…",
+    "changeOk": "پټ نوم وبدلېد.",
+    "changeError": "د پټ نوم بدلون ناکام شو. اوسنی پټ نوم وګورئ."
   }
 }

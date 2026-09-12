@@ -1,7 +1,6 @@
 import { execSync } from "node:child_process";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { basename } from "node:path";
 import { Client } from "minio";
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";

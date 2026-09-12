@@ -9,7 +9,9 @@
     "forms": "Formlar",
     "assistant": "Hukuk Danışmanı",
     "forum": "Forum",
-    "account": "Hesabım"
+    "account": "Hesabım",
+    "login": "Giriş yap",
+    "logout": "Çıkış yap"
   },
   "hero": {
     "badge": "Maine-et-Loire · Fransa",
@@ -40,6 +42,8 @@
     "effective": "Şu tarihten itibaren yürürlükte",
     "single": {
       "collapsed": "daraltılmış…",
+      "expand": "Aç",
+      "collapse": "Kapat",
       "effective": "Şu tarihten itibaren yürürlükte",
       "downloadPdf": "Orijinal PDF'yi indir",
       "translationNote": "Orijinal versiyon Fransızcadır. Çevirilerin hukuki değeri yoktur.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "Balona tıkla!",
     "thanks": "Aferin!"
+  },
+  "auth": {
+    "loginTitle": "Giriş yap",
+    "loginSubtitle": "Foruma katılmak ve sorularınızı sormak için giriş yapın",
+    "registerTitle": "Hesap oluştur",
+    "registerSubtitle": "Topluluğa katılın — ücretsiz ve güvenli",
+    "name": "Ad Soyad",
+    "email": "E-posta",
+    "password": "Şifre",
+    "passwordHint": "En az 8 karakter",
+    "signIn": "Giriş yap",
+    "signUp": "Hesabımı oluştur",
+    "busy": "Lütfen bekleyin…",
+    "toRegister": "Henüz hesabınız yok mu?",
+    "signUpLink": "Oluşturun",
+    "toLogin": "Zaten kayıtlı mısınız?",
+    "signInLink": "Giriş yap",
+    "invalidCredentials": "E-posta veya şifre hatalı.",
+    "registerError": "Kayıt başarısız oldu. Bu e-posta zaten kullanılıyor olabilir.",
+    "passwordShort": "Şifre en az 8 karakter olmalıdır."
+  },
+  "forum": {
+    "title": "Forum",
+    "subtitle": "Sorularınızı sorun, deneyiminizi paylaşın — birbirimize yardım edelim",
+    "threadsCount": "{count, plural, other {# konu}}",
+    "messagesCount": "{count, plural, other {# mesaj}}",
+    "replies": "{count, plural, other {# yanıt}}",
+    "backToForum": "Tüm kategoriler",
+    "topicsTitle": "Konular",
+    "emptyCategory": "Henüz konu yok. İlk konuyu siz açın!",
+    "pinned": "Sabitlenmiş",
+    "locked": "Kilitli",
+    "by": "{name} tarafından",
+    "lastActivity": "Son hareket:",
+    "author": "Yazar",
+    "autoTranslated": "Otomatik çeviri",
+    "showOriginal": "Orijinal metni göster",
+    "newTopic": "Yeni konu",
+    "topicTitle": "Başlık",
+    "topicBody": "Mesajınız",
+    "languageLabel": "Dil",
+    "markdownHint": "Markdown desteklenir (**kalın**, listeler, bağlantılar).",
+    "submitTopic": "Konuyu yayınla",
+    "submitting": "Gönderiliyor…",
+    "loginToPost": "Konu açmak için giriş yapın.",
+    "loginCta": "Giriş yap",
+    "reply": "Yanıtla",
+    "replyPlaceholder": "Yanıtınızı yazın…",
+    "submitReply": "Yanıtı gönder",
+    "loginToReply": "Yanıtlamak için giriş yapın.",
+    "errAuth": "Giriş yapmalısınız.",
+    "errTooShort": "Başlık veya mesaj çok kısa.",
+    "errTooLong": "Başlık veya mesaj çok uzun.",
+    "errRate": "Üst üste çok fazla mesaj. Biraz bekleyin.",
+    "errLocked": "Bu konu kapatıldı.",
+    "errGeneric": "Bir hata oluştu. Tekrar deneyin.",
+    "categories": {
+      "help": {
+        "title": "Yardım ve sosyal haklar",
+        "description": "Maddi yardım, CAF, RSA, aile ödenekleri: nasıl alınır."
+      },
+      "legal": {
+        "title": "Haklar ve hukuki adımlar",
+        "description": "Sizin ve çocuklarınızın hakları: süreçler, itirazlar, MDS, mahkeme."
+      },
+      "documents": {
+        "title": "Yönetmelik ve belgeler",
+        "description": "2025 Enfance-Famille bölüm yönetmeliği: çeviriler ve açıklamalar."
+      },
+      "feedback": {
+        "title": "Site hakkında öneriler",
+        "description": "Fikirleriniz siteyi geliştirmemize yardımcı olur."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "Düzenleme modu",
+    "exit": "Çıkış",
+    "saved": "Kaydedildi",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "reset": "Değişikliği geri al",
+    "overridden": "düzenlendi"
+  },
+  "account": {
+    "title": "Hesabım",
+    "currentPassword": "Mevcut şifre",
+    "newPassword": "Yeni şifre",
+    "save": "Şifreyi değiştir",
+    "busy": "Kaydediliyor…",
+    "changeOk": "Şifre değiştirildi.",
+    "changeError": "Şifre değiştirilemedi. Mevcut şifrenizi kontrol edin."
   }
 }

@@ -9,7 +9,9 @@
     "forms": "Заявлениш",
     "assistant": "Юристан гӀо",
     "forum": "Форум",
-    "account": "Сан кабинет"
+    "account": "Сан кабинет",
+    "login": "ЧугӀа",
+    "logout": "Аравала"
   },
   "hero": {
     "badge": "Maine-et-Loire · Франци",
@@ -40,6 +42,8 @@
     "effective": "КӀоьйу санна хьуна",
     "single": {
       "collapsed": "гӀутта…",
+      "expand": "схьадала",
+      "collapse": "дӀало",
       "effective": "КӀоьйу санна хьуна",
       "downloadPdf": "Оригиналан PDF хьуна хьажар",
       "translationNote": "Французийн оригиналан версия. КертолгIаш юридически куwers сийла хьуна.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "Пенах тӀехьа таӀа!",
     "thanks": "Хьоме!"
+  },
+  "auth": {
+    "loginTitle": "ЧугӀар",
+    "loginSubtitle": "Форумехь дакъа лаца, хаттарш де — чугӀа",
+    "registerTitle": "Аккаунт кхолла",
+    "registerSubtitle": "Юкъаралле воха — махаьрша а, лардина а",
+    "name": "ЦӀе",
+    "email": "Электронни пошта",
+    "password": "Пароль",
+    "passwordHint": "КӀеззиг 8 билгало",
+    "signIn": "ЧугӀа",
+    "signUp": "Аккаунт кхолла",
+    "busy": "Хьоьжа…",
+    "toRegister": "Аккаунт яц хьоьган?",
+    "signUpLink": "Кхолла",
+    "toLogin": "Хьалха регистраци ена?",
+    "signInLink": "ЧугӀа",
+    "invalidCredentials": "Пошта а, пароль а цакъоьвшла.",
+    "registerError": "Регистраци цакхиина. ХӀара пошта хьалха лелош хила мега.",
+    "passwordShort": "Пароль кӀеззиг 8 билгало хила беза."
+  },
+  "forum": {
+    "title": "Форум",
+    "subtitle": "Хаттарш дала, къонахалла екъа — вовшах г1о дала",
+    "threadsCount": "{count, plural, other {# тема}}",
+    "messagesCount": "{count, plural, other {# хаам}}",
+    "replies": "{count, plural, other {# жоп}}",
+    "backToForum": "Берриге категореш",
+    "topicsTitle": "Темаш",
+    "emptyCategory": "Кархадаккха темаш яц. Дуьххьара йолийна!",
+    "pinned": "ТӀетаӀийна",
+    "locked": "ДӀакъовлина",
+    "by": "автор: {name}",
+    "lastActivity": "ТӀаьххьара болх:",
+    "author": "Автор",
+    "autoTranslated": "Автоматически гочдина",
+    "showOriginal": "Оригинал гойта",
+    "newTopic": "Керла тема",
+    "topicTitle": "Корта",
+    "topicBody": "Шун хаам",
+    "languageLabel": "Мотт",
+    "markdownHint": "Markdown кеп лелош ю (**чӀогӀа**, могӀаш, хьажоргаш).",
+    "submitTopic": "Тема арахайа",
+    "submitting": "Дахьа бу…",
+    "loginToPost": "Тема йиллин, чуваьла.",
+    "loginCta": "Чувала",
+    "reply": "Жоп далар",
+    "replyPlaceholder": "Шун жоп йазйе…",
+    "submitReply": "Жоп даха",
+    "loginToReply": "Жоп далар чувала.",
+    "errAuth": "Чувала безаш ду.",
+    "errTooShort": "Корто йа хаам къорге ду.",
+    "errTooLong": "Корто йа хаам веха ду.",
+    "errRate": "Хаамаш дукха бу цхьаъ аьлча. Са луш ира.",
+    "errLocked": "ХӀара тема дӀакъовлина ю.",
+    "errGeneric": "ГӀалат хилла. Юха гӀерта.",
+    "categories": {
+      "help": {
+        "title": "Г1о а, ахча далар а",
+        "description": "Ахчан г1о, CAF, RSA, доьзалан ахчанаш: муха лаца мега."
+      },
+      "legal": {
+        "title": "Бакъонаш а, юридически г1уллакхаш а",
+        "description": "Шун а, шун берийн а бакъонаш: кепаш, бехкам биллар, MDS, суьде."
+      },
+      "documents": {
+        "title": "Регламент а, документаш а",
+        "description": "Enfance-Famille 2025 департаментан регламент: гочдарш а, кхетадарш а."
+      },
+      "feedback": {
+        "title": "Сайтан кховдорш",
+        "description": "Шун ойланаш сайт дика якъяр г1о ло."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "Тадаран режим",
+    "exit": "Ара",
+    "saved": "Ирзина",
+    "save": "Ирзе",
+    "saving": "Ирзеш…",
+    "reset": "Хийцам юхакхачор",
+    "overridden": "хийцина"
+  },
+  "account": {
+    "title": "Сан аккаунт",
+    "currentPassword": "ХӀинцалера пароль",
+    "newPassword": "Керла пароль",
+    "save": "Пароль хийцар",
+    "busy": "Ирзеш…",
+    "changeOk": "Пароль хийцина.",
+    "changeError": "Пароль хийца цало. ХӀинцалера пароль терчина."
   }
 }

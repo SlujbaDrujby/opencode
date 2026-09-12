@@ -9,7 +9,9 @@
     "forms": "Formulários",
     "assistant": "Assistente jurídico",
     "forum": "Fórum",
-    "account": "Minha conta"
+    "account": "Minha conta",
+    "login": "Entrar",
+    "logout": "Sair"
   },
   "hero": {
     "badge": "Maine-et-Loire · França",
@@ -40,6 +42,8 @@
     "effective": "Em vigor desde",
     "single": {
       "collapsed": "recolhido…",
+      "expand": "Expandir",
+      "collapse": "Recolher",
       "effective": "Em vigor desde",
       "downloadPdf": "Descarregar o PDF original",
       "translationNote": "A versão original está em francês. As traduções não têm valor jurídico.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "Toque na bolha!",
     "thanks": "Muito bem!"
+  },
+  "auth": {
+    "loginTitle": "Entrar",
+    "loginSubtitle": "Acesse o fórum e faça suas perguntas",
+    "registerTitle": "Criar uma conta",
+    "registerSubtitle": "Junte-se à comunidade — grátis e seguro",
+    "name": "Nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 8 caracteres",
+    "signIn": "Entrar",
+    "signUp": "Criar minha conta",
+    "busy": "Um instante…",
+    "toRegister": "Ainda não tem conta?",
+    "signUpLink": "Crie uma",
+    "toLogin": "Já está registrado?",
+    "signInLink": "Entrar",
+    "invalidCredentials": "E-mail ou senha incorretos.",
+    "registerError": "Não foi possível concluir o registro. Talvez este e-mail já esteja em uso.",
+    "passwordShort": "A senha deve ter pelo menos 8 caracteres."
+  },
+  "forum": {
+    "title": "Fórum",
+    "subtitle": "Faça suas perguntas, compartilhe sua experiência — vamos ajudar uns aos outros",
+    "threadsCount": "{count, plural, one {# tópico} other {# tópicos}}",
+    "messagesCount": "{count, plural, one {# mensagem} other {# mensagens}}",
+    "replies": "{count, plural, =0 {sem respostas} one {# resposta} other {# respostas}}",
+    "backToForum": "Todas as categorias",
+    "topicsTitle": "Tópicos",
+    "emptyCategory": "Ainda não há tópicos. Comece o primeiro!",
+    "pinned": "Fixado",
+    "locked": "Fechado",
+    "by": "por {name}",
+    "lastActivity": "Última atividade:",
+    "author": "Autor",
+    "autoTranslated": "Tradução automática",
+    "showOriginal": "Mostrar o original",
+    "newTopic": "Novo tópico",
+    "topicTitle": "Título",
+    "topicBody": "Sua mensagem",
+    "languageLabel": "Idioma",
+    "markdownHint": "A formatação Markdown é suportada (**negrito**, listas, links).",
+    "submitTopic": "Publicar o tópico",
+    "submitting": "Enviando…",
+    "loginToPost": "Entre para criar um tópico.",
+    "loginCta": "Entrar",
+    "reply": "Responder",
+    "replyPlaceholder": "Escreva sua resposta…",
+    "submitReply": "Enviar a resposta",
+    "loginToReply": "Entre para responder.",
+    "errAuth": "Você precisa entrar.",
+    "errTooShort": "O título ou a mensagem é muito curto.",
+    "errTooLong": "O título ou a mensagem é muito longo.",
+    "errRate": "Mensagens demais em sequência. Aguarde um momento.",
+    "errLocked": "Este tópico está fechado.",
+    "errGeneric": "Ocorreu um erro. Tente novamente.",
+    "categories": {
+      "help": {
+        "title": "Auxílios e benefícios",
+        "description": "Auxílio financeiro, CAF, RSA, abonos familiares: como obtê-los."
+      },
+      "legal": {
+        "title": "Direitos e passos jurídicos",
+        "description": "Seus direitos e os das suas crianças: procedimentos, recursos, MDS, tribunal."
+      },
+      "documents": {
+        "title": "Regulamento e documentos",
+        "description": "O Regulamento departamental Enfance-Famille 2025: traduções e explicações."
+      },
+      "feedback": {
+        "title": "Sugestões sobre o site",
+        "description": "Suas ideias ajudam a melhorar este site."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "Modo de edição",
+    "exit": "Sair",
+    "saved": "Salvo",
+    "save": "Salvar",
+    "saving": "Salvando…",
+    "reset": "Desfazer alteração",
+    "overridden": "editado"
+  },
+  "account": {
+    "title": "Minha conta",
+    "currentPassword": "Senha atual",
+    "newPassword": "Nova senha",
+    "save": "Alterar senha",
+    "busy": "Salvando…",
+    "changeOk": "Senha alterada.",
+    "changeError": "Não foi possível alterar a senha. Verifique a atual."
   }
 }

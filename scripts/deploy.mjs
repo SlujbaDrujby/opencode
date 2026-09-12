@@ -39,6 +39,9 @@ const stage = mkdtempSync(join(tmpdir(), "ef-deploy-"));
 cpSync(standalone, stage, { recursive: true });
 cpSync(join(root, ".next", "static"), join(stage, ".next", "static"), { recursive: true });
 cpSync(join(root, "public"), join(stage, "public"), { recursive: true });
+if (existsSync(join(root, "data", "translations"))) {
+  cpSync(join(root, "data", "translations"), join(stage, "data", "translations"), { recursive: true });
+}
 
 for (const f of ["server.js", join(".next", "static"), "public", join("data", "documents")]) {
   if (!existsSync(join(stage, f))) {
@@ -61,6 +64,14 @@ run("scp", ["-o", "BatchMode=yes", archive, `${server}:/tmp/ef-deploy.tar.gz`]);
 console.log("==> remote install");
 ssh(
   [
+    // Переводы и канонический FR живут на диске и монтируются volume'ами
+    // из /home/ubuntu/ef-site/data/{translations,documents}.
+    // Сеем их только при первом деплое (пустые каталоги): дальше админка правит
+    // файлы прямо на сервере, и последующие заливки не должны затирать живые правки.
+    // Фидатки с сервера обратно в репо — ручная операция (rsync/копипаст).
+    `sudo mkdir -p /home/ubuntu/ef-site/data/translations /home/ubuntu/ef-site/data/documents`,
+    `if [ -z "$(sudo ls -A /home/ubuntu/ef-site/data/translations)" ]; then sudo cp -r ${remoteDir}/data/translations/. /home/ubuntu/ef-site/data/translations/ 2>/dev/null || true; echo "seeded translations"; fi`,
+    `if [ -z "$(sudo ls -A /home/ubuntu/ef-site/data/documents)" ]; then sudo cp -r ${remoteDir}/data/documents/. /home/ubuntu/ef-site/data/documents/ 2>/dev/null || true; echo "seeded documents"; fi`,
     `sudo cp -r ${remoteDir} ${remoteDir}.bak-${stamp}`,
     `sudo find ${remoteDir} -mindepth 1 -delete`,
     `sudo tar -xzf /tmp/ef-deploy.tar.gz -C ${remoteDir}`,

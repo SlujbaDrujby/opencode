@@ -9,7 +9,9 @@
     "forms": "Forms",
     "assistant": "Legal assistant",
     "forum": "Forum",
-    "account": "My account"
+    "account": "My account",
+    "login": "Sign in",
+    "logout": "Sign out"
   },
   "hero": {
     "badge": "Maine-et-Loire · France",
@@ -40,6 +42,8 @@
     "effective": "In force since",
     "single": {
       "collapsed": "collapsed…",
+      "expand": "Expand",
+      "collapse": "Collapse",
       "effective": "In force since",
       "downloadPdf": "Download original PDF",
       "translationNote": "The original version is the French one. Translations have no legal value.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "Click the bubble!",
     "thanks": "Well done!"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Access the forum and ask your questions",
+    "registerTitle": "Create an account",
+    "registerSubtitle": "Join the community — free and secure",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "signIn": "Sign in",
+    "signUp": "Create my account",
+    "busy": "Please wait…",
+    "toRegister": "No account yet?",
+    "signUpLink": "Create one",
+    "toLogin": "Already registered?",
+    "signInLink": "Sign in",
+    "invalidCredentials": "Incorrect email or password.",
+    "registerError": "Registration failed. This email may already be in use.",
+    "passwordShort": "The password must contain at least 8 characters."
+  },
+  "forum": {
+    "title": "Forum",
+    "subtitle": "Ask your questions, share your experience — let's help each other",
+    "threadsCount": "{count, plural, one {# topic} other {# topics}}",
+    "messagesCount": "{count, plural, one {# message} other {# messages}}",
+    "replies": "{count, plural, =0 {no replies yet} one {# reply} other {# replies}}",
+    "backToForum": "All categories",
+    "topicsTitle": "Topics",
+    "emptyCategory": "No topics yet. Be the first to start one!",
+    "pinned": "Pinned",
+    "locked": "Locked",
+    "by": "by {name}",
+    "lastActivity": "Latest activity:",
+    "author": "Author",
+    "autoTranslated": "Auto-translated",
+    "showOriginal": "Show original",
+    "newTopic": "New topic",
+    "topicTitle": "Title",
+    "topicBody": "Your message",
+    "languageLabel": "Language",
+    "markdownHint": "Markdown formatting is supported (**bold**, lists, links).",
+    "submitTopic": "Publish the topic",
+    "submitting": "Sending…",
+    "loginToPost": "Sign in to start a topic.",
+    "loginCta": "Sign in",
+    "reply": "Reply",
+    "replyPlaceholder": "Write your reply…",
+    "submitReply": "Send the reply",
+    "loginToReply": "Sign in to reply.",
+    "errAuth": "You must be signed in.",
+    "errTooShort": "The title or message is too short.",
+    "errTooLong": "The title or message is too long.",
+    "errRate": "Too many messages in a row. Please wait a moment.",
+    "errLocked": "This topic is closed.",
+    "errGeneric": "An error occurred. Please try again.",
+    "categories": {
+      "help": {
+        "title": "Benefits and financial aid",
+        "description": "Financial aid, CAF, RSA, family allowances: how to get them."
+      },
+      "legal": {
+        "title": "Rights and legal steps",
+        "description": "Your rights and your children's rights: procedures, appeals, MDS, court."
+      },
+      "documents": {
+        "title": "Regulations and documents",
+        "description": "The 2025 Enfance-Famille departmental regulations: translations and explanations."
+      },
+      "feedback": {
+        "title": "Suggestions about the site",
+        "description": "Your ideas and feedback help improve this site."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "Edit mode",
+    "exit": "Exit",
+    "saved": "Saved",
+    "save": "Save",
+    "saving": "Saving…",
+    "reset": "Reset edit",
+    "overridden": "edited"
+  },
+  "account": {
+    "title": "My account",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "save": "Change password",
+    "busy": "Saving…",
+    "changeOk": "Password changed.",
+    "changeError": "Could not change password. Check your current password."
   }
 }

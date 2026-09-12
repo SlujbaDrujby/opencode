@@ -9,7 +9,9 @@
     "forms": "ቅጾች",
     "assistant": "የህግ ረዳት",
     "forum": "መድረክ",
-    "account": "መለያዬ"
+    "account": "መለያዬ",
+    "login": "ግቡ",
+    "logout": "ውጣ"
   },
   "hero": {
     "badge": "Maine-et-Loire · ፈረንሳይ",
@@ -40,6 +42,8 @@
     "effective": "ከዚህ ጋር ይኼዳል",
     "single": {
       "collapsed": "ዝቅ abruptly…",
+      "expand": "አስፋ",
+      "collapse": "ዝጋ",
       "effective": "ከዚህ ጋር ይኼዳል",
       "downloadPdf": "ኦሪጅናል PDF አውርድ",
       "translationNote": "ኦሪጅናሉ ቅጂ በፈረንሳይኛ ነው። ትርጉሞች ሕጋዊ ዋጋ የላቸውም።",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "በኳስ ላይ ጠቅ አድርግ!",
     "thanks": "እንኳን ደስ አለህ!"
+  },
+  "auth": {
+    "loginTitle": "ግቡ",
+    "loginSubtitle": "መድረኩ ላይ ለመሳተፍ ይግቡ",
+    "registerTitle": "መለያ ይፍጠሩ",
+    "registerSubtitle": "ወደ ማህበረሰቡ ይቀላቀሉ — ነጻ እና ደህንነቱ ተጠብቋል",
+    "name": "ስም",
+    "email": "ኢሜይል",
+    "password": "የይለፍ ቃል",
+    "passwordHint": "ቢያንስ 8 ቁምፊዎች",
+    "signIn": "ግቡ",
+    "signUp": "የእኔ መለያ ፍጠር",
+    "busy": "እባክዎ ይጠብቁ…",
+    "toRegister": "እስካሁን መለያ የለዎትም?",
+    "signUpLink": "ይፍጠሩ",
+    "toLogin": "አስቀድመው ተመዝግበዋል?",
+    "signInLink": "ግቡ",
+    "invalidCredentials": "ኢሜይል ወይም የይለፍ ቃል ስህተት ነው.",
+    "registerError": "ምዝገባው አልተሳካም. ይህ ኢሜይል ቀድሞ ጥቅም ላይ ይሆናል.",
+    "passwordShort": "የይለፍ ቃሉ ቢያንስ 8 ቁምፊዎች መሆን አለበት."
+  },
+  "forum": {
+    "title": "መድረክ",
+    "subtitle": "ጥያቄዎችዎን ይጠይቁ፣ ልምድዎን ይጋሩ — እርስ በርስ እንረዳ",
+    "threadsCount": "{count, plural, other {# ርዕሶች}}",
+    "messagesCount": "{count, plural, other {# መልእክቶች}}",
+    "replies": "{count, plural, other {# መልሶች}}",
+    "backToForum": "ሁሉም ምድቦች",
+    "topicsTitle": "ርዕሶች",
+    "emptyCategory": "ገና ርዕስ የለም. የመጀመሪያውን ይጀምሩ!",
+    "pinned": "ተለጥፏል",
+    "locked": "ተዘግቷል",
+    "by": "በ{name}",
+    "lastActivity": "መጨረሻ እንቅስቃሴ:",
+    "author": "ደራሲ",
+    "autoTranslated": "በማሽን ተተርጉሟል",
+    "showOriginal": "ዋናውን ጽሑፍ አሳይ",
+    "newTopic": "አዲስ ርዕስ",
+    "topicTitle": "ርዕስ",
+    "topicBody": "መልእክትዎ",
+    "languageLabel": "ቋንቋ",
+    "markdownHint": "Markdown ይደገፋል (**bold**፣ ዝርዝሮች፣ አገናኞች)",
+    "submitTopic": "ርዕሱን ለጥፍ",
+    "submitting": "በመላክ ላይ…",
+    "loginToPost": "ርዕስ ለመጀመር ይግቡ.",
+    "loginCta": "ግቡ",
+    "reply": "መልስ",
+    "replyPlaceholder": "መልስዎን ይጻፉ…",
+    "submitReply": "መልሱን ላክ",
+    "loginToReply": "ለመመለስ ይግቡ.",
+    "errAuth": "መግባት አለብዎት.",
+    "errTooShort": "ርዕሱ ወይም መልእክቱ በጣም አጭር ነው.",
+    "errTooLong": "ርዕሱ ወይም መልእክቱ በጣም ረዘም ያለ ነው.",
+    "errRate": "በተከታታይ በጣም ብዙ መልእክቶች. ጥቂት ይጠብቁ.",
+    "errLocked": "ይህ ርዕስ ተዘግቷል.",
+    "errGeneric": "ስህተት ተከስቷል. እንደገና ይሞክሩ.",
+    "categories": {
+      "help": {
+        "title": "እገዛና ክፍያዎች",
+        "description": "የገንዘብ እገዛ፣ CAF፣ RSA፣ የቤተሰብ ክፍያዎች: እንዴት እንደሚያገኙ."
+      },
+      "legal": {
+        "title": "መብቶችና ሕጋዊ እርምጃዎች",
+        "description": "የእርስዎና የልጆችዎ መብቶች: አሰራሮች፣ ይግባኝ አቤቱታዎች፣ MDS፣ ፍርድ ቤት."
+      },
+      "documents": {
+        "title": "ደንብና ሰነዶች",
+        "description": "የ2025 Enfance-Famille ደንብ: ትርጉሞችና ማብራሪያዎች."
+      },
+      "feedback": {
+        "title": "ስለ ጣቢያው አስተያየቶች",
+        "description": "ሃሳቦችዎና ግብረመልሶችዎ ለማሻሻል ይረዳሉ."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "የማስተካከያ ሁኔታ",
+    "exit": "ውጣ",
+    "saved": "ተቀምጧል",
+    "save": "አስቀምጥ",
+    "saving": "በማስቀመጥ ላይ…",
+    "reset": "ለውጡን መለስ",
+    "overridden": "ተቀይሯል"
+  },
+  "account": {
+    "title": "የእኔ መለያ",
+    "currentPassword": "አሁንኛው የይለፍ ቃል",
+    "newPassword": "አዲስ የይለፍ ቃል",
+    "save": "የይለፍ ቃል ቀይር",
+    "busy": "በማስቀመጥ ላይ…",
+    "changeOk": "የይለፍ ቃል ተቀይሯል.",
+    "changeError": "መቀየር አልተሳካም. አሁንኛውን የይለፍ ቃል ያረጋግጡ."
   }
 }

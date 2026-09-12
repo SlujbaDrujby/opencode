@@ -9,7 +9,9 @@
     "forms": "فرم‌ها",
     "assistant": "دستیار حقوقی",
     "forum": "انجمن",
-    "account": "حساب من"
+    "account": "حساب من",
+    "login": "ورود",
+    "logout": "خروج"
   },
   "hero": {
     "badge": "مَن-اِ-لوآر · فرانسه",
@@ -40,6 +42,8 @@
     "effective": "لازم‌الاجرا از تاریخ",
     "single": {
       "collapsed": "جمع شده…",
+      "expand": "باز کردن",
+      "collapse": "جمع کردن",
       "effective": "لازم‌الاجرا از تاریخ",
       "downloadPdf": "دانلود نسخه اصلی PDF",
       "translationNote": "نسخه اصلی، نسخه فرانسوی است. ترجمه‌ها فاقد ارزش قانونی هستند.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "روی حباب کلیک کن!",
     "thanks": "آفرین!"
+  },
+  "auth": {
+    "loginTitle": "ورود به حساب",
+    "loginSubtitle": "برای مشارکت در انجمن و پرسیدن پرسش‌هایتان وارد شوید",
+    "registerTitle": "ایجاد حساب",
+    "registerSubtitle": "به جامعه بپیوندید — رایگان و امن",
+    "name": "نام",
+    "email": "ایمیل",
+    "password": "گذرواژه",
+    "passwordHint": "حداقل ۸ نویسه",
+    "signIn": "ورود",
+    "signUp": "ایجاد حساب من",
+    "busy": "لطفاً صبر کنید…",
+    "toRegister": "هنوز حساب ندارید؟",
+    "signUpLink": "یکی بسازید",
+    "toLogin": "قبلاً ثبت‌نام کرده‌اید؟",
+    "signInLink": "ورود",
+    "invalidCredentials": "ایمیل یا گذرواژه نادرست است.",
+    "registerError": "ثبت‌نام ناموفق بود. شاید این ایمیل قبلاً استفاده شده باشد.",
+    "passwordShort": "گذرواژه باید دست‌کم ۸ نویسه باشد."
+  },
+  "forum": {
+    "title": "انجمن",
+    "subtitle": "پرسش کنید، تجربه‌تان را به اشتراک بگذارید — به هم کمک کنیم",
+    "threadsCount": "{count, plural, other {# موضوع}}",
+    "messagesCount": "{count, plural, other {# پیام}}",
+    "replies": "{count, plural, other {# پاسخ}}",
+    "backToForum": "همه دسته‌ها",
+    "topicsTitle": "موضوع‌ها",
+    "emptyCategory": "هنوز موضوعی نیست. نخستین را آغاز کنید!",
+    "pinned": "سنجاق‌شده",
+    "locked": "بسته",
+    "by": "از {name}",
+    "lastActivity": "آخرین فعالیت:",
+    "author": "نویسنده",
+    "autoTranslated": "ترجمه ماشینی",
+    "showOriginal": "نمایش متن اصلی",
+    "newTopic": "موضوع جدید",
+    "topicTitle": "عنوان",
+    "topicBody": "پیام شما",
+    "languageLabel": "زبان",
+    "markdownHint": "قالب‌بندی Markdown پشتیبانی می‌شود (**پرنگ**، فهرست‌ها، پیوندها).",
+    "submitTopic": "انتشار موضوع",
+    "submitting": "در حال ارسال…",
+    "loginToPost": "برای ایجاد موضوع وارد شوید.",
+    "loginCta": "ورود",
+    "reply": "پاسخ",
+    "replyPlaceholder": "پاسخ خود را بنویسید…",
+    "submitReply": "ارسال پاسخ",
+    "loginToReply": "برای پاسخ وارد شوید.",
+    "errAuth": "باید وارد شده باشید.",
+    "errTooShort": "عنوان یا پیام بیش از حد کوتاه است.",
+    "errTooLong": "عنوان یا پیام بیش از حد بلند است.",
+    "errRate": "پیام‌های پشت سر هم زیاد است. کمی صبر کنید.",
+    "errLocked": "این موضوع بسته است.",
+    "errGeneric": "خطایی رخ داد. دوباره تلاش کنید.",
+    "categories": {
+      "help": {
+        "title": "کمک‌ها و مقرری‌ها",
+        "description": "کمک مالی، CAF، RSA و مقرری خانواده: چگونه دریافت کنیم."
+      },
+      "legal": {
+        "title": "حقوق و گام‌های حقوقی",
+        "description": "حقوق شما و فرزندانتان: رویه‌ها، شکایت‌ها، MDS، دادگاه."
+      },
+      "documents": {
+        "title": "آیین‌نامه و اسناد",
+        "description": "آیین‌نامه دپارتمانی Enfance-Famille 2025: ترجمه‌ها و توضیحات."
+      },
+      "feedback": {
+        "title": "پیشنهادها برای سایت",
+        "description": "ایده‌ها و بازخوردهای شما برای بهتر شدن سایت."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "حالت ویرایش",
+    "exit": "پایان",
+    "saved": "ذخیره شد",
+    "save": "ذخیره",
+    "saving": "در حال ذخیره…",
+    "reset": "بازگردانی تغییر",
+    "overridden": "ویرایش‌شده"
+  },
+  "account": {
+    "title": "حساب من",
+    "currentPassword": "رمز فعلی",
+    "newPassword": "رمز جدید",
+    "save": "تغییر رمز",
+    "busy": "در حال ذخیره…",
+    "changeOk": "رمز تغییر کرد.",
+    "changeError": "تغییر رمز ممکن نشد. رمز فعلی را بررسی کنید."
   }
 }

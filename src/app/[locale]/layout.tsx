@@ -6,12 +6,21 @@ import {
   Noto_Sans_Ethiopic,
   Noto_Sans_Georgian,
 } from "next/font/google";
+import { eq } from "drizzle-orm";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { isRtl } from "@/i18n/routing";
+import type { CSSProperties } from "react";
+import { FONT_VARS, DOC_BOX_VARS, BOX_VARS_INLINE } from "@/lib/site-config";
+import { ColorTuner } from "@/components/ColorTuner";
 import { Header } from "@/components/Header";
+import { getSessionUser } from "@/lib/session";
+import { flattenMessages } from "@/lib/i18n-flat";
+import { EditBar } from "@/components/edit/EditBar";
+import { db } from "@/lib/db";
+import { i18nOverrides } from "@/db/schema";
 import "../globals.css";
 
 const notoSans = Noto_Sans({
@@ -76,18 +85,54 @@ export default async function LocaleLayout({
 
   const messages = (await import(`../../messages/${locale}.json`)).default;
 
+  const sessionUser = await getSessionUser();
+  const isAdmin = sessionUser?.role === "admin";
+  let editorFrFlat: Record<string, string> = {};
+  const editorOverrides: Record<string, string> = {};
+  if (isAdmin) {
+    const frMessages = (await import(`../../messages/fr.json`)).default;
+    editorFrFlat = flattenMessages(frMessages);
+    try {
+      const rows = await db
+        .select({ key: i18nOverrides.key, value: i18nOverrides.value })
+        .from(i18nOverrides)
+        .where(eq(i18nOverrides.locale, locale));
+      for (const r of rows) editorOverrides[r.key] = r.value;
+    } catch {
+      // DB unreachable: editor still works, just without override badges.
+    }
+  }
+
   return (
     <html
+      suppressHydrationWarning
       lang={locale}
       dir={isRtl[locale as keyof typeof isRtl] ? "rtl" : "ltr"}
+      style={{ ...FONT_VARS, ...DOC_BOX_VARS } as CSSProperties}
       className={`${notoSans.variable} ${notoSansArabic.variable} ${notoSansEthiopic.variable} ${notoSansGeorgian.variable} ${notoSansArmenian.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: BOX_VARS_INLINE,
+          }}
+        />
+      </head>
       <body className="h-full overflow-hidden">
         <NextIntlClientProvider messages={messages} locale={locale}>
           <div className="flex h-full flex-col">
             <Header />
             <main className="min-h-0 min-w-0 flex-1">{children}</main>
           </div>
+          {isAdmin && (
+            <EditBar
+              locale={locale}
+              frFlat={editorFrFlat}
+              overrides={editorOverrides}
+            />
+          )}
+          {isAdmin && <ColorTuner />}
         </NextIntlClientProvider>
       </body>
     </html>

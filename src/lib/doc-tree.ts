@@ -6,7 +6,7 @@ export type DocNode = {
   children: DocNode[];
 };
 
-const HEADING_RE = /^(#{2,6})\s+(.+)$/;
+const HEADING_RE = /^(#{1,6})\s+(.+)$/;
 
 const LABEL_MAX_LEN = 60;
 
@@ -82,7 +82,7 @@ export function buildDocTree(md: string): {
 
   const flush = () => {
     const current = stack[stack.length - 1];
-    const text = fragments.join("\n").trim();
+    const text = fragments.join("\n").replace(/^\n+/, "");
     if (text) current.content += (current.content ? "\n\n" : "") + text;
     fragments.length = 0;
   };
@@ -91,7 +91,11 @@ export function buildDocTree(md: string): {
     const m = line.match(HEADING_RE);
     if (!m) {
       const trimmed = line.trim();
-      if (!trimmed) continue;
+      if (!trimmed) {
+        const stream = started ? fragments : intro;
+        stream.push("");
+        continue;
+      }
       if (started) fragments.push(line);
       else intro.push(line);
       continue;

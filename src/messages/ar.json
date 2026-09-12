@@ -9,7 +9,9 @@
     "forms": "النماذج",
     "assistant": "المستشار القانوني",
     "forum": "المنتدى",
-    "account": "حسابي"
+    "account": "حسابي",
+    "login": "الدخول",
+    "logout": "خروج"
   },
   "hero": {
     "badge": "ماين ولوار · فرنسا",
@@ -40,6 +42,8 @@
     "effective": "ساري المفعول منذ",
     "single": {
       "collapsed": "مطوي…",
+      "expand": "توسيع",
+      "collapse": "طي",
       "effective": "ساري المفعول منذ",
       "downloadPdf": "تحميل النسخة الأصلية بصيغة PDF",
       "translationNote": "النسخة الأصلية هي النسخة الفرنسية. الترجمات لا تحمل أي قيمة قانونية.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "انقر على الفقاعة!",
     "thanks": "أحسنت!"
+  },
+  "auth": {
+    "loginTitle": "تسجيل الدخول",
+    "loginSubtitle": "سجّل الدخول للمشاركة في المنتدى وطرح أسئلتك",
+    "registerTitle": "إنشاء حساب",
+    "registerSubtitle": "انضم إلى المجتمع — مجاناً وبأمان",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "passwordHint": "8 أحرف على الأقل",
+    "signIn": "تسجيل الدخول",
+    "signUp": "إنشاء حسابي",
+    "busy": "يرجى الانتظار…",
+    "toRegister": "ليس لديك حساب بعد؟",
+    "signUpLink": "أنشئ واحداً",
+    "toLogin": "مسجَّل بالفعل؟",
+    "signInLink": "تسجيل الدخول",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "registerError": "فشل التسجيل. ربما هذا البريد مستخدم بالفعل.",
+    "passwordShort": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل."
+  },
+  "forum": {
+    "title": "المنتدى",
+    "subtitle": "اطرح أسئلتك، شارك تجربتك — لنساعد بعضنا",
+    "threadsCount": "{count, plural, zero {لا مواضيع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعاً} other {# موضوع}}",
+    "messagesCount": "{count, plural, zero {لا رسائل} one {رسالة واحدة} two {رسالتان} few {# رسائل} many {# رسالة} other {# رسالة}}",
+    "replies": "{count, plural, zero {لا ردود} one {رد واحد} two {ردان} few {# ردود} many {# رداً} other {# رد}}",
+    "backToForum": "جميع الفئات",
+    "topicsTitle": "المواضيع",
+    "emptyCategory": "لا مواضيع بعد. ابدأ أول موضوع!",
+    "pinned": "مثبّت",
+    "locked": "مغلق",
+    "by": "بقلم {name}",
+    "lastActivity": "آخر نشاط:",
+    "author": "الكاتب",
+    "autoTranslated": "ترجمة آلية",
+    "showOriginal": "إظهار النص الأصلي",
+    "newTopic": "موضوع جديد",
+    "topicTitle": "العنوان",
+    "topicBody": "رسالتك",
+    "languageLabel": "اللغة",
+    "markdownHint": "تنسيق Markdown مدعوم (**عريض**، قوائم، روابط).",
+    "submitTopic": "نشر الموضوع",
+    "submitting": "جارٍ الإرسال…",
+    "loginToPost": "سجّل الدخول لإنشاء موضوع.",
+    "loginCta": "تسجيل الدخول",
+    "reply": "ردّ",
+    "replyPlaceholder": "اكتب ردّك…",
+    "submitReply": "إرسال الردّ",
+    "loginToReply": "سجّل الدخول للردّ.",
+    "errAuth": "يجب تسجيل الدخول.",
+    "errTooShort": "العنوان أو الرسالة قصيرة جداً.",
+    "errTooLong": "العنوان أو الرسالة طويلة جداً.",
+    "errRate": "رسائل كثيرة جداً متتالية. انتظر قليلاً.",
+    "errLocked": "هذا الموضوع مغلق.",
+    "errGeneric": "حدث خطأ. حاول مجدداً.",
+    "categories": {
+      "help": {
+        "title": "المساعدات والمنح",
+        "description": "المساعدات المالية وCAF وRSA ومنح الأسرة: كيفية الحصول عليها."
+      },
+      "legal": {
+        "title": "الحقوق والإجراءات القانونية",
+        "description": "حقوقكم وحقوق أطفالكم: الإجراءات والتظلمات وMDS والمحكمة."
+      },
+      "documents": {
+        "title": "اللائحة والوثائق",
+        "description": "اللائحة القسمية Enfance-Famille 2025: ترجمات وشروحات."
+      },
+      "feedback": {
+        "title": "مقترحات حول الموقع",
+        "description": "أفكاركم وملاحظاتكم تساعدنا في تحسين الموقع."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "وضع التحرير",
+    "exit": "إنهاء",
+    "saved": "تم الحفظ",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "reset": "إلغاء التعديل",
+    "overridden": "معدَّل"
+  },
+  "account": {
+    "title": "حسابي",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة",
+    "save": "تغيير كلمة المرور",
+    "busy": "جارٍ الحفظ…",
+    "changeOk": "تم تغيير كلمة المرور.",
+    "changeError": "تعذر تغيير كلمة المرور. تحقق من كلمة المرور الحالية."
   }
 }

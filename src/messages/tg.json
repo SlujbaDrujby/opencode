@@ -9,7 +9,9 @@
     "forms": "ፎርምታት",
     "assistant": "ሕጋዊ ሓጋዚ",
     "forum": "መድረኽ",
-    "account": "ኣካውንተይ"
+    "account": "ኣካውንተይ",
+    "login": "መእተዊ",
+    "logout": "ውጺኢ"
   },
   "hero": {
     "badge": "Maine-et-Loire · ፈረንሳ",
@@ -40,6 +42,8 @@
     "effective": "ከምዝ ገ찔 ይጠቃም",
     "single": {
       "collapsed": "ዝዕጻወ…",
+      "expand": "ምፍትሕ",
+      "collapse": "ምዕጻው",
       "effective": "ከምዝ ገ찔 ይጠቃም",
       "downloadPdf": "ን ኦሪጅናል PDF ወርድ",
       "translationNote": "እቲ ኦሪጅናል ቅርጻ ብፈረንሳዊት ቋንቋ እዩ። ትርጉማት ሕጋዊ ዋጋ የብሎምን።",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "ኣብ ቡልቡል ጠውቕ!",
     "thanks": "ጽቡቕ!"
+  },
+  "auth": {
+    "loginTitle": "መእተዊ",
+    "loginSubtitle": "ኣብ ፎረም ክተሳተፉ ንምእንታይ ኣተው",
+    "registerTitle": "ካውንት ፍጠር",
+    "registerSubtitle": "ናብቲ ማሕበር ተጸንበሩ — ብነጻን ብውሕስን",
+    "name": "ሽም",
+    "email": "ኢመይል",
+    "password": "ቃል ሕፋይ",
+    "passwordHint": "8 ፊደላት ወይ ዝያዳ",
+    "signIn": "ኣተው",
+    "signUp": "ካውንተይ ፍጠር",
+    "busy": "ተጸበው…",
+    "toRegister": "ካውንት የብሎም ድዩ?",
+    "signUpLink": "ፍጠሩ",
+    "toLogin": "ቀዲሙ ተመዚዝኩም ዶ?",
+    "signInLink": "ኣተው",
+    "invalidCredentials": "ኢመይል ወይ ቃል ሕፋይ ጌጋ እዩ.",
+    "registerError": "ምዝገባ ኣስዒባ እያ. እዚ ኢመይል ቐዲሙ ዝተጠቐም ከድል.",
+    "passwordShort": "እቲ ቃል ሕፋይ 8 ፊደላት ከይደሊ ኣሎዎ."
+  },
+  "forum": {
+    "title": "ፎረም",
+    "subtitle": "ሕቶታት ገበሩ፤ ተሞክሮኹም ኣካፍሉ — ሓውነት ግበሩ",
+    "threadsCount": "{count, plural, other {# ርእሲ}}",
+    "messagesCount": "{count, plural, other {# መልእኽቲ}}",
+    "replies": "{count, plural, other {# መልሲ}}",
+    "backToForum": "ኩሉ መደባት",
+    "topicsTitle": "ርእሲታት",
+    "emptyCategory": "ዝኾነ ርእሲ የሎን. ቀዳማይ ግበሩ!",
+    "pinned": "ተሰይሩ",
+    "locked": "ተዓጺቱ",
+    "by": "ብ {name}",
+    "lastActivity": "መጨረሻ ተግባር:",
+    "author": "ጸሓፊ",
+    "autoTranslated": "ብማሽን ተተርጊሙ",
+    "showOriginal": "መጀመርታ ጽሑፍ ኣርእዩ",
+    "newTopic": "ሓድሽ ርእሲ",
+    "topicTitle": "ኣርእስቲ",
+    "topicBody": "መልእኽትኹም",
+    "languageLabel": "ቋንቋ",
+    "markdownHint": "Markdown ይሕለት እዩ (**bold**፡ ዝርዝር፡ መላግቦታት)",
+    "submitTopic": "ርእሲ ኣቕርቡ",
+    "submitting": "ይልኣክ ኣሎ…",
+    "loginToPost": "ርእሲ ንምፍጣር ኣተው",
+    "loginCta": "ኣተው",
+    "reply": "መልሲ",
+    "replyPlaceholder": "መልስኹም ጸሓፉ…",
+    "submitReply": "መልሲ ስደዱ",
+    "loginToReply": "ንምምላስ ኣተው",
+    "errAuth": "ክትኣቱ ኣሎኩም",
+    "errTooShort": "ኣርእስቲ ወይ መልእኽቲ ኣዝዩ ኣጺሩ እዩ",
+    "errTooLong": "ኣርእስቲ ወይ መልእኽቲ ኣዝዩ ረዚሕ እዩ",
+    "errRate": "ብዙሓት መልእኽትቲ ተከታተልኩም. ጸንሕዎ",
+    "errLocked": "እዚ ርእሲ ተዓጺቱ እዩ.",
+    "errGeneric": "ጌጋ ተረኺቡ. ደጊምኩም ፈትኑ",
+    "categories": {
+      "help": {
+        "title": "ሓገዝን ወሰኽታትን",
+        "description": "ቅኑዕ ሓገዝ፡ CAF፡ RSA፡ ከመይ ጌርና ነረኽቦ"
+      },
+      "legal": {
+        "title": "ሕግታትን ስርዓታትን",
+        "description": "መሰላትኹምን ናይ ዕሱርኹምን፡ ኣገባባት፡ ፍትሒ፡ MDS"
+      },
+      "documents": {
+        "title": "ሕጊን መርመራትን",
+        "description": "ናይ 2025 ሕጊ Enfance-Famille፡ ትርጉማትን መግለጺታትን"
+      },
+      "feedback": {
+        "title": "ሓበሬታ ብዛዕባ ሳይት",
+        "description": "ሓሳባትኹም ኣገዳቲ እዮም ንምምሕያሽ"
+      }
+    }
+  },
+  "editor": {
+    "toggle": "ለውጲ ጽሕፈት",
+    "exit": "ውጺኢት",
+    "saved": "ተመዝገበ",
+    "save": "መዝገብ",
+    "saving": "ይመዝገብ ኣሎ…",
+    "reset": "ምስሒር",
+    "overridden": "ተቐይሩ"
+  },
+  "account": {
+    "title": "ናይኒ ሂሳብ",
+    "currentPassword": "ናይ ሕጂ መደሓፊ ቃል",
+    "newPassword": "ሓድሽ መደሓፊ ቃል",
+    "save": "መደሓፊ ቃል ለውጲ",
+    "busy": "ይመዝገብ ኣሎ…",
+    "changeOk": "መደሓፊ ቃል ተቐይሩ.",
+    "changeError": "ለውጲ ኣይተሳንሐን. ናይ ሕጂ መደሓፊ ቃል ኣረጋግጹ."
   }
 }

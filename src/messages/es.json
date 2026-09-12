@@ -9,7 +9,9 @@
     "forms": "Formularios",
     "assistant": "Asistente jurídico",
     "forum": "Foro",
-    "account": "Mi cuenta"
+    "account": "Mi cuenta",
+    "login": "Entrar",
+    "logout": "Salir"
   },
   "hero": {
     "badge": "Maine-et-Loire · Francia",
@@ -40,6 +42,8 @@
     "effective": "En vigor desde el",
     "single": {
       "collapsed": "plegado…",
+      "expand": "Desplegar",
+      "collapse": "Plegar",
       "effective": "En vigor desde el",
       "downloadPdf": "Descargar el PDF original",
       "translationNote": "La versión original está en francés. Las traducciones no tienen valor jurídico.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "¡Toca la burbuja!",
     "thanks": "¡Bien hecho!"
+  },
+  "auth": {
+    "loginTitle": "Iniciar sesión",
+    "loginSubtitle": "Accede al foro y haz tus preguntas",
+    "registerTitle": "Crear una cuenta",
+    "registerSubtitle": "Únete a la comunidad — gratis y seguro",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 8 caracteres",
+    "signIn": "Iniciar sesión",
+    "signUp": "Crear mi cuenta",
+    "busy": "Un momento…",
+    "toRegister": "¿Aún no tienes cuenta?",
+    "signUpLink": "Créala",
+    "toLogin": "¿Ya estás registrado?",
+    "signInLink": "Iniciar sesión",
+    "invalidCredentials": "Correo o contraseña incorrectos.",
+    "registerError": "No se pudo completar el registro. Este correo quizá ya está en uso.",
+    "passwordShort": "La contraseña debe tener al menos 8 caracteres."
+  },
+  "forum": {
+    "title": "Foro",
+    "subtitle": "Haz tus preguntas, comparte tu experiencia — ayudémonos mutuamente",
+    "threadsCount": "{count, plural, one {# tema} other {# temas}}",
+    "messagesCount": "{count, plural, one {# mensaje} other {# mensajes}}",
+    "replies": "{count, plural, =0 {sin respuestas} one {# respuesta} other {# respuestas}}",
+    "backToForum": "Todas las categorías",
+    "topicsTitle": "Temas",
+    "emptyCategory": "Aún no hay temas. ¡Inicia el primero!",
+    "pinned": "Fijado",
+    "locked": "Cerrado",
+    "by": "por {name}",
+    "lastActivity": "Última actividad:",
+    "author": "Autor",
+    "autoTranslated": "Traducción automática",
+    "showOriginal": "Mostrar el original",
+    "newTopic": "Nuevo tema",
+    "topicTitle": "Título",
+    "topicBody": "Tu mensaje",
+    "languageLabel": "Idioma",
+    "markdownHint": "Se admite el formato Markdown (**negrita**, listas, enlaces).",
+    "submitTopic": "Publicar el tema",
+    "submitting": "Enviando…",
+    "loginToPost": "Inicia sesión para crear un tema.",
+    "loginCta": "Iniciar sesión",
+    "reply": "Responder",
+    "replyPlaceholder": "Escribe tu respuesta…",
+    "submitReply": "Enviar la respuesta",
+    "loginToReply": "Inicia sesión para responder.",
+    "errAuth": "Debes iniciar sesión.",
+    "errTooShort": "El título o el mensaje es demasiado corto.",
+    "errTooLong": "El título o el mensaje es demasiado largo.",
+    "errRate": "Demasiados mensajes seguidos. Espera un momento.",
+    "errLocked": "Este tema está cerrado.",
+    "errGeneric": "Ocurrió un error. Inténtalo de nuevo.",
+    "categories": {
+      "help": {
+        "title": "Ayudas y prestaciones",
+        "description": "Ayudas económicas, CAF, RSA, asignaciones familiares: cómo obtenerlas."
+      },
+      "legal": {
+        "title": "Derechos y pasos legales",
+        "description": "Tus derechos y los de tus hijos: procedimientos, recursos, MDS, tribunal."
+      },
+      "documents": {
+        "title": "Reglamento y documentos",
+        "description": "El Reglamento departamental Enfance-Famille 2025: traducciones y explicaciones."
+      },
+      "feedback": {
+        "title": "Sugerencias sobre el sitio",
+        "description": "Tus ideas y comentarios ayudan a mejorar este sitio."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "Modo de edición",
+    "exit": "Salir",
+    "saved": "Guardado",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "reset": "Deshacer cambio",
+    "overridden": "editado"
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "save": "Cambiar contraseña",
+    "busy": "Guardando…",
+    "changeOk": "Contraseña cambiada.",
+    "changeError": "No se pudo cambiar la contraseña. Verifica la actual."
   }
 }

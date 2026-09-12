@@ -16,6 +16,13 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
+    volumes:
+      # Переводы живут на диске (data/translations/*.md) и должны быть writable,
+      # чтобы админка могла сохранять переводы без пересборки образа.
+      # На хосте данные лежат в ./data/translations и монтируются поверх файлов образа.
+      - ./data/translations:/app/data/translations
+      # Канонический FR тоже на диске (data/documents/<slug>.md) и его правит админка.
+      - ./data/documents:/app/data/documents
     networks: [internal]
 
   # worker: заглушка — src/workers/index.mjs отсутствует в проекте, включить после появления кода

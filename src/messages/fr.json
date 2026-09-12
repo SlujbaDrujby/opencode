@@ -9,7 +9,9 @@
     "forms": "Formulaires",
     "assistant": "Assistant juridique",
     "forum": "Forum",
-    "account": "Mon compte"
+    "account": "Mon compte",
+    "login": "Connexion",
+    "logout": "Déconnexion"
   },
   "hero": {
     "badge": "Maine-et-Loire · France",
@@ -40,6 +42,8 @@
     "effective": "En vigueur depuis le",
     "single": {
       "collapsed": "replié…",
+      "expand": "Déplier",
+      "collapse": "Replier",
       "effective": "En vigueur depuis le",
       "downloadPdf": "Télécharger le PDF original",
       "translationNote": "Version originale française. Les traductions n’ont pas valeur juridique.",
@@ -67,5 +71,97 @@
   "toy": {
     "hint": "Clique sur la bulle !",
     "thanks": "Bravo !"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginSubtitle": "Accédez au forum et posez vos questions",
+    "registerTitle": "Créer un compte",
+    "registerSubtitle": "Rejoignez la communauté — gratuit et sécurisé",
+    "name": "Nom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordHint": "Au moins 8 caractères",
+    "signIn": "Se connecter",
+    "signUp": "Créer mon compte",
+    "busy": "Veuillez patienter…",
+    "toRegister": "Pas encore de compte ?",
+    "signUpLink": "Créez-le",
+    "toLogin": "Déjà inscrit ?",
+    "signInLink": "Se connecter",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "registerError": "L'inscription a échoué. Cet e-mail est peut-être déjà utilisé.",
+    "passwordShort": "Le mot de passe doit contenir au moins 8 caractères."
+  },
+  "forum": {
+    "title": "Forum",
+    "subtitle": "Posez vos questions, partagez votre expérience — entraidons-nous",
+    "threadsCount": "{count, plural, one {# sujet} other {# sujets}}",
+    "messagesCount": "{count, plural, one {# message} other {# messages}}",
+    "replies": "{count, plural, =0 {aucune réponse} one {# réponse} other {# réponses}}",
+    "backToForum": "Toutes les catégories",
+    "topicsTitle": "Sujets",
+    "emptyCategory": "Aucun sujet pour le moment. Lancez le premier !",
+    "pinned": "Épinglé",
+    "locked": "Fermé",
+    "by": "par {name}",
+    "lastActivity": "Dernière activité :",
+    "author": "Auteur",
+    "autoTranslated": "Traduit automatiquement",
+    "showOriginal": "Afficher l'original",
+    "newTopic": "Nouveau sujet",
+    "topicTitle": "Titre",
+    "topicBody": "Votre message",
+    "languageLabel": "Langue",
+    "markdownHint": "Le formatage Markdown est pris en charge (**gras**, listes, liens).",
+    "submitTopic": "Publier le sujet",
+    "submitting": "Envoi…",
+    "loginToPost": "Connectez-vous pour créer un sujet.",
+    "loginCta": "Se connecter",
+    "reply": "Répondre",
+    "replyPlaceholder": "Écrivez votre réponse…",
+    "submitReply": "Envoyer la réponse",
+    "loginToReply": "Connectez-vous pour répondre.",
+    "errAuth": "Vous devez être connecté.",
+    "errTooShort": "Le titre ou le message est trop court.",
+    "errTooLong": "Le titre ou le message est trop long.",
+    "errRate": "Trop de messages d'affilée. Patientez un instant.",
+    "errLocked": "Ce sujet est fermé.",
+    "errGeneric": "Une erreur est survenue. Réessayez.",
+    "categories": {
+      "help": {
+        "title": "Aides et prestations",
+        "description": "Aides financières, CAF, RSA, allocations familiales : comment les obtenir."
+      },
+      "legal": {
+        "title": "Droits et démarches juridiques",
+        "description": "Vos droits et ceux de vos enfants : procédures, recours, MDS, tribunal."
+      },
+      "documents": {
+        "title": "Règlement et documents",
+        "description": "Le Règlement départemental Enfance-Famille 2025, traductions et explications."
+      },
+      "feedback": {
+        "title": "Suggestions sur le site",
+        "description": "Vos idées et retours pour améliorer ce site."
+      }
+    }
+  },
+  "editor": {
+    "toggle": "Mode édition",
+    "exit": "Terminer",
+    "saved": "Enregistré",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "reset": "Annuler la modification",
+    "overridden": "modifié"
+  },
+  "account": {
+    "title": "Mon compte",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "save": "Changer le mot de passe",
+    "busy": "Enregistrement…",
+    "changeOk": "Mot de passe modifié.",
+    "changeError": "Échec de la modification du mot de passe. Vérifiez le mot de passe actuel."
   }
 }
