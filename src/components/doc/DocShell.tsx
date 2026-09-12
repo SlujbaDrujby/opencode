@@ -532,7 +532,7 @@ export function DocShell({
     const level = HEADING_LEVELS[node.level] ?? HEADING_LEVELS[6];
     const indent = level.indent;
     const font = level.font;
-    const isPreamble = node.id === "preambule" || /^preambul/i.test(node.id);
+    const isPreamble = node.id === (tree[0]?.id ?? "");
     const isLarge = !isPreamble && node.level <= 4;
 
     if (isPreamble) {
