@@ -1,3 +1,4 @@
+export { isContextOverflow, isRetryable, isThrottleFailure } from "./provider-error.js"
 export {
   ModelID,
   ProviderID,
