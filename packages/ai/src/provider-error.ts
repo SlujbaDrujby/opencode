@@ -77,6 +77,35 @@ export const isContextOverflowMessage = (message: string) =>
 
 const isPayloadTooLarge = (message: string) => payloadPatterns.some((pattern) => pattern.test(message))
 
+/** Whether a failure is an `AIError` the provider rejected because the request exceeds the model's context window. */
+export const isContextOverflow = (error: unknown) =>
+  error instanceof AIError &&
+  error.reason._tag === "InvalidRequest" &&
+  error.reason.classification === "context-overflow"
+
+/**
+ * Whether a failure is an `AIError` that may succeed when sent again: rate limits, provider-side failures, transport
+ * failures that did not deliver an accepted write, and unrecognized failures. Callers decide which calls are safe to
+ * repeat.
+ */
+export const isRetryable = (error: unknown) => error instanceof AIError && error.isRetryable
+
+// OpenCode's free tier reports its per-IP window as a quota error, and when it arrives inside the
+// response body it carries no HTTP context at all. The window clears within minutes once the
+// public IP rotates, so such a refusal must wait instead of ending the step.
+const FREE_TIER_LIMIT = /free[_\s-]?(?:messages|usage|tier)|freeusagelimit/i
+
+/**
+ * Whether a failure is a "come back later" throttle that deserves the short retry ladder, even when
+ * the provider neither sent a 429 status nor a recognizable rate-limit classification.
+ */
+export const isThrottleFailure = (error: AIError) =>
+  error.reason.http?.status === 429 ||
+  error.reason._tag === "RateLimit" ||
+  (error.reason._tag === "QuotaExceeded" &&
+    // The raw body carries the provider's own code when a route reports the refusal without a message.
+    FREE_TIER_LIMIT.test(`${error.reason.message}\n${error.reason.body ?? ""}`))
+
 // OpenCode Zen reports account caps as typed 429/402 errors that are not throttles.
 const QUOTA_CODES = new Set([
   "insufficient_quota",
