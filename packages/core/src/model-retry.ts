@@ -8,23 +8,30 @@ interface Input {
   readonly retry: boolean
 }
 
-// Exponential from 2s capped at 10s per gap, for 10 retries, honoring `retryAfterMs` up to 15 minutes.
+// A deployment can raise the retry budget without a rebuild when an upstream
+// pool stays dead for minutes (the v1 default of 5 was too low for free-model
+// providers). Bounded so a misconfiguration cannot stall a step for hours.
+const requestedRetries = Number.parseInt(process.env.OPENCODE_RETRY_MAX_RETRIES ?? "", 10)
+const RETRY_MAX_RETRIES =
+  Number.isInteger(requestedRetries) && requestedRetries > 0 ? Math.min(requestedRetries, 30) : 10
+
+// Exponential from 2s capped at 10s per gap, for `RETRY_MAX_RETRIES` retries, honoring `retryAfterMs` up to 15 minutes.
 // `shouldRetry` stays open so `policy` still yields `{ retry: false }` to the `session.retry` plugin hook
 // for non-retryable errors and past the timeout cap.
-const schedule = Retry.schedule({ maxRetries: 10, maxDelay: "15 minutes", shouldRetry: () => true })
+const schedule = Retry.schedule({ maxRetries: RETRY_MAX_RETRIES, maxDelay: "15 minutes", shouldRetry: () => true })
 
 // A 429 is transient, but the provider's own retry-after for it can point at the next day
 // while the window actually clears within minutes. Throttled attempts get a short ladder
 // instead, so a step recovers on its own. OpenCode's free tier clears a refusal only after
 // its public IP rotates, which takes about half a minute, so the ladder spans roughly
-// thirteen minutes: long enough to outlast several rotations without holding a step forever.
-// Overridable for experimentation, in seconds.
+// twenty minutes: enough for a rotation that stalls on the provider's address quota plus the
+// client's own retries, without holding a step forever. Overridable for experimentation, in seconds.
 const requestedThrottleDelays = (process.env.OPENCODE_RETRY_429_DELAYS ?? "")
   .split(",")
   .map((value) => Number.parseInt(value.trim(), 10))
   .filter((value) => Number.isInteger(value) && value >= 0)
 const THROTTLE_DELAYS = (
-  requestedThrottleDelays.length ? requestedThrottleDelays : [20, 30, 45, 60, 90, 120, 180, 240]
+  requestedThrottleDelays.length ? requestedThrottleDelays : [20, 30, 45, 60, 90, 120, 180, 240, 300, 300]
 ).map((seconds) => Duration.toMillis(Duration.seconds(seconds)))
 
 // This machine has no network path to the provider: the host name didn't resolve, or there is no route or interface.
