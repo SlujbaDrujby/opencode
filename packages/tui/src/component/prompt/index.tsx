@@ -59,6 +59,7 @@ import { useRenderer } from "@opentui/solid"
 import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import { Locale } from "../../util/locale"
 import { errorMessage } from "../../util/error"
+import { consumeRightClickPaste } from "../../util/selection"
 import { createColors, createFrames } from "../../ui/spinner"
 import { useDialog } from "../../ui/dialog"
 import { DialogIntegration } from "../dialog-integration"
@@ -1994,6 +1995,11 @@ export function Prompt(props: PromptProps) {
               }}
               onPaste={(event: PasteEvent) => {
                 if (disabled()) {
+                  event.preventDefault()
+                  return
+                }
+
+                if (consumeRightClickPaste()) {
                   event.preventDefault()
                   return
                 }
