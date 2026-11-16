@@ -14,7 +14,7 @@ import {
   UnknownProviderError,
   UnsupportedOperationError,
 } from "../src/schema/index.js"
-import { isContextOverflow, isRetryable, isThrottleFailure } from "../src/effect.js"
+import { isContextOverflow, isFreeTierLimit, isRetryable, isThrottleFailure } from "../src/effect.js"
 import { classifyProviderFailure, isContextOverflowMessage, providerErrorMessage } from "../src/provider-error.js"
 
 describe("provider error classification", () => {
@@ -947,5 +947,16 @@ describe("throttle detection", () => {
     expect(isThrottleFailure(quota({ message: "Free usage limit reached.", body }))).toBe(true)
     expect(isThrottleFailure(quota({ message: "quota exceeded", body }))).toBe(true)
     expect(isThrottleFailure(quota({ message: "insufficient_quota" }))).toBe(false)
+  })
+
+  test("separates the free tier refusal from a provider's own rate limit", () => {
+    expect(isFreeTierLimit(quota({ message: "Free usage limit reached.", body }))).toBe(true)
+    expect(isFreeTierLimit(quota({ message: "quota exceeded", body }))).toBe(true)
+    expect(isFreeTierLimit(quota({ message: "insufficient_quota", http: http(429) }))).toBe(false)
+    expect(
+      isFreeTierLimit(
+        new AIError({ reason: new RateLimitError({ message: "Rate limit reached", http: http(429) }) }),
+      ),
+    ).toBe(false)
   })
 })
