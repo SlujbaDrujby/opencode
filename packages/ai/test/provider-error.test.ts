@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test"
 import { AIError, HttpContext, isContextOverflow, isRetryable, ProviderID, withContext } from "../src/schema/index.js"
 import { isThrottleFailure } from "../src/effect.js"
-import { classifyProviderFailure, isContextOverflowMessage, providerErrorMessage } from "../src/provider-error.js"
+import {
+  classifyProviderFailure,
+  isContextOverflowMessage,
+  isFreeTierLimit,
+  providerErrorMessage,
+} from "../src/provider-error.js"
 
 describe("provider error classification", () => {
   test("classifies provider token limit messages as context overflow", () => {
@@ -1122,5 +1127,16 @@ describe("throttle detection", () => {
     expect(isThrottleFailure(quota({ message: "Free usage limit reached.", body }))).toBe(true)
     expect(isThrottleFailure(quota({ message: "quota exceeded", body }))).toBe(true)
     expect(isThrottleFailure(quota({ message: "insufficient_quota" }))).toBe(false)
+  })
+
+  test("separates the free tier refusal from a provider's own rate limit", () => {
+    expect(isFreeTierLimit(quota({ message: "Free usage limit reached.", body }))).toBe(true)
+    expect(isFreeTierLimit(quota({ message: "quota exceeded", body }))).toBe(true)
+    expect(isFreeTierLimit(quota({ message: "insufficient_quota", http: http(429) }))).toBe(false)
+    expect(
+      isFreeTierLimit(
+        new AIError({ reason: new AIError.RateLimit({ message: "Rate limit reached", http: http(429) }) }),
+      ),
+    ).toBe(false)
   })
 })
