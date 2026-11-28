@@ -148,7 +148,7 @@ test("validates terminal copy behavior", () => {
     expect(copyMode({ terminal: { copy } })).toBe(copy)
   }
   expect(() => decodeInfo({ terminal: { copy: "always" } })).toThrow()
-  expect(copyMode({})).toBe(process.platform === "win32" ? "manual" : process.platform === "linux" ? "both" : "select")
+  expect(copyMode({})).toBe(process.platform === "linux" ? "both" : "select")
 
   const setting = settings.find((setting) => setting.path.join(".") === "terminal.copy")
   expect(setting?.values).toEqual(["manual", "select", "primary", "both"])

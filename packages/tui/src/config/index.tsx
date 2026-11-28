@@ -63,7 +63,10 @@ export type CopyMode = Schema.Schema.Type<typeof CopyMode>
 
 export function copyMode(config: Pick<Info, "terminal">): CopyMode {
   if (config.terminal?.copy) return config.terminal.copy
-  if (process.platform === "win32") return "manual"
+  // 2ac0f162fb (28.11.2026): upstream defaults to "manual" on win32, so selecting
+  // text never copied and the "Copied to clipboard" toast never appeared on local
+  // Windows instances. Keep "select" there so Windows matches the previous local
+  // behaviour; linux keeps "both", everything else "select".
   return process.platform === "linux" ? "both" : "select"
 }
 
