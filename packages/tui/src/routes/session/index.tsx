@@ -2647,6 +2647,7 @@ function UserMessage(props: { message: SessionMessageUser }) {
   const themes = useThemes()
   const theme = useTheme()
   const mode = themes.mode
+  const prompt = createMemo(() => Locale.splitPromptStamp(props.message.text))
   const [hover, setHover] = createSignal(false)
   const color = createMemo(() => local.agent.color(data.session.get(ctx.sessionID)?.agent ?? "build"))
   const delivery = createMemo(() => ctx.pendingDelivery(props.message.id))
@@ -2707,7 +2708,7 @@ function UserMessage(props: { message: SessionMessageUser }) {
           flexShrink={0}
         >
           <FindText
-            part={{ messageID: props.message.id, partID: "message", text: props.message.text }}
+            part={{ messageID: props.message.id, partID: "message", text: prompt().body }}
             fg={theme.text.base}
           />
           <Show when={skills().length}>
@@ -2758,9 +2759,9 @@ function UserMessage(props: { message: SessionMessageUser }) {
               </For>
             </box>
           </Show>
-          <box flexDirection="row" justifyContent="flex-end">
+          <box flexDirection="row" justifyContent="flex-end" paddingTop={1}>
             <text fg={theme.text.muted} wrapMode="none" truncate>
-              {Locale.stamp(props.message.time.created)}
+              {prompt().stamp ?? Locale.stamp(props.message.time.created)}
             </text>
           </box>
         </box>
