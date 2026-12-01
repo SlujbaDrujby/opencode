@@ -104,6 +104,26 @@ const decodeAttachedSecrets = Schema.decodeUnknownOption(
 
 type MetaItem = { label: string; variant?: boolean; tooltip?: () => JSX.Element }
 
+// The transcript's clock: seconds included, and the day when the message is not from today.
+function messageClock(date: Date, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).format(date)
+}
+
+function messageStamp(date: Date, locale: string) {
+  const midnight = (value: Date) => new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime()
+  const clock = messageClock(date, locale)
+
+  if (midnight(date) === midnight(new Date())) return clock
+
+  const day = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit" }).format(date)
+  return `${day} ${clock}`
+}
+
 // The variant follows the model name without a separator, so the model leads.
 function modelItems(data: ReturnType<typeof useData>, model: SessionMessageAssistant["model"]): MetaItem[] {
   const name = data.store.provider?.all?.get(model.providerID)?.models?.[model.id]?.name ?? model.id
@@ -364,8 +384,15 @@ export function CurrentUserMessageDisplay(props: {
     return new Intl.DateTimeFormat(i18n.locale(), { dateStyle: "medium", timeStyle: "short" }).format(created)
   }
 
-  // A waiting steer reads agent · model · Pending; mobile shows the agent and model in the composer instead.
-  const metaLabels = createMemo(() => (mobile() ? [] : [...agentItems(), ...modelItems(data, props.model)]))
+  const sentLabel = createMemo<MetaItem>(() => ({
+    label: messageStamp(new Date(props.message.time.created), i18n.locale()),
+  }))
+
+  // A waiting steer reads agent · model · time · Pending; mobile shows the agent and model in the composer instead.
+  const metaLabels = createMemo(() => [
+    ...(mobile() ? [] : [...agentItems(), ...modelItems(data, props.model)]),
+    sentLabel(),
+  ])
 
   // In a run, only the last message keeps the meta line; every bubble offers its actions from its own chevron.
   // Bubble corners tighten where two bubbles meet, as in the iOS app's grouped corners.
@@ -1192,6 +1219,16 @@ export function AssistantTextContent(props: {
     })
   })
 
+  const time = createMemo<MetaItem[]>(() => {
+    const created = messageStamp(new Date(props.message.time.created), i18n.locale())
+    const completed = props.message.time.completed
+
+    // While the response is still streaming there is no end to show, so the start stands alone.
+    if (completed === undefined) return [{ label: created }]
+
+    return [{ label: `${created} → ${messageClock(new Date(completed), i18n.locale())}` }]
+  })
+
   // Mobile omits the per-response agent and model; see CurrentUserMessageDisplay.
   const mobile = createMediaQuery("(max-width: 767px)")
 
@@ -1207,6 +1244,7 @@ export function AssistantTextContent(props: {
 
     return [
       ...(mobile() ? [] : labels()),
+      ...time(),
       ...(dur
         ? [
             {
