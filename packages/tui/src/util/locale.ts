@@ -31,6 +31,20 @@ export function stamp(input: number): string {
   return `${dayFormat.format(date)} ${clock(input)}`
 }
 
+// A prompt carries its own send time in its text: the quota-rotate plugin appends
+// a lone local "DD.MM.YYYY HH:MM:SS" line (older prompts carry the same time in
+// brackets). The transcript shows it once, so the raw line is split off the body.
+const promptStamp =
+  /(^|\n)(?:\[время сообщения: (\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}:\d{2})\]|(\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2}))\s*$/
+
+/** Splits a prompt's trailing send time from its text. */
+export function splitPromptStamp(text: string) {
+  const match = promptStamp.exec(text)
+  if (!match) return { body: text, stamp: undefined as string | undefined }
+  const stamp = match[6] ?? `${match[4]}.${match[3]}.${match[2]} ${match[5]}`
+  return { body: text.slice(0, match.index).trimEnd(), stamp }
+}
+
 export function datetime(input: number): string {
   const date = new Date(input)
   const localTime = time(input)

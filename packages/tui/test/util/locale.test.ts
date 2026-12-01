@@ -19,6 +19,19 @@ test("rolls the compact form over at the rounding boundary", () => {
   expect(Locale.number(1000000)).toBe("1.0M")
 })
 
+test("splits the prompt's own send time from its text", () => {
+  expect(Locale.splitPromptStamp("привет\n\n01.12.2026 23:10:45")).toEqual({
+    body: "привет",
+    stamp: "01.12.2026 23:10:45",
+  })
+  expect(Locale.splitPromptStamp("привет\n\n[время сообщения: 2026-12-01 23:10:45]")).toEqual({
+    body: "привет",
+    stamp: "01.12.2026 23:10:45",
+  })
+  expect(Locale.splitPromptStamp("01.12.2026 23:10:45")).toEqual({ body: "", stamp: "01.12.2026 23:10:45" })
+  expect(Locale.splitPromptStamp("привет без времени")).toEqual({ body: "привет без времени", stamp: undefined })
+})
+
 test("truncates text in the middle without overflowing small widths", () => {
   expect(Locale.truncateMiddle("abcdefghij", 0)).toBe("")
   expect(Locale.truncateMiddle("abcdefghij", 1)).toBe("…")
