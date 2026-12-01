@@ -109,6 +109,17 @@ function messageStamp(date: Date, locale: string) {
   return `${day} ${clock}`
 }
 
+// The prompt carries its own send time in its text (the quota-rotate plugin appends
+// a lone "DD.MM.YYYY HH:MM:SS" line; older prompts carry it in brackets). The meta
+// line already shows the clock, so the bubble drops the raw trailing line.
+const promptStamp =
+  /(^|\n)(?:\[время сообщения: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]|\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2})\s*$/
+
+function promptTextBody(text: string) {
+  const match = promptStamp.exec(text)
+  return match ? text.slice(0, match.index).trimEnd() : text
+}
+
 // The variant follows the model name without a separator, so the model leads.
 function modelItems(data: ReturnType<typeof useData>, model: SessionMessageAssistant["model"]): MetaItem[] {
   const name = data.store.provider?.all?.get(model.providerID)?.models?.[model.id]?.name ?? model.id
@@ -286,6 +297,7 @@ export function CurrentUserMessageDisplay(props: {
   const inlineFiles = createMemo(() => files().filter((file) => !!file.mention))
   const agents = createMemo(() => props.message.agents ?? [])
   const comments = createMemo(() => props.comments ?? [])
+  const textBody = createMemo(() => promptTextBody(props.text))
   // Quotes give a message without text a bubble of its own.
   const bubble = createMemo(() => !!props.text || comments().length > 0)
   const copyText = () => (props.voice ? props.text : props.message.text)
@@ -597,8 +609,8 @@ export function CurrentUserMessageDisplay(props: {
   // Inline quotes follow the text inside the fold, so Collapse long messages folds the whole bubble.
   const renderBody = () => (
     <>
-      <Show when={props.text}>
-        <CurrentHighlightedText text={props.text} files={inlineFiles()} agents={agents()} />
+      <Show when={textBody()}>
+        <CurrentHighlightedText text={textBody()} files={inlineFiles()} agents={agents()} />
       </Show>
       <Show when={comments().length > 0}>
         <UserMessageQuotes comments={comments()} />
@@ -640,7 +652,7 @@ export function CurrentUserMessageDisplay(props: {
             <Show when={props.fold} fallback={renderBody()}>
               <UserMessageFold
                 id={`${props.message.id}-text`}
-                text={props.text}
+                text={textBody()}
                 expanded={expanded()}
                 onExpandedChange={setExpanded}
               >
