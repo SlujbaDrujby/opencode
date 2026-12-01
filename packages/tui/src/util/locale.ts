@@ -9,6 +9,28 @@ export function time(input: number): string {
   return date.toLocaleTimeString(undefined, { timeStyle: "short" })
 }
 
+const clockFormat = new Intl.DateTimeFormat(undefined, {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+})
+
+const dayFormat = new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "2-digit" })
+
+/** The transcript's clock: seconds included, read the same way in every place that shows a message time. */
+export function clock(input: number): string {
+  return clockFormat.format(input)
+}
+
+/** The clock, prefixed with its day when the message is not from today. */
+export function stamp(input: number): string {
+  const date = new Date(input)
+  const now = new Date()
+  if (date.toDateString() === now.toDateString()) return clock(input)
+  return `${dayFormat.format(date)} ${clock(input)}`
+}
+
 export function datetime(input: number): string {
   const date = new Date(input)
   const localTime = time(input)
