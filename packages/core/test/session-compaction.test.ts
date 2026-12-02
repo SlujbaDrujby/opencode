@@ -61,12 +61,12 @@ let reject: ((request: LLMRequest) => boolean) | undefined
 /** The events one response streams; tests replace it to model a provider that fails or cuts the reply short. */
 const defaultSummaryResponse = () =>
   Stream.make(
-    LLMEvent.textDelta({ id: "summary", text: "## Objective\n- manual summary" }),
-    LLMEvent.stepFinish({
+    StreamEvent.textDelta({ id: "summary", text: "## Objective\n- manual summary" }),
+    StreamEvent.stepFinish({
       index: 0,
       reason: "stop",
     }),
-    LLMEvent.finish({
+    StreamEvent.finish({
       reason: "stop",
       usage: {
         inputTokens: 15,
@@ -78,7 +78,7 @@ const defaultSummaryResponse = () =>
       },
     }),
   )
-let respond: () => Stream.Stream<LLMEvent> = defaultSummaryResponse
+let respond = defaultSummaryResponse
 const model = LanguageModel.make({
   id: "summary-model",
   provider: "test",
@@ -967,8 +967,8 @@ it.effect("compaction keeps the output limit for a request that fits its target"
 /** A reply the provider cut off at its output limit, as when reasoning consumes the whole budget. */
 const truncatedSummary = () =>
   Stream.make(
-    LLMEvent.textDelta({ id: "summary", text: "## Objective\n- cut off" }),
-    LLMEvent.finish({ reason: "length" }),
+    StreamEvent.textDelta({ id: "summary", text: "## Objective\n- cut off" }),
+    StreamEvent.finish({ reason: "length" }),
   )
 
 it.effect("a summary cut off at the output limit is retried against a shorter transcript", () =>
