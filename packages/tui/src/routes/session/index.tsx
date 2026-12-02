@@ -2244,6 +2244,13 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
           </Show>
         </text>
       </box>
+      {/* The answer's own time: right aligned, quiet grey and italic to match the
+          prompt's mark without competing with it. */}
+      <box flexDirection="row" justifyContent="flex-end" width="100%" marginTop={1}>
+        <text fg={theme.text.muted} attributes={TextAttributes.ITALIC} wrapMode="none" truncate>
+          {Locale.timedate(props.message.time.completed ?? props.message.time.created)}
+        </text>
+      </box>
     </>
   )
 }
@@ -2562,7 +2569,19 @@ function UserMessage(props: { message: SessionMessageUser }) {
   const mode = themes.mode
   const prompt = createMemo(() => Locale.splitPromptStamp(props.message.text))
   const [hover, setHover] = createSignal(false)
-  const color = createMemo(() => local.agent.color(data.session.get(ctx.sessionID)?.agent ?? "build"))
+  // The mode the prompt was sent in: the agent that answered it stays on the reply, so an
+  // old prompt keeps its colour after the session switches to another mode.
+  const agent = createMemo(() => {
+    const messages = data.session.message.list(ctx.sessionID)
+    const start = messages.findIndex((message) => message.id === props.message.id)
+    if (start !== -1)
+      for (const message of messages.slice(start + 1)) {
+        if (message.type === "assistant") return message.agent
+        if (message.type === "user" || message.type === "synthetic" || message.type === "idle") break
+      }
+    return data.session.get(ctx.sessionID)?.agent ?? "build"
+  })
+  const color = createMemo(() => local.agent.color(agent()))
   const delivery = createMemo(() => ctx.pendingDelivery(props.message.id))
   const dialog = useDialog()
   const renderer = useRenderer()
@@ -2670,11 +2689,11 @@ function UserMessage(props: { message: SessionMessageUser }) {
               </For>
             </box>
           </Show>
-          <box flexDirection="row" justifyContent="flex-end" paddingTop={1}>
-            {/* The time is the one line worth finding by eye: the palette's attention
-                colour (Nord orange in mytheme) instead of the muted text colour. */}
-            <text fg={theme.text.feedback.warning.base} wrapMode="none" truncate>
-              {prompt().stamp ?? Locale.stamp(props.message.time.created)}
+          <box flexDirection="row" justifyContent="flex-end" width="100%" paddingTop={1}>
+            {/* The prompt's time wears the colour of the mode it was sent in, the same
+                one as the left border, and italics to set it apart from the text. */}
+            <text fg={color()} attributes={TextAttributes.ITALIC} wrapMode="none" truncate>
+              {prompt().stamp ?? Locale.timedate(props.message.time.created)}
             </text>
           </box>
         </box>
