@@ -25,6 +25,15 @@ export const context = createContext<{
   groupExpanded: (groupID: string, kind: GroupKind) => boolean
   /** An anchor keeps its viewport row through the layout change the toggle causes. */
   setGroupExpanded: (groupID: string, expanded: boolean, anchor?: Renderable | null) => void
+  /** A transcript card's two disclosures: the prompt text and the answer behind it. */
+  turn: {
+    answerOpen: (promptID: string) => boolean
+    promptOpen: (promptID: string) => boolean
+    /** The turn still being answered; it cannot be folded away. */
+    newest: () => string | undefined
+    toggleAnswer: (promptID: string, anchor?: Renderable | null) => void
+    togglePrompt: (promptID: string, anchor?: Renderable | null) => void
+  }
   thinkingMode: () => ThinkingMode
   markdownMode: () => "source" | "rendered"
   groupExploration: () => boolean
