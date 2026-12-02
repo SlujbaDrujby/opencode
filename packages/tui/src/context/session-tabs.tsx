@@ -91,6 +91,10 @@ export const { use: useSessionTabs, provider: SessionTabsProvider } = createSimp
     const cancelledTabs = new Set<string>()
     const scrollAnchors = new Map<string, ScrollAnchor>()
     const [expandedGroups, setExpandedGroups] = createStore<Record<string, Record<string, boolean> | undefined>>({})
+    // Transcript cards keep their own two disclosures per prompt, independent of group expansion.
+    const [turnStates, setTurnStates] = createStore<
+      Record<string, Record<string, { prompt?: boolean; answer?: boolean }> | undefined>
+    >({})
 
     const onFocus = () => setFocused(true)
     const onBlur = () => setFocused(false)
@@ -361,6 +365,7 @@ export const { use: useSessionTabs, provider: SessionTabsProvider } = createSimp
       family(target).forEach((id) => {
         scrollAnchors.delete(id)
         setExpandedGroups(id, undefined)
+        setTurnStates(id, undefined)
       })
       const known = currentTab()
       const closed = closeSessionTab(state().tabs, target, known?.sessionID === target ? known.index : undefined)
@@ -423,6 +428,15 @@ export const { use: useSessionTabs, provider: SessionTabsProvider } = createSimp
       },
       setGroupExpanded(sessionID: string, groupID: string, expanded: boolean) {
         setExpandedGroups(sessionID, (current) => ({ ...current, [groupID]: expanded }))
+      },
+      turnState(sessionID: string, promptID: string) {
+        return turnStates[sessionID]?.[promptID]
+      },
+      setTurnState(sessionID: string, promptID: string, patch: { prompt?: boolean; answer?: boolean }) {
+        setTurnStates(sessionID, (current) => ({
+          ...current,
+          [promptID]: { ...current?.[promptID], ...patch },
+        }))
       },
       select(sessionID: string) {
         if (!enabled()) return

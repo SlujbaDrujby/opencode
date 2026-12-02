@@ -389,6 +389,13 @@ function mount(input: {
                 anchors: input.anchors,
                 groupExpanded: input.expanded,
                 setGroupExpanded: input.setExpanded,
+                turn: {
+                  answerOpen: () => true,
+                  promptOpen: () => true,
+                  newest: () => undefined,
+                  toggleAnswer: () => {},
+                  togglePrompt: () => {},
+                },
                 thinkingMode: () => "hide",
                 markdownMode: () => "rendered",
                 groupExploration: () => true,
