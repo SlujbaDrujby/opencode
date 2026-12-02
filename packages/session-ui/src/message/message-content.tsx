@@ -128,7 +128,7 @@ function messageStamp(date: Date, locale: string) {
 // a lone "DD.MM.YYYY HH:MM:SS" line; older prompts carry it in brackets). The meta
 // line already shows the clock, so the bubble drops the raw trailing line.
 const promptStamp =
-  /(^|\n)(?:\[время сообщения: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]|\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2})\s*$/
+  /(^|\n)(?:\[время сообщения: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]|\d{2}:\d{2}:\d{2} \d{2}\.\d{2}\.\d{4}|\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2})\s*$/
 
 function promptTextBody(text: string) {
   const match = promptStamp.exec(text)

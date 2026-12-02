@@ -2760,7 +2760,9 @@ function UserMessage(props: { message: SessionMessageUser }) {
             </box>
           </Show>
           <box flexDirection="row" justifyContent="flex-end" paddingTop={1}>
-            <text fg={theme.text.muted} wrapMode="none" truncate>
+            {/* The time is the one line worth finding by eye: the palette's attention
+                colour (Nord orange in mytheme) instead of the muted text colour. */}
+            <text fg={theme.text.feedback.warning.base} wrapMode="none" truncate>
               {prompt().stamp ?? Locale.stamp(props.message.time.created)}
             </text>
           </box>
