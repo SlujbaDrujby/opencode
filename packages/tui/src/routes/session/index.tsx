@@ -24,7 +24,14 @@ import { useTuiPaths, useTuiTerminalEnvironment } from "../../context/runtime"
 import { Spinner, SPINNER_FRAMES } from "../../component/spinner"
 import { PatchDiff } from "../../component/patch-diff"
 import { useTheme, useThemes } from "../../context/theme"
-import { BoxRenderable, ScrollBoxRenderable, addDefaultParsers, TextAttributes, RGBA, MouseEvent } from "@opentui/core"
+import {
+  BoxRenderable,
+  ScrollBoxRenderable,
+  addDefaultParsers,
+  TextAttributes,
+  RGBA,
+  MouseEvent,
+} from "@opentui/core"
 import { Prompt, type PromptRef } from "../../component/prompt"
 import {
   mediaHashFromUri,
@@ -132,6 +139,7 @@ import { useEntryAnchor } from "./anchor-view"
 import { containsAnchor, createTimelineAnchors, groupID } from "./anchors"
 import { rowsAfter, rowsBefore, rowWeight } from "./mount-budget"
 import { findMatches, findParts, findPattern, sameFindMatch, type FindMatch } from "./find"
+import { defaultAnswerExpanded, turnRanges, turnRowMap, type TurnRange } from "./turns"
 import { FindBar, FindText, useFindHighlight } from "./find-view"
 export { InlineToolRow } from "./message-parts"
 export { toolDisplay } from "./message-parts"
@@ -146,6 +154,8 @@ const BACKGROUND_TOOL_HINT_DELAY = 3_000
 // The tail comfortably overfills a tall viewport; older rows mount as the reader approaches them.
 const TRANSCRIPT_TAIL_ROWS = 40
 const TRANSCRIPT_BACKFILL_CHUNK = 60
+// A folded prompt card shows at most this many rendered rows; the rest opens on request.
+const PROMPT_CARD_ROWS = 12
 
 export function Session(props: {
   scrollRef?: (scroll: ScrollBoxRenderable | undefined) => void
@@ -311,6 +321,28 @@ export function Session(props: {
   const [firstJump, setFirstJump] = createSignal<() => void>()
   const [synced, setSynced] = createSignal(false)
   const sessionTabs = useSessionTabs()
+  // Transcript cards: a prompt and everything up to the next prompt fold as one turn.
+  const turns = createMemo(() => turnRanges(rows, (messageID) => data.session.message.get(route.sessionID, messageID)))
+  const turnByRow = createMemo(() => turnRowMap(rows, turns()))
+  const turnAnswerOpen = (promptID: string) => {
+    const saved = sessionTabs.turnState(sessionID, promptID)
+    if (saved?.answer !== undefined) return saved.answer
+    const index = turns().findIndex((turn) => turn.promptID === promptID)
+    return index === -1 ? true : defaultAnswerExpanded(index, turns().length)
+  }
+  const turnPromptOpen = (promptID: string) => sessionTabs.turnState(sessionID, promptID)?.prompt ?? false
+  // Key commands act on the turn the reader navigated to, falling back to the newest one.
+  const turnUnderCursor = () => {
+    const messageID = navigationMessage()
+    const index = messageID ? rows.findIndex((row) => row.type === "message" && row.messageID === messageID) : -1
+    return index === -1 ? turns().at(-1) : turnByRow()[index]
+  }
+  // A row belongs to an answer that the reader has not opened; the prompt row itself always shows.
+  const rowFolded = (index: number) => {
+    const turn = turnByRow()[index]
+    if (!turn || turn.start === index) return false
+    return !turnAnswerOpen(turn.promptID)
+  }
   const [awayFromBottom, setAwayFromBottom] = createSignal(false)
   const [latestHovered, setLatestHovered] = createSignal(false)
   let ensureAllRowsPending: (() => void)[] | undefined
@@ -434,11 +466,13 @@ export function Session(props: {
   const [hiddenRows, setHiddenRows] = createSignal<number>()
   const [visibleRowsEnd, setVisibleRowsEnd] = createSignal<number>()
   const weights = createMemo(() =>
-    rows.map((row) =>
-      rowWeight(row, {
-        expanded: groupExpanded,
-        grouped: groupedKind,
-      }),
+    rows.map((row, index) =>
+      rowFolded(index)
+        ? 0
+        : rowWeight(row, {
+            expanded: groupExpanded,
+            grouped: groupedKind,
+          }),
     ),
   )
   const hidden = createMemo(() =>
@@ -902,14 +936,35 @@ export function Session(props: {
       dialog.clear()
     })
 
-  const jumpToMessage = (messageID: string) =>
-    ensureAllRows(() => {
+  // Navigating to a message inside a folded card opens that card; the reader asked for it.
+  const revealTurn = (messageID: string) => {
+    const index = rows.findIndex((row) => {
+      const id =
+        row.type === "message"
+          ? row.messageID
+          : row.type === "part"
+            ? row.ref.messageID
+            : row.type === "assistant-footer"
+              ? row.messageID
+              : row.type === "turn-usage"
+                ? row.messageIDs[0]
+                : undefined
+      return id === messageID
+    })
+    const turn = index === -1 ? undefined : turnByRow()[index]
+    if (turn) sessionTabs.setTurnState(sessionID, turn.promptID, { prompt: true, answer: true })
+  }
+
+  const jumpToMessage = (messageID: string) => {
+    revealTurn(messageID)
+    return ensureAllRows(() => {
       const child = anchors.forMessage(messageID)
       if (!child) return
       const y = scroll.scrollTop + child.node.y - scroll.viewport.y
       const message = data.session.message.get(route.sessionID, messageID)
       alignMessage(messageID, Math.max(0, y - (message?.type === "assistant" ? 1 : 0)))
     })
+  }
 
   // Find, like the web app's: plain case-insensitive text over the loaded prompts and assistant
   // text. A new query selects the first match; a selected match that goes away falls back to it.
@@ -1342,6 +1397,30 @@ export function Session(props: {
       },
     },
     {
+      title: "Fold or unfold the answer",
+      id: "session.turn.answer",
+      group: "Session",
+      palette: undefined,
+      run: () => {
+        const turn = turnUnderCursor()
+        if (!turn || turn.promptID === turns().at(-1)?.promptID) return
+        sessionTabs.setTurnState(sessionID, turn.promptID, { answer: !turnAnswerOpen(turn.promptID) })
+        afterLayout(saveScrollAnchor)
+      },
+    },
+    {
+      title: "Fold or unfold the prompt",
+      id: "session.turn.prompt",
+      group: "Session",
+      palette: undefined,
+      run: () => {
+        const turn = turnUnderCursor()
+        if (!turn) return
+        sessionTabs.setTurnState(sessionID, turn.promptID, { prompt: !turnPromptOpen(turn.promptID) })
+        afterLayout(saveScrollAnchor)
+      },
+    },
+    {
       title: `Verbosity: ${Locale.titlecase(verbosity())}`,
       id: "session.verbosity.cycle",
       group: "Session",
@@ -1624,6 +1703,21 @@ export function Session(props: {
           sessionTabs.setGroupExpanded(sessionID, id, expanded)
           afterLayout(saveScrollAnchor)
         },
+        turn: {
+          answerOpen: (promptID) => turnAnswerOpen(promptID),
+          promptOpen: (promptID) => turnPromptOpen(promptID),
+          newest: () => turns().at(-1)?.promptID,
+          toggleAnswer: (promptID, anchor) => {
+            if (anchor) afterLayout(scroll.anchor(anchor))
+            sessionTabs.setTurnState(sessionID, promptID, { answer: !turnAnswerOpen(promptID) })
+            afterLayout(saveScrollAnchor)
+          },
+          togglePrompt: (promptID, anchor) => {
+            if (anchor) afterLayout(scroll.anchor(anchor))
+            sessionTabs.setTurnState(sessionID, promptID, { prompt: !turnPromptOpen(promptID) })
+            afterLayout(saveScrollAnchor)
+          },
+        },
         get width() {
           return contentWidth()
         },
@@ -1712,6 +1806,8 @@ export function Session(props: {
                       row={row}
                       message={(messageID) => data.session.message.get(route.sessionID, messageID)}
                       boundaryID={boundaries()[index() + hidden()]}
+                      turn={turnByRow()[index() + hidden()]}
+                      folded={rowFolded(index() + hidden())}
                     />
                   )}
                 </For>
@@ -1840,6 +1936,10 @@ type SessionRowViewProps = {
   row: SessionRow
   message: (messageID: string) => SessionMessageInfo | undefined
   boundaryID?: string
+  /** The card this row belongs to, when the transcript is showing turn cards. */
+  turn?: TurnRange
+  /** Folded away inside a turn whose answer is closed: unmounted, and weightless for the budget. */
+  folded?: boolean
 }
 
 function SessionRowView(props: SessionRowViewProps) {
@@ -1849,32 +1949,41 @@ function SessionRowView(props: SessionRowViewProps) {
     node: target,
   })
   return (
-    <box ref={setTarget} id={sessionRowID(props.row, props.boundaryID)} marginTop={1} flexShrink={0}>
-      <Switch>
-        <Match when={props.row.type === "group" ? props.row : undefined}>
-          {(row) => (
-            <SessionGroupView
-              row={row()}
-              message={props.message}
-              entry={(entry, images) => <SessionEntryView row={entry} message={props.message} images={images} />}
-              images={(parts) => <ToolImages parts={parts} />}
-            />
-          )}
-        </Match>
-        <Match when={props.row.type !== "group" ? props.row : undefined}>
-          {(row) => <SessionEntryView row={row()} message={props.message} />}
-        </Match>
-      </Switch>
-    </box>
+    <Show when={!props.folded}>
+      <box ref={setTarget} id={sessionRowID(props.row, props.boundaryID)} marginTop={1} flexShrink={0}>
+        <Switch>
+          <Match when={props.row.type === "group" ? props.row : undefined}>
+            {(row) => (
+              <SessionGroupView
+                row={row()}
+                message={props.message}
+                entry={(entry, images) => <SessionEntryView row={entry} message={props.message} images={images} />}
+                images={(parts) => <ToolImages parts={parts} />}
+              />
+            )}
+          </Match>
+          <Match when={props.row.type !== "group" ? props.row : undefined}>
+            {(row) => <SessionEntryView row={row()} message={props.message} turn={props.turn} />}
+          </Match>
+        </Switch>
+      </box>
+    </Show>
   )
 }
 
-function SessionEntryView(props: { row: SessionEntry; message: SessionRowViewProps["message"]; images?: boolean }) {
+function SessionEntryView(props: {
+  row: SessionEntry
+  message: SessionRowViewProps["message"]
+  images?: boolean
+  turn?: TurnRange
+}) {
   return (
     <Switch>
       <Match when={props.row.type === "message" ? props.row : undefined}>
         {(row) => (
-          <Show when={props.message(row().messageID)}>{(message) => <SessionMessageView message={message()} />}</Show>
+          <Show when={props.message(row().messageID)}>
+            {(message) => <SessionMessageView message={message()} turn={props.turn} />}
+          </Show>
         )}
       </Match>
       <Match when={props.row.type === "compaction-queued"}>
@@ -2096,11 +2205,11 @@ function BackgroundToolHint(props: { messages: SessionMessageInfo[] }) {
   )
 }
 
-function SessionMessageView(props: { message: SessionMessageInfo }) {
+function SessionMessageView(props: { message: SessionMessageInfo; turn?: TurnRange }) {
   return (
     <Switch>
       <Match when={props.message.type === "user"}>
-        <UserMessage message={props.message as SessionMessageUser} />
+        <UserMessage message={props.message as SessionMessageUser} turn={props.turn} />
       </Match>
       <Match when={props.message.type === "shell"}>
         <ShellMessage message={props.message as Extract<SessionMessageInfo, { type: "shell" }>} />
@@ -2533,7 +2642,7 @@ function ShellMessage(props: { message: Extract<SessionMessageInfo, { type: "she
   )
 }
 
-function UserMessage(props: { message: SessionMessageUser }) {
+function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
   const ctx = use()
   const newDesigns = useNewDesigns()
   const data = useData()
@@ -2553,6 +2662,29 @@ function UserMessage(props: { message: SessionMessageUser }) {
   const mode = themes.mode
   const [hover, setHover] = createSignal(false)
   const color = createMemo(() => local.agent.color(data.session.get(ctx.sessionID)?.agent ?? "build"))
+  // Rendered rows of the whole prompt; the card clamps them while it stays folded.
+  const [overflow, setOverflow] = createSignal(false)
+  let card: BoxRenderable | undefined
+  const promptOpen = () => (props.turn ? ctx.turn.promptOpen(props.turn.promptID) : true)
+  const folded = () => Boolean(props.turn) && overflow() && !promptOpen()
+  const answerOpen = () => (props.turn ? ctx.turn.answerOpen(props.turn.promptID) : true)
+  // The turn still being answered cannot be folded away; it folds when the next prompt arrives.
+  const newest = () => Boolean(props.turn) && ctx.turn.newest() === props.turn?.promptID
+  const toggle = (event: MouseEvent, run: () => void) => {
+    if (renderer.getSelection()?.getSelectedText()) return
+    if (clickedLink(renderer, event)) return
+    run()
+  }
+  const compaction = createMemo(() => {
+    const messages = data.session.message.list(ctx.sessionID)
+    const start = messages.findIndex((message) => message.id === props.message.id)
+    if (start === -1) return false
+    for (const message of messages.slice(start + 1)) {
+      if (message.type === "user") return false
+      if (message.type === "compaction") return true
+    }
+    return false
+  })
   const delivery = createMemo(() => ctx.pendingDelivery(props.message.id))
   const dialog = useDialog()
   const renderer = useRenderer()
@@ -2564,6 +2696,7 @@ function UserMessage(props: { message: SessionMessageUser }) {
   return (
     <Show when={props.message.text.trim() || files().length || skills().length}>
       <box
+        ref={(node) => (card = node)}
         border={["left"]}
         borderColor={delivery() ? theme.border.base : color()}
         customBorderChars={SplitBorder.customBorderChars}
@@ -2611,6 +2744,8 @@ function UserMessage(props: { message: SessionMessageUser }) {
           <FindText
             part={{ messageID: props.message.id, partID: "message", text: props.message.text }}
             fg={theme.text.base}
+            maxHeight={folded() ? PROMPT_CARD_ROWS : undefined}
+            measure={(lines) => setOverflow(lines > PROMPT_CARD_ROWS)}
           />
           <Show when={skills().length}>
             <box flexDirection="row" paddingTop={1} gap={1} flexWrap="wrap">
@@ -2658,6 +2793,37 @@ function UserMessage(props: { message: SessionMessageUser }) {
                   )
                 }}
               </For>
+            </box>
+          </Show>
+          <Show when={overflow()}>
+            <box
+              paddingTop={1}
+              onMouseUp={(event) =>
+                toggle(event, () => {
+                  if (props.turn) ctx.turn.togglePrompt(props.turn.promptID, card)
+                })
+              }
+            >
+              <text fg={theme.text.muted} wrapMode="none" truncate>
+                {promptOpen() ? "▾ свернуть промт" : "▸ развернуть промт"}
+              </text>
+            </box>
+          </Show>
+          {/* The answer hides behind the prompt: a folded prompt has no answer toggle yet. */}
+          <Show when={props.turn && !folded() && !newest()}>
+            <box
+              paddingTop={1}
+              onMouseUp={(event) =>
+                toggle(event, () => {
+                  const promptID = props.turn?.promptID
+                  if (promptID) ctx.turn.toggleAnswer(promptID, card)
+                })
+              }
+            >
+              <text fg={theme.text.muted} wrapMode="none" truncate>
+                {answerOpen() ? "▾ ответ модели" : "▸ ответ модели"}
+                {compaction() ? " (Compaction)" : ""}
+              </text>
             </box>
           </Show>
         </box>
