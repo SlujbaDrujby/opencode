@@ -71,7 +71,7 @@ const defaultSummaryResponse = () =>
       },
     }),
   )
-let respond: () => Stream.Stream<StreamEvent> = defaultSummaryResponse
+let respond = defaultSummaryResponse
 const model = languageModel({
   id: "summary-model",
   provider: "test",
