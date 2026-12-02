@@ -23,6 +23,13 @@ export function clock(input: number): string {
   return clockFormat.format(input)
 }
 
+const fullDayFormat = new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "2-digit", year: "numeric" })
+
+/** The clock, then the full day: the order a reader finds a message by. */
+export function timedate(input: number): string {
+  return `${clock(input)} ${fullDayFormat.format(input)}`
+}
+
 /** The clock, prefixed with its day when the message is not from today. */
 export function stamp(input: number): string {
   const date = new Date(input)

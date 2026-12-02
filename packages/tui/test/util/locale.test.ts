@@ -19,6 +19,13 @@ test("rolls the compact form over at the rounding boundary", () => {
   expect(Locale.number(1000000)).toBe("1.0M")
 })
 
+test("shows a time with the clock first, then the full day", () => {
+  const at = new Date(2026, 11, 2, 6, 39, 22).getTime()
+  const value = Locale.timedate(at)
+  expect(value).toMatch(/^\d{2}:\d{2}:\d{2} \d{2}\.\d{2}\.\d{4}$/)
+  expect(value.endsWith("02.12.2026")).toBe(true)
+})
+
 test("splits the prompt's own send time from its text", () => {
   expect(Locale.splitPromptStamp("привет\n\n23:10:45 01.12.2026")).toEqual({
     body: "привет",
