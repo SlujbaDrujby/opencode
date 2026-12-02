@@ -2489,6 +2489,14 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
   const text = () =>
     props.message.status === "failed" ? (cancelled() ? "" : props.message.error.message) : props.message.summary
   const content = createMemo(() => text().trim())
+  // The summary is the whole compacted history: the header already names it, so the body opens on
+  // request. A summary still streaming stays open, otherwise the reader watches an empty block.
+  const [opened, setOpened] = createSignal(false)
+  const open = () => props.message.status === "running" || opened()
+  const fold = (event: MouseEvent) => {
+    event.stopPropagation()
+    setOpened((current) => !current)
+  }
   const links = useSessionLinks()
   const find = useFindHighlight(() => ({ messageID: props.message.id, partID: "message", text: content() }))
   const color = () => (status() === "failed" && !cancelled() ? theme.text.feedback.error.base : theme.text.muted)
@@ -2503,7 +2511,7 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
   }
   return (
     <box>
-      <box flexDirection="row" alignItems="center">
+      <box flexDirection="row" alignItems="center" onMouseUp={fold}>
         <box border={["top"]} borderColor={color()} flexGrow={1} />
         <box flexDirection="row" gap={1} paddingLeft={1} paddingRight={1}>
           <Switch>
@@ -2530,7 +2538,14 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
         </box>
         <box border={["top"]} borderColor={color()} flexGrow={1} />
       </box>
-      <Show when={content()}>
+      <Show when={content() && status() !== "running"}>
+        <box paddingTop={1} paddingLeft={3} onMouseUp={fold}>
+          <text fg={theme.text.muted} wrapMode="none" truncate>
+            {open() ? "▾ сводка" : "▸ сводка"}
+          </text>
+        </box>
+      </Show>
+      <Show when={content() && open()}>
         <box paddingTop={1} paddingLeft={3}>
           <markdown
             ref={(renderable) => {
@@ -2699,6 +2714,8 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
   const toggle = (event: MouseEvent, run: () => void) => {
     if (renderer.getSelection()?.getSelectedText()) return
     if (clickedLink(renderer, event)) return
+    // The prompt body opens the message actions; a fold control only folds.
+    event.stopPropagation()
     run()
   }
   const compaction = createMemo(() => {
