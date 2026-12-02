@@ -2200,14 +2200,6 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
   const tokensPerSecond = createMemo(() => SessionTurn.tokensPerSecond(messages(), props.message, turn()))
   const interrupted = createMemo(() => props.message.error?.message === "Step interrupted")
   const freeLimit = createMemo(() => props.message.error?.type === "provider.free-limit")
-  const times = createMemo(() => {
-    const created = Locale.stamp(props.message.time.created)
-    const completed = props.message.time.completed
-    // The whole span only fits a wide terminal; a narrow one keeps the start and drops the day.
-    if (ctx.terminal.width >= 60) return completed === undefined ? created : `${created} → ${Locale.clock(completed)}`
-    if (ctx.terminal.width >= 36) return Locale.clock(props.message.time.created)
-    return ""
-  })
   const limitNotice = useLimitNotice(() => props.message)
   return (
     <>
@@ -2234,7 +2226,6 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
           <Show when={ctx.terminal.width >= 28}>
             <span style={{ fg: theme.text.muted }}> · {model()}</span>
           </Show>
-          <Show when={times()}>{(value) => <span style={{ fg: theme.text.muted }}> · {value()}</span>}</Show>
           <Show when={duration() && (ctx.terminal.width < 28 || ctx.terminal.width >= 36)}>
             <span style={{ fg: theme.text.muted }}> · {Locale.duration(duration())}</span>
           </Show>
@@ -2244,6 +2235,13 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
           <Show when={interrupted()}>
             <span style={{ fg: theme.text.muted }}> · interrupted</span>
           </Show>
+        </text>
+      </box>
+      {/* The answer's own time: right aligned and in the attention colour, the
+          same way a prompt shows when it was sent. */}
+      <box flexDirection="row" justifyContent="flex-end" width="100%" marginTop={1}>
+        <text fg={theme.text.feedback.info.base} wrapMode="none" truncate>
+          {Locale.timedate(props.message.time.completed ?? props.message.time.created)}
         </text>
       </box>
     </>
@@ -2675,11 +2673,11 @@ function UserMessage(props: { message: SessionMessageUser }) {
               </For>
             </box>
           </Show>
-          <box flexDirection="row" justifyContent="flex-end" paddingTop={1}>
+          <box flexDirection="row" justifyContent="flex-end" width="100%" paddingTop={1}>
             {/* The time is the one line worth finding by eye: the palette's attention
-                colour (Nord orange in mytheme) instead of the muted text colour. */}
-            <text fg={theme.text.feedback.warning.base} wrapMode="none" truncate>
-              {prompt().stamp ?? Locale.stamp(props.message.time.created)}
+                colour (blue in mytheme) instead of the muted text colour. */}
+            <text fg={theme.text.feedback.info.base} wrapMode="none" truncate>
+              {prompt().stamp ?? Locale.timedate(props.message.time.created)}
             </text>
           </box>
         </box>
