@@ -331,17 +331,41 @@ export function Session(props: {
     return index === -1 ? true : defaultAnswerExpanded(index, turns().length)
   }
   const turnPromptOpen = (promptID: string) => sessionTabs.turnState(sessionID, promptID)?.prompt ?? false
-  // Key commands act on the turn the reader navigated to, falling back to the newest one.
+  // Key commands act on the turn the reader navigated to, then on the one at the top of the viewport,
+  // and only then on the newest one.
   const turnUnderCursor = () => {
     const messageID = navigationMessage()
     const index = messageID ? rows.findIndex((row) => row.type === "message" && row.messageID === messageID) : -1
-    return index === -1 ? turns().at(-1) : turnByRow()[index]
+    if (index !== -1) return turnByRow()[index]
+    const top = !scroll || scroll.isDestroyed
+      ? undefined
+      : anchors.list().find((anchor) => anchor.node.y + anchor.node.height > scroll.viewport.y)
+    const target = top?.target
+    if (target?.type === "part") {
+      const refMessage = target.ref.messageID
+      const at = rows.findIndex((row) =>
+        row.type === "part" ? row.ref.messageID === refMessage : row.type === "message" && row.messageID === refMessage,
+      )
+      if (at !== -1 && turnByRow()[at]) return turnByRow()[at]
+    }
+    return turns().at(-1)
   }
-  // A row belongs to an answer that the reader has not opened; the prompt row itself always shows.
+  // Rows of an answer the reader has not opened stay out of the transcript; the prompt row always shows.
+  // Rows above the first loaded prompt are the tail of the previous turn — a page boundary cut it off —
+  // so they follow that turn instead of flashing open until the prompt row arrives.
   const rowFolded = (index: number) => {
     const turn = turnByRow()[index]
-    if (!turn || turn.start === index) return false
+    const first = turns()[0]
+    if (!turn) return Boolean(first) && index < first.start && !turnAnswerOpen(first.promptID)
+    if (turn.start === index) return false
     return !turnAnswerOpen(turn.promptID)
+  }
+  // Answer rows below the mounted window would expand into nothing, so pull the window over the turn.
+  const revealTurnRows = (promptID: string) => {
+    const turn = turns().find((item) => item.promptID === promptID)
+    const end = visibleRowsEnd()
+    if (!turn || end === undefined || end >= turn.end) return
+    setVisibleRowsEnd(turn.end === rows.length ? undefined : turn.end)
   }
   const [awayFromBottom, setAwayFromBottom] = createSignal(false)
   const [latestHovered, setLatestHovered] = createSignal(false)
@@ -1404,6 +1428,7 @@ export function Session(props: {
       run: () => {
         const turn = turnUnderCursor()
         if (!turn || turn.promptID === turns().at(-1)?.promptID) return
+        if (!turnAnswerOpen(turn.promptID)) revealTurnRows(turn.promptID)
         sessionTabs.setTurnState(sessionID, turn.promptID, { answer: !turnAnswerOpen(turn.promptID) })
         afterLayout(saveScrollAnchor)
       },
@@ -1708,6 +1733,7 @@ export function Session(props: {
           promptOpen: (promptID) => turnPromptOpen(promptID),
           newest: () => turns().at(-1)?.promptID,
           toggleAnswer: (promptID, anchor) => {
+            if (!turnAnswerOpen(promptID)) revealTurnRows(promptID)
             if (anchor) afterLayout(scroll.anchor(anchor))
             sessionTabs.setTurnState(sessionID, promptID, { answer: !turnAnswerOpen(promptID) })
             afterLayout(saveScrollAnchor)
