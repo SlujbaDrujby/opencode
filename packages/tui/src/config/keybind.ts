@@ -192,6 +192,8 @@ export const Definitions = {
   "session.message.previous": keybind("none", "Navigate to previous message"),
   "session.message.user.next": keybind("super+alt+]", "Navigate to next user message"),
   "session.message.user.previous": keybind("super+alt+[", "Navigate to previous user message"),
+  "session.turn.answer": keybind("alt+]", "Fold or unfold the answer of the turn under navigation"),
+  "session.turn.prompt": keybind("alt+[", "Fold or unfold the prompt of the turn under navigation"),
   "session.messages_last_user": keybind("alt+end", "Navigate to last user message"),
   "messages.copy": keybind("<leader>y", "Copy message"),
   "session.undo": keybind("<leader>u", "Undo message"),
