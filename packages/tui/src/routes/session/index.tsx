@@ -2198,14 +2198,6 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
   const tokensPerSecond = createMemo(() => SessionTurn.tokensPerSecond(messages(), props.message, turn()))
   const interrupted = createMemo(() => props.message.error?.message === "Step interrupted")
   const freeLimit = createMemo(() => props.message.error?.type === "provider.free-limit")
-  const times = createMemo(() => {
-    const created = Locale.stamp(props.message.time.created)
-    const completed = props.message.time.completed
-    // The whole span only fits a wide terminal; a narrow one keeps the start and drops the day.
-    if (ctx.terminal.width >= 60) return completed === undefined ? created : `${created} → ${Locale.clock(completed)}`
-    if (ctx.terminal.width >= 36) return Locale.clock(props.message.time.created)
-    return ""
-  })
   const limitNotice = useLimitNotice(() => props.message)
   return (
     <>
@@ -2232,7 +2224,6 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
           <Show when={ctx.terminal.width >= 28}>
             <span style={{ fg: theme.text.muted }}> · {model()}</span>
           </Show>
-          <Show when={times()}>{(value) => <span style={{ fg: theme.text.muted }}> · {value()}</span>}</Show>
           <Show when={duration() && (ctx.terminal.width < 28 || ctx.terminal.width >= 36)}>
             <span style={{ fg: theme.text.muted }}> · {Locale.duration(duration())}</span>
           </Show>
