@@ -315,7 +315,14 @@ const textRow = (node: TextBufferRenderable, offset: number) => () =>
   node.isDestroyed ? undefined : node.y + offsetRow(node.lineInfo, node.plainText, offset)
 
 /** Plain transcript text with its Find matches painted. */
-export function FindText(props: { part: FindPart; fg: TextRenderable["fg"] }) {
+export function FindText(props: {
+  part: FindPart
+  fg: TextRenderable["fg"]
+  /** Clamp the rendered lines; the full text stays in memory and reports its own height. */
+  maxHeight?: number
+  /** Rendered line count of the whole text, independent of `maxHeight`. */
+  measure?: (lines: number) => void
+}) {
   const ctx = use()
   const theme = useTheme()
   let node: TextRenderable | undefined
@@ -355,8 +362,18 @@ export function FindText(props: { part: FindPart; fg: TextRenderable["fg"] }) {
     if (node && range) ctx.find.located({ ...props.part, occurrence }, textRow(node, range.start))
   })
 
+  createEffect(() => {
+    const text = node
+    const measure = props.measure
+    if (!text || !measure) return
+    const report = () => measure(Math.max(text.lineCount, text.virtualLineCount))
+    report()
+    text.on("resize", report)
+    onCleanup(() => text.off("resize", report))
+  })
+
   return (
-    <text ref={node} fg={props.fg}>
+    <text ref={node} fg={props.fg} maxHeight={props.maxHeight} overflow={props.maxHeight ? "hidden" : undefined}>
       <For each={pieces()}>
         {(piece) => (
           <Show when={piece.href} fallback={<span style={found(piece.occurrence)}>{piece.text}</span>}>
