@@ -20,15 +20,19 @@ test("rolls the compact form over at the rounding boundary", () => {
 })
 
 test("splits the prompt's own send time from its text", () => {
+  expect(Locale.splitPromptStamp("привет\n\n23:10:45 01.12.2026")).toEqual({
+    body: "привет",
+    stamp: "23:10:45 01.12.2026",
+  })
   expect(Locale.splitPromptStamp("привет\n\n01.12.2026 23:10:45")).toEqual({
     body: "привет",
-    stamp: "01.12.2026 23:10:45",
+    stamp: "23:10:45 01.12.2026",
   })
   expect(Locale.splitPromptStamp("привет\n\n[время сообщения: 2026-12-01 23:10:45]")).toEqual({
     body: "привет",
-    stamp: "01.12.2026 23:10:45",
+    stamp: "23:10:45 01.12.2026",
   })
-  expect(Locale.splitPromptStamp("01.12.2026 23:10:45")).toEqual({ body: "", stamp: "01.12.2026 23:10:45" })
+  expect(Locale.splitPromptStamp("23:10:45 01.12.2026")).toEqual({ body: "", stamp: "23:10:45 01.12.2026" })
   expect(Locale.splitPromptStamp("привет без времени")).toEqual({ body: "привет без времени", stamp: undefined })
 })
 
