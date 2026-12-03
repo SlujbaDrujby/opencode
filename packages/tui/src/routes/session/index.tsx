@@ -2533,6 +2533,9 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
       <box flexDirection="row" alignItems="center" onMouseUp={fold}>
         <box border={["top"]} borderColor={color()} flexGrow={1} />
         <box flexDirection="row" gap={1} paddingLeft={1} paddingRight={1}>
+          <Show when={content() && status() !== "running"}>
+            <text fg={theme.text.muted}>{open() ? "▾ Expand" : "▸ Expand"}</text>
+          </Show>
           <Switch>
             <Match when={status() === "running"}>
               <Show when={ctx.config.animations ?? true} fallback={<text fg={color()}>⋯</text>}>
@@ -2557,11 +2560,6 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
         </box>
         <box border={["top"]} borderColor={color()} flexGrow={1} />
       </box>
-      <Show when={content() && status() !== "running"}>
-        <box paddingTop={1}>
-          <FoldBar label="Expand" open={open()} indent={3} onToggle={fold} />
-        </box>
-      </Show>
       <Show when={content() && open()}>
         <box paddingTop={1} paddingLeft={3}>
           <markdown
@@ -2589,12 +2587,11 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
  * its top and bottom edges. The border keeps the surface colour until hover, so the strip has one
  * height and the transcript below does not jump when the pointer arrives.
  */
-function FoldBar(props: { label: string; open: boolean; indent?: number; onToggle: (event: MouseEvent) => void }) {
+function FoldBar(props: { label: string; open: boolean; onToggle: (event: MouseEvent) => void }) {
   const theme = useTheme()
   const [hover, setHover] = createSignal(false)
   return (
     <box
-      paddingLeft={props.indent}
       backgroundColor={theme.background.raised.high}
       border={["top", "bottom"]}
       borderStyle="heavy"
