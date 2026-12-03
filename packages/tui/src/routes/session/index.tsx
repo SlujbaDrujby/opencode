@@ -2611,8 +2611,11 @@ function FoldBar(props: { label: string; open: boolean; onToggle: (event: MouseE
 /**
  * The answer strip of a transcript card: who answered on the left, the disclosure dead centre and
  * the compaction mark on the right. Both flanks grow from the same basis, so the middle stays
- * centred whatever the model name is. The strip keeps the surface colour until hover, so the
- * transcript below does not jump when the pointer arrives.
+ * centred whatever the model name is.
+ *
+ * Only the text row is filled: the heavy rules above and below are painted with the card colour
+ * until hover, so the strip reads as one row and the rules arrive on hover instead of the fill.
+ * The rules stay in the layout either way, which is what keeps the transcript from jumping.
  */
 function AnswerBar(props: {
   agent: string
@@ -2629,10 +2632,10 @@ function AnswerBar(props: {
     <box
       flexDirection="row"
       alignItems="center"
-      backgroundColor={surface}
+      backgroundColor={hover() ? theme.background.raised.base : surface}
       border={["top", "bottom"]}
       borderStyle="heavy"
-      borderColor={hover() ? theme.border.base : surface}
+      borderColor={hover() ? theme.border.base : theme.background.raised.base}
       onMouseOver={() => setHover(true)}
       onMouseOut={() => setHover(false)}
       onMouseUp={(event) => {
@@ -2905,7 +2908,7 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
             dialog.replace(() => <DialogMessage messageID={messageID} sessionID={ctx.sessionID} />)
           }}
           paddingTop={1}
-          paddingBottom={1}
+          paddingBottom={props.turn && !folded() ? 0 : 1}
           paddingLeft={2}
           paddingRight={2}
           backgroundColor={hover() ? theme.decrease(theme.background.raised.base) : theme.background.raised.base}
@@ -2982,24 +2985,22 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
               middle and the compaction mark on the right. A folded prompt hides its answer, and the
               newest turn cannot be folded yet, so it carries no disclosure. */}
           <Show when={props.turn && !folded()}>
-            <box paddingTop={1}>
-              <AnswerBar
-                agent={Locale.titlecase(turnAgent())}
-                model={turnModel()}
-                color={turnColor()}
-                open={answerOpen()}
-                compaction={compaction()}
-                onToggle={
-                  newest()
-                    ? undefined
-                    : (event) =>
-                        toggle(event, () => {
-                          const promptID = props.turn?.promptID
-                          if (promptID) ctx.turn.toggleAnswer(promptID, card)
-                        })
-                }
-              />
-            </box>
+            <AnswerBar
+              agent={Locale.titlecase(turnAgent())}
+              model={turnModel()}
+              color={turnColor()}
+              open={answerOpen()}
+              compaction={compaction()}
+              onToggle={
+                newest()
+                  ? undefined
+                  : (event) =>
+                      toggle(event, () => {
+                        const promptID = props.turn?.promptID
+                        if (promptID) ctx.turn.toggleAnswer(promptID, card)
+                      })
+              }
+            />
           </Show>
         </box>
       </box>
