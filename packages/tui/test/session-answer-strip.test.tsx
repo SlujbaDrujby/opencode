@@ -69,7 +69,7 @@ test("the answer strip names the reply and folds it", async () => {
     await setup.waitForFrame((frame) => frame.includes("Turn 00 prompt"))
     await setup.waitForVisualIdle({ quietFrames: 3 })
     const lines = setup.captureCharFrame().split("\n")
-    const folded = lines.findIndex((line) => line.includes("Expande reponse"))
+    const folded = lines.findIndex((line) => line.includes("Expand response"))
     expect(folded).toBeGreaterThan(0)
     expect(lines[folded]).toContain("Build · fixture/fixture")
     expect(lines[folded]).toContain("▸")
