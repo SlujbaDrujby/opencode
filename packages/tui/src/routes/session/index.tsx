@@ -2608,6 +2608,63 @@ function FoldBar(props: { label: string; open: boolean; onToggle: (event: MouseE
   )
 }
 
+/**
+ * The answer strip of a transcript card: who answered on the left, the disclosure dead centre and
+ * the compaction mark on the right. Both flanks grow from the same basis, so the middle stays
+ * centred whatever the model name is. The strip keeps the surface colour until hover, so the
+ * transcript below does not jump when the pointer arrives.
+ */
+function AnswerBar(props: {
+  agent: string
+  model?: string
+  color: RGBA
+  open: boolean
+  compaction: boolean
+  onToggle?: (event: MouseEvent) => void
+}) {
+  const theme = useTheme()
+  const [hover, setHover] = createSignal(false)
+  const surface = theme.background.raised.high
+  return (
+    <box
+      flexDirection="row"
+      alignItems="center"
+      backgroundColor={surface}
+      border={["top", "bottom"]}
+      borderStyle="heavy"
+      borderColor={hover() ? theme.border.base : surface}
+      onMouseOver={() => setHover(true)}
+      onMouseOut={() => setHover(false)}
+      onMouseUp={(event) => {
+        // The strip is its own target: without a disclosure it still must not open the actions.
+        event.stopPropagation()
+        props.onToggle?.(event)
+      }}
+    >
+      <box flexDirection="row" flexGrow={1} flexBasis={0} minWidth={0} paddingLeft={1}>
+        <text wrapMode="none" truncate>
+          <span style={{ fg: props.color }}>{props.agent}</span>
+          <Show when={props.model}>
+            {(model) => <span style={{ fg: theme.text.muted }}>{` · ${model()}`}</span>}
+          </Show>
+        </text>
+      </box>
+      <Show when={props.onToggle}>
+        <text fg={theme.text.muted} wrapMode="none" flexShrink={0}>
+          {props.open ? "▾ Expande reponse" : "▸ Expande reponse"}
+        </text>
+      </Show>
+      <box flexDirection="row" justifyContent="flex-end" flexGrow={1} flexBasis={0} minWidth={0} paddingRight={1}>
+        <Show when={props.compaction}>
+          <text fg={theme.text.muted} wrapMode="none" truncate>
+            Compaction
+          </text>
+        </Show>
+      </box>
+    </box>
+  )
+}
+
 function CompactionQueued() {
   const theme = useTheme()
   return (
@@ -2744,6 +2801,35 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
   const mode = themes.mode
   const [hover, setHover] = createSignal(false)
   const color = createMemo(() => local.agent.color(data.session.get(ctx.sessionID)?.agent ?? "build"))
+  // The mode and the model that answered this prompt: the first reply in its turn. An old prompt
+  // keeps its own colours after the session switches to another mode or model.
+  const turnAgent = createMemo(() => {
+    const messages = data.session.message.list(ctx.sessionID)
+    const start = messages.findIndex((message) => message.id === props.message.id)
+    if (start !== -1)
+      for (const message of messages.slice(start + 1)) {
+        if (message.type === "assistant") return message.agent
+        if (message.type === "user" || message.type === "synthetic" || message.type === "idle") break
+      }
+    return data.session.get(ctx.sessionID)?.agent ?? "build"
+  })
+  const turnColor = createMemo(() => local.agent.color(turnAgent()))
+  const turnModel = createMemo(() => {
+    const messages = data.session.message.list(ctx.sessionID)
+    const start = messages.findIndex((message) => message.id === props.message.id)
+    if (start === -1) return
+    for (const message of messages.slice(start + 1)) {
+      if (message.type === "user") return
+      if (message.type !== "assistant") continue
+      return (
+        ctx
+          .models()
+          .find((item) => item.providerID === message.model.providerID && item.id === message.model.id)?.name ??
+        `${message.model.providerID}/${message.model.id}`
+      )
+    }
+    return
+  })
   // Rendered rows of the whole prompt; the card clamps them while it stays folded.
   const [overflow, setOverflow] = createSignal(false)
   let card: BoxRenderable | undefined
@@ -2892,17 +2978,25 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
               />
             </box>
           </Show>
-          {/* The answer hides behind the prompt: a folded prompt has no answer toggle yet. */}
-          <Show when={props.turn && !folded() && !newest()}>
+          {/* The answer strip names the mode and model that answered, keeps the disclosure in the
+              middle and the compaction mark on the right. A folded prompt hides its answer, and the
+              newest turn cannot be folded yet, so it carries no disclosure. */}
+          <Show when={props.turn && !folded()}>
             <box paddingTop={1}>
-              <FoldBar
-                label={`Model response${compaction() ? " (Compaction)" : ""}`}
+              <AnswerBar
+                agent={Locale.titlecase(turnAgent())}
+                model={turnModel()}
+                color={turnColor()}
                 open={answerOpen()}
-                onToggle={(event) =>
-                  toggle(event, () => {
-                    const promptID = props.turn?.promptID
-                    if (promptID) ctx.turn.toggleAnswer(promptID, card)
-                  })
+                compaction={compaction()}
+                onToggle={
+                  newest()
+                    ? undefined
+                    : (event) =>
+                        toggle(event, () => {
+                          const promptID = props.turn?.promptID
+                          if (promptID) ctx.turn.toggleAnswer(promptID, card)
+                        })
                 }
               />
             </box>
