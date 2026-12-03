@@ -2743,7 +2743,7 @@ function AnswerBar(props: {
       </box>
       <Show when={props.onToggle}>
         <text fg={theme.text.muted} wrapMode="none" flexShrink={0}>
-          {props.open ? "▾ Expande reponse" : "▸ Expande reponse"}
+          {props.open ? "▾ Expand response" : "▸ Expand response"}
         </text>
       </Show>
       <box flexDirection="row" justifyContent="flex-end" flexGrow={1} flexBasis={0} minWidth={0} paddingRight={1}>
