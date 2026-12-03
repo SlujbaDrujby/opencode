@@ -102,7 +102,7 @@ import { PermissionPrompt } from "./permission"
 import { FormPrompt } from "./form"
 import { DialogExportOptions } from "../../ui/dialog-export-options"
 import { DialogExportResult } from "../../ui/dialog-export-result"
-import { useCompactionFoldExperiment, useConfig, useNewDesigns, useSessionFindExperiment } from "../../config"
+import { useCompactionFoldExperiment, useConfig, useNewDesigns, useSessionFindExperiment, useTranscriptCards } from "../../config"
 import { useRichMedia } from "../../config/flag"
 import { useMedia } from "../../context/media"
 import { serverFileExists } from "../../component/media/file"
@@ -435,8 +435,11 @@ export function Session(props: {
   const [synced, setSynced] = createSignal(false)
   const sessionTabs = useSessionTabs()
   if (embedded()) onCleanup(sessionTabs.retain(sessionID))
+  const cards = useTranscriptCards()
   // Transcript cards: a prompt and everything up to the next prompt fold as one turn.
-  const turns = createMemo(() => turnRanges(rows, (messageID) => data.session.message.get(route.sessionID, messageID)))
+  const turns = createMemo(() =>
+    cards() ? turnRanges(rows, (messageID) => data.session.message.get(route.sessionID, messageID)) : [],
+  )
   const turnByRow = createMemo(() => turnRowMap(rows, turns()))
   const turnAnswerOpen = (promptID: string) => {
     const saved = sessionTabs.turnState(sessionID, promptID)
