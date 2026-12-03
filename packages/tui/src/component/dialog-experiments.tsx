@@ -47,6 +47,12 @@ export const experiments: Experiment[] = [
     description: "Inline video, a fullscreen media viewer and picture-in-picture",
     flag: "rich_media",
   },
+  {
+    id: "transcript-cards",
+    title: "Transcript cards",
+    description: "Fold each prompt and its answer into one card; /folding folds or unfolds all",
+    default: true,
+  },
 ]
 
 export function DialogExperiments() {
