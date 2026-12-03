@@ -1448,6 +1448,22 @@ export function Session(props: {
       },
     },
     {
+      title: "Fold or unfold all answers",
+      id: "session.turn.folding",
+      group: "Session",
+      slash: { name: "folding" },
+      palette: undefined,
+      run: () => {
+        const ranges = turns()
+        // The newest turn is still being answered and has no toggle of its own.
+        const answers = ranges.filter((turn) => turn.promptID !== ranges.at(-1)?.promptID)
+        if (!answers.length) return
+        const open = answers.some((turn) => turnAnswerOpen(turn.promptID))
+        answers.forEach((turn) => sessionTabs.setTurnState(sessionID, turn.promptID, { answer: !open }))
+        afterLayout(saveScrollAnchor)
+      },
+    },
+    {
       title: `Verbosity: ${Locale.titlecase(verbosity())}`,
       id: "session.verbosity.cycle",
       group: "Session",
@@ -2549,10 +2565,8 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
         <box border={["top"]} borderColor={color()} flexGrow={1} />
       </box>
       <Show when={content() && status() !== "running"}>
-        <box paddingTop={1} paddingLeft={3} onMouseUp={fold}>
-          <text fg={theme.text.muted} wrapMode="none" truncate>
-            {open() ? "▾ сводка" : "▸ сводка"}
-          </text>
+        <box paddingTop={1}>
+          <FoldBar label="Expand" open={open()} indent={3} onToggle={fold} />
         </box>
       </Show>
       <Show when={content() && open()}>
@@ -2574,6 +2588,33 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
           />
         </box>
       </Show>
+    </box>
+  )
+}
+
+/**
+ * The disclosure strip of a transcript card. A lighter surface marks the target; hovering draws
+ * its top and bottom edges. The border keeps the surface colour until hover, so the strip has one
+ * height and the transcript below does not jump when the pointer arrives.
+ */
+function FoldBar(props: { label: string; open: boolean; indent?: number; onToggle: (event: MouseEvent) => void }) {
+  const theme = useTheme()
+  const [hover, setHover] = createSignal(false)
+  return (
+    <box
+      paddingLeft={props.indent}
+      backgroundColor={theme.background.raised.high}
+      border={["top", "bottom"]}
+      borderStyle="heavy"
+      borderColor={hover() ? theme.border.base : theme.background.raised.high}
+      onMouseOver={() => setHover(true)}
+      onMouseOut={() => setHover(false)}
+      onMouseUp={props.onToggle}
+    >
+      <text fg={theme.text.muted} wrapMode="none" truncate>
+        {props.open ? "▾ " : "▸ "}
+        {props.label}
+      </text>
     </box>
   )
 }
@@ -2881,34 +2922,31 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
             </box>
           </Show>
           <Show when={overflow()}>
-            <box
-              paddingTop={1}
-              onMouseUp={(event) =>
-                toggle(event, () => {
-                  if (props.turn) ctx.turn.togglePrompt(props.turn.promptID, card)
-                })
-              }
-            >
-              <text fg={theme.text.muted} wrapMode="none" truncate>
-                {promptOpen() ? "▾ свернуть промт" : "▸ развернуть промт"}
-              </text>
+            <box paddingTop={1}>
+              <FoldBar
+                label="Prompt"
+                open={promptOpen()}
+                onToggle={(event) =>
+                  toggle(event, () => {
+                    if (props.turn) ctx.turn.togglePrompt(props.turn.promptID, card)
+                  })
+                }
+              />
             </box>
           </Show>
           {/* The answer hides behind the prompt: a folded prompt has no answer toggle yet. */}
           <Show when={props.turn && !folded() && !newest()}>
-            <box
-              paddingTop={1}
-              onMouseUp={(event) =>
-                toggle(event, () => {
-                  const promptID = props.turn?.promptID
-                  if (promptID) ctx.turn.toggleAnswer(promptID, card)
-                })
-              }
-            >
-              <text fg={theme.text.muted} wrapMode="none" truncate>
-                {answerOpen() ? "▾ ответ модели" : "▸ ответ модели"}
-                {compaction() ? " (Compaction)" : ""}
-              </text>
+            <box paddingTop={1}>
+              <FoldBar
+                label={`Model response${compaction() ? " (Compaction)" : ""}`}
+                open={answerOpen()}
+                onToggle={(event) =>
+                  toggle(event, () => {
+                    const promptID = props.turn?.promptID
+                    if (promptID) ctx.turn.toggleAnswer(promptID, card)
+                  })
+                }
+              />
             </box>
           </Show>
           <box flexDirection="row" justifyContent="space-between" gap={1} width="100%" paddingTop={1}>
