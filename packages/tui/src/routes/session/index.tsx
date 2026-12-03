@@ -2543,6 +2543,9 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
       <box flexDirection="row" alignItems="center" onMouseUp={fold}>
         <box border={["top"]} borderColor={color()} flexGrow={1} />
         <box flexDirection="row" gap={1} paddingLeft={1} paddingRight={1}>
+          <Show when={content() && status() !== "running"}>
+            <text fg={theme.text.muted}>{open() ? "▾ Expand" : "▸ Expand"}</text>
+          </Show>
           <Switch>
             <Match when={status() === "running"}>
               <Show when={ctx.config.animations ?? true} fallback={<text fg={color()}>⋯</text>}>
@@ -2567,11 +2570,6 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
         </box>
         <box border={["top"]} borderColor={color()} flexGrow={1} />
       </box>
-      <Show when={content() && status() !== "running"}>
-        <box paddingTop={1}>
-          <FoldBar label="Expand" open={open()} indent={3} onToggle={fold} />
-        </box>
-      </Show>
       <Show when={content() && open()}>
         <box paddingTop={1} paddingLeft={3}>
           <markdown
@@ -2600,12 +2598,11 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
  * its top and bottom edges. The border keeps the surface colour until hover, so the strip has one
  * height and the transcript below does not jump when the pointer arrives.
  */
-function FoldBar(props: { label: string; open: boolean; indent?: number; onToggle: (event: MouseEvent) => void }) {
+function FoldBar(props: { label: string; open: boolean; onToggle: (event: MouseEvent) => void }) {
   const theme = useTheme()
   const [hover, setHover] = createSignal(false)
   return (
     <box
-      paddingLeft={props.indent}
       backgroundColor={theme.background.raised.high}
       border={["top", "bottom"]}
       borderStyle="heavy"
@@ -2937,6 +2934,19 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
               />
             </box>
           </Show>
+          <box flexDirection="row" justifyContent="space-between" gap={1} width="100%" paddingTop={1}>
+            <text wrapMode="none" truncate flexGrow={1} flexShrink={1} minWidth={0}>
+              <span style={{ fg: color() }}>{Locale.titlecase(agent())}</span>
+              <Show when={model()}>
+                {(name) => <span style={{ fg: theme.text.muted }}>{` · ${name()}`}</span>}
+              </Show>
+            </text>
+            {/* The prompt's time wears the colour of the mode it was sent in, the same
+                one as the left border, and italics to set it apart from the text. */}
+            <text fg={color()} attributes={TextAttributes.ITALIC} wrapMode="none" truncate flexShrink={0}>
+              {prompt().stamp ?? Locale.timedate(props.message.time.created)}
+            </text>
+          </box>
           {/* The answer hides behind the prompt: a folded prompt has no answer toggle yet. */}
           <Show when={props.turn && !folded() && !newest()}>
             <box paddingTop={1}>
@@ -2952,19 +2962,6 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
               />
             </box>
           </Show>
-          <box flexDirection="row" justifyContent="space-between" gap={1} width="100%" paddingTop={1}>
-            <text wrapMode="none" truncate flexGrow={1} flexShrink={1} minWidth={0}>
-              <span style={{ fg: color() }}>{Locale.titlecase(agent())}</span>
-              <Show when={model()}>
-                {(name) => <span style={{ fg: theme.text.muted }}>{` · ${name()}`}</span>}
-              </Show>
-            </text>
-            {/* The prompt's time wears the colour of the mode it was sent in, the same
-                one as the left border, and italics to set it apart from the text. */}
-            <text fg={color()} attributes={TextAttributes.ITALIC} wrapMode="none" truncate flexShrink={0}>
-              {prompt().stamp ?? Locale.timedate(props.message.time.created)}
-            </text>
-          </box>
         </box>
       </box>
     </Show>
