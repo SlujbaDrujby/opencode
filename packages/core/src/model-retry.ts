@@ -1,6 +1,6 @@
 export * as ModelRetry from "./model-retry.js"
 
-import { AIError, isFreeTierLimit, isRetryable, isThrottleFailure } from "@opencode/ai/effect"
+import { AIError, isFreeTierLimit, isThrottleFailure } from "@opencode/ai/effect"
 import { Clock, Duration, Effect, Pull, Schedule } from "effect"
 
 interface Input {
