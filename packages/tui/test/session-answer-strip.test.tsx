@@ -65,6 +65,14 @@ test("the answer strip names the reply and folds it", async () => {
   )
   try {
     await setup.waitForFrame((frame) => frame.includes("Turn 03 answer"))
+    await setup.waitForVisualIdle({ quietFrames: 3 })
+    // The newest turn cannot fold yet, so it carries no strip: a bare "Build · fixture/fixture" line
+    // is only the strip (the assistant header adds the duration, an older strip adds the disclosure).
+    const newest = setup.captureCharFrame().split("\n")
+    const bare = newest.filter(
+      (line) => line.includes("Build · fixture/fixture") && !line.includes("· 3ms") && !line.includes("Expand response"),
+    )
+    expect(bare).toEqual([])
     await setup.mockInput.pressKey("g", { ctrl: true })
     await setup.waitForFrame((frame) => frame.includes("Turn 00 prompt"))
     await setup.waitForVisualIdle({ quietFrames: 3 })
