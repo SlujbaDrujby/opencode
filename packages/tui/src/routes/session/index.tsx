@@ -1822,6 +1822,10 @@ export function Session(props: {
           sessionTabs.setGroupExpanded(sessionID, id, expanded)
           afterLayout(saveScrollAnchor)
         },
+        // A row that opens its own body stays where the reader clicked instead of sliding away.
+        anchorRow: (node) => {
+          if (node) afterLayout(scroll.anchor(node))
+        },
         turn: {
           answerOpen: (promptID) => turnAnswerOpen(promptID),
           promptOpen: (promptID) => turnPromptOpen(promptID),
@@ -2602,8 +2606,11 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
   // request. A summary still streaming stays open, otherwise the reader watches an empty block.
   const [opened, setOpened] = createSignal(false)
   const open = () => props.message.status === "running" || opened()
+  // The header keeps its viewport row while the summary opens below it, instead of sliding away.
+  let header: BoxRenderable | undefined
   const fold = (event: MouseEvent) => {
     event.stopPropagation()
+    ctx.anchorRow(header ?? null)
     setOpened((current) => !current)
   }
   const links = useSessionLinks()
@@ -2621,7 +2628,7 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
   }
   return (
     <box>
-      <box flexDirection="row" alignItems="center" onMouseUp={fold}>
+      <box ref={(node) => (header = node)} flexDirection="row" alignItems="center" onMouseUp={fold}>
         <box border={["top"]} borderColor={color()} flexGrow={1} />
         <box flexDirection="row" gap={1} paddingLeft={1} paddingRight={1}>
           <Show when={content() && status() !== "running"}>
@@ -2715,7 +2722,7 @@ function AnswerBar(props: {
   color: RGBA
   open: boolean
   compaction: boolean
-  onToggle?: (event: MouseEvent) => void
+  onToggle: (event: MouseEvent) => void
 }) {
   const theme = useTheme()
   const [hover, setHover] = createSignal(false)
@@ -2729,9 +2736,9 @@ function AnswerBar(props: {
       onMouseOver={() => setHover(true)}
       onMouseOut={() => setHover(false)}
       onMouseUp={(event) => {
-        // The strip is its own target: without a disclosure it still must not open the actions.
+        // The strip is its own target: folding it must not open the message actions.
         event.stopPropagation()
-        props.onToggle?.(event)
+        props.onToggle(event)
       }}
     >
       <box flexDirection="row" flexGrow={1} flexBasis={0} minWidth={0} paddingLeft={1}>
@@ -2742,11 +2749,9 @@ function AnswerBar(props: {
           </Show>
         </text>
       </box>
-      <Show when={props.onToggle}>
-        <text fg={theme.text.muted} wrapMode="none" flexShrink={0}>
-          {props.open ? "▾ Expand response" : "▸ Expand response"}
-        </text>
-      </Show>
+      <text fg={theme.text.muted} wrapMode="none" flexShrink={0}>
+        {props.open ? "▾ Expand response" : "▸ Expand response"}
+      </text>
       <box flexDirection="row" justifyContent="flex-end" flexGrow={1} flexBasis={0} minWidth={0} paddingRight={1}>
         <Show when={props.compaction}>
           <text fg={theme.text.muted} wrapMode="none" truncate>
@@ -3085,22 +3090,19 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
           </box>
           {/* The answer strip names the mode and model that answered, keeps the disclosure in the
               middle and the compaction mark on the right. A folded prompt hides its answer, and the
-              newest turn cannot be folded yet, so it carries no disclosure. */}
-          <Show when={props.turn && !folded()}>
+              newest turn cannot be folded yet, so it carries no strip at all. */}
+          <Show when={props.turn && !folded() && !newest()}>
             <AnswerBar
               agent={Locale.titlecase(agent())}
               model={model()}
               color={color()}
               open={answerOpen()}
               compaction={compaction()}
-              onToggle={
-                newest()
-                  ? undefined
-                  : (event) =>
-                      toggle(event, () => {
-                        const promptID = props.turn?.promptID
-                        if (promptID) ctx.turn.toggleAnswer(promptID, card)
-                      })
+              onToggle={(event) =>
+                toggle(event, () => {
+                  const promptID = props.turn?.promptID
+                  if (promptID) ctx.turn.toggleAnswer(promptID, card)
+                })
               }
             />
           </Show>
