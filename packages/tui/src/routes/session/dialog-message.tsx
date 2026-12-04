@@ -6,6 +6,7 @@ import { useClipboard } from "../../context/clipboard"
 import { useToast } from "../../ui/toast"
 import { useClient } from "../../context/client"
 import { errorMessage } from "../../util/error"
+import { Locale } from "../../util/locale"
 import { DialogFork } from "./dialog-fork"
 import { usePromptRestore } from "../../prompt/restore"
 import { appendToSessionPrompt } from "../../component/prompt/draft-stash"
@@ -56,7 +57,8 @@ export function DialogMessage(props: { messageID: string; sessionID: string }) {
             if (!value) return
             const text =
               value.type === "user"
-                ? value.text
+                ? // The prompt carries its own send time at the end; the transcript shows it, so a copy leaves it out.
+                  Locale.splitPromptStamp(value.text).body
                 : value.type === "assistant"
                   ? value.content
                       .filter((content) => content.type === "text")
