@@ -1872,6 +1872,9 @@ export function Session(props: {
                 <Show when={navigationSlack()}>
                   {(height) => <box id={NAVIGATION_SLACK_ID} height={height()} flexShrink={0} />}
                 </Show>
+                {/* The transcript keeps one empty row below its last line, so the answer time never
+                    sits on the edge of the composer. */}
+                <box height={1} flexShrink={0} />
               </scrollbox>
             </box>
             <box height={1} flexShrink={0} flexDirection="row" justifyContent="flex-end">
