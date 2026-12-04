@@ -17,17 +17,25 @@ const clockFormat = new Intl.DateTimeFormat(undefined, {
 })
 
 const dayFormat = new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "2-digit" })
+const fullDayFormat = new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "2-digit", year: "numeric" })
 
 /** The transcript's clock: seconds included, read the same way in every place that shows a message time. */
 export function clock(input: number): string {
   return clockFormat.format(input)
 }
 
-const fullDayFormat = new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "2-digit", year: "numeric" })
+// The machine locale decides whether a date reads "04.12" or "12/04"; the transcript always reads
+// day, month, year separated by dots, so the same message looks the same on Windows and in WSL.
+function dottedDay(format: Intl.DateTimeFormat, input: number) {
+  const parts = format.formatToParts(input)
+  const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? ""
+  return { day: value("day"), month: value("month"), year: value("year") }
+}
 
 /** The clock, then the full day: the order a reader finds a message by. */
 export function timedate(input: number): string {
-  return `${clock(input)} ${fullDayFormat.format(input)}`
+  const day = dottedDay(fullDayFormat, input)
+  return `${clock(input)} ${day.day}.${day.month}.${day.year}`
 }
 
 /** The clock, prefixed with its day when the message is not from today. */
@@ -35,7 +43,8 @@ export function stamp(input: number): string {
   const date = new Date(input)
   const now = new Date()
   if (date.toDateString() === now.toDateString()) return clock(input)
-  return `${dayFormat.format(date)} ${clock(input)}`
+  const day = dottedDay(dayFormat, input)
+  return `${day.day}.${day.month} ${clock(input)}`
 }
 
 // A prompt carries its own send time in its text: the quota-rotate plugin appends
@@ -54,10 +63,8 @@ export function splitPromptStamp(text: string) {
 }
 
 export function datetime(input: number): string {
-  const date = new Date(input)
-  const localTime = time(input)
-  const localDate = date.toLocaleDateString()
-  return `${localTime} · ${localDate}`
+  const day = dottedDay(fullDayFormat, input)
+  return `${time(input)} · ${day.day}.${day.month}.${day.year}`
 }
 
 export function number(num: number): string {

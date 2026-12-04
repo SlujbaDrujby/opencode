@@ -2476,10 +2476,9 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
           </Show>
         </text>
       </box>
-      {/* The answer's own time: right aligned, quiet grey and italic to match the
-          prompt's mark without competing with it. */}
+      {/* The answer's own time: right aligned and quiet grey, matching the prompt's mark. */}
       <box flexDirection="row" justifyContent="flex-end" width="100%" marginTop={1}>
-        <text fg={theme.text.muted} attributes={TextAttributes.ITALIC} wrapMode="none" truncate>
+        <text fg={theme.text.muted} wrapMode="none" truncate>
           {Locale.timedate(props.message.time.completed ?? props.message.time.created)}
         </text>
       </box>
@@ -3083,8 +3082,8 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
           </Show>
           <box flexDirection="row" justifyContent="flex-end" gap={1} width="100%" paddingTop={1}>
             {/* The prompt's time wears the colour of the mode it was sent in, the same
-                one as the left border, and italics to set it apart from the text. */}
-            <text fg={color()} attributes={TextAttributes.ITALIC} wrapMode="none" truncate flexShrink={0}>
+                one as the left border. */}
+            <text fg={color()} wrapMode="none" truncate flexShrink={0}>
               {prompt().stamp ?? Locale.timedate(props.message.time.created)}
             </text>
           </box>
