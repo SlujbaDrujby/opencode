@@ -106,8 +106,12 @@ function messageStamp(date: Date, locale: string) {
 
   if (midnight(date) === midnight(new Date())) return clock
 
-  const day = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit" }).format(date)
-  return `${day} ${clock}`
+  // The machine locale decides whether a date reads "04.12" or "12/04"; the transcript always
+  // reads day and month separated by dots, so the same message looks the same in every locale.
+  const parts = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit" }).formatToParts(date)
+  const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? ""
+
+  return `${value("day")}.${value("month")} ${clock}`
 }
 
 // The prompt carries its own send time in its text (the quota-rotate plugin appends
@@ -118,6 +122,7 @@ const promptStamp =
 
 function promptTextBody(text: string) {
   const match = promptStamp.exec(text)
+
   return match ? text.slice(0, match.index).trimEnd() : text
 }
 
