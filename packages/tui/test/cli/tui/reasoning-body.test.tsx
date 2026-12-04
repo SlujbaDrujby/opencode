@@ -47,6 +47,7 @@ test("reasoning follows the markdown setting, also when it changes", async () =>
                 anchors: createTimelineAnchors(),
                 groupExpanded: () => false,
                 setGroupExpanded: () => {},
+                anchorRow: () => {},
                 turn: {
                   answerOpen: () => true,
                   promptOpen: () => true,
