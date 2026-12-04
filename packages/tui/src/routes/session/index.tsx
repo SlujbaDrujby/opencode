@@ -25,6 +25,7 @@ import { useTuiPaths, useTuiTerminalEnvironment } from "../../context/runtime"
 import { Spinner, SPINNER_FRAMES } from "../../component/spinner"
 import { PatchDiff } from "../../component/patch-diff"
 import { useTheme, useThemes } from "../../context/theme"
+import { tint } from "../../theme/color"
 import {
   BoxRenderable,
   ScrollBoxRenderable,
@@ -2348,6 +2349,8 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
   const data = useData()
   const local = useLocal()
   const theme = useTheme()
+  // The answer's mark stays red, but softened toward the muted text so it reads as a quiet stamp.
+  const answerTime = createMemo(() => tint(theme.text.feedback.error.base, theme.text.muted, 0.3))
   const model = createMemo(
     () =>
       ctx
@@ -2398,9 +2401,9 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
           </Show>
         </text>
       </box>
-      {/* The answer's own time: right aligned and quiet grey, matching the prompt's mark. */}
+      {/* The answer's own time: right aligned, a muted red, and italic to match the prompt's mark. */}
       <box flexDirection="row" justifyContent="flex-end" width="100%" marginTop={1}>
-        <text fg={theme.text.muted} wrapMode="none" truncate>
+        <text fg={answerTime()} attributes={TextAttributes.ITALIC} wrapMode="none" truncate>
           {Locale.timedate(props.message.time.completed ?? props.message.time.created)}
         </text>
       </box>
@@ -3001,8 +3004,8 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
           </Show>
           <box flexDirection="row" justifyContent="flex-end" gap={1} width="100%" paddingTop={1}>
             {/* The prompt's time wears the colour of the mode it was sent in, the same
-                one as the left border. */}
-            <text fg={color()} wrapMode="none" truncate flexShrink={0}>
+                one as the left border, and italics to set it apart from the text. */}
+            <text fg={color()} attributes={TextAttributes.ITALIC} wrapMode="none" truncate flexShrink={0}>
               {prompt().stamp ?? Locale.timedate(props.message.time.created)}
             </text>
           </box>
