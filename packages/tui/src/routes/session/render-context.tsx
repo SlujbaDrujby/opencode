@@ -25,6 +25,8 @@ export const context = createContext<{
   groupExpanded: (groupID: string, kind: GroupKind) => boolean
   /** An anchor keeps its viewport row through the layout change the toggle causes. */
   setGroupExpanded: (groupID: string, expanded: boolean, anchor?: Renderable | null) => void
+  /** Keeps a row on its viewport row through the layout change its own disclosure causes. */
+  anchorRow: (node: Renderable | null) => void
   /** A transcript card's two disclosures: the prompt text and the answer behind it. */
   turn: {
     answerOpen: (promptID: string) => boolean
