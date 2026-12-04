@@ -2705,9 +2705,9 @@ function FoldBar(props: { label: string; open: boolean; onToggle: (event: MouseE
  * the compaction mark on the right. Both flanks grow from the same basis, so the middle stays
  * centred whatever the model name is.
  *
- * Only the text row is filled: the heavy rules above and below are painted with the card colour
- * until hover, so the strip reads as one row and the rules arrive on hover instead of the fill.
- * The rules stay in the layout either way, which is what keeps the transcript from jumping.
+ * The strip is not filled: the card colour shows through and the two heavy rules above and
+ * below are always visible. The pair inverts on hover: light rules at rest, dark rules over the
+ * lightened card.
  */
 function AnswerBar(props: {
   agent: string
@@ -2719,15 +2719,13 @@ function AnswerBar(props: {
 }) {
   const theme = useTheme()
   const [hover, setHover] = createSignal(false)
-  const surface = theme.background.raised.high
   return (
     <box
       flexDirection="row"
       alignItems="center"
-      backgroundColor={hover() ? theme.background.raised.base : surface}
       border={["top", "bottom"]}
       borderStyle="heavy"
-      borderColor={hover() ? theme.border.base : theme.background.raised.base}
+      borderColor={hover() ? theme.background.base : theme.border.base}
       onMouseOver={() => setHover(true)}
       onMouseOut={() => setHover(false)}
       onMouseUp={(event) => {
