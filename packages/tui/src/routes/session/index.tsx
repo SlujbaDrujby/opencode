@@ -3010,7 +3010,7 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
             dialog.replace(() => <DialogMessage messageID={messageID} sessionID={ctx.sessionID} />)
           }}
           paddingTop={1}
-          paddingBottom={props.turn && !folded() ? 0 : 1}
+          paddingBottom={props.turn && !folded() && !newest() ? 0 : 1}
           paddingLeft={2}
           paddingRight={2}
           backgroundColor={hover() ? theme.decrease(theme.background.raised.base) : theme.background.raised.base}
