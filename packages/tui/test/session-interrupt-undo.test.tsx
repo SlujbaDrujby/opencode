@@ -21,7 +21,7 @@ const REVERT = `POST /api/session/${session.id}/revert/stage`
 const COMMIT = `POST /api/session/${session.id}/revert/commit`
 
 /** Opens a running session whose last prompt got `content` back so far, and interrupts it. `calls` logs what that sent. */
-async function interrupt(input: { content: unknown[]; draft?: string }) {
+async function interrupt(input: { content: unknown[]; draft?: string; sentAt?: string }) {
   // Drafts are stashed per tab for the whole process, so an earlier test or test file would prefill the composer.
   for (const id of [undefined, session.id]) takeDraft(id)
   const calls: string[] = []
@@ -53,7 +53,7 @@ async function interrupt(input: { content: unknown[]; draft?: string }) {
               time: { created: 2 },
               content: input.content,
             },
-            ask,
+            input.sentAt ? { ...ask, text: `${ask.text}\n\n${input.sentAt}` } : ask,
           ],
           cursor: {},
         })
@@ -80,6 +80,15 @@ test("interrupting before the model answers with text or a tool call takes the p
   await app.waitForFrame((frame) => shown(frame) === 2)
   await app.waitForFrame(() => app.calls.length === 4)
   expect(app.calls).toEqual([INTERRUPT, WAIT, REVERT, COMMIT])
+}, 20000)
+
+test("taking the prompt back leaves its send time out of the composer", async () => {
+  const sentAt = "23:10:45 01.12.2026"
+  await using app = await interrupt({ content: [{ type: "reasoning", text: "Thinking it over" }], sentAt })
+
+  // The transcript shows the send time once; a restored prompt must not bring a second copy into the composer.
+  const frame = await app.waitForFrame((value) => shown(value) === 2)
+  expect(frame.split(sentAt).length - 1).toBe(1)
 }, 20000)
 
 test.each([
