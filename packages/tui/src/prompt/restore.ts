@@ -1,6 +1,7 @@
 import { useRenderer } from "@opentui/solid"
 import { useClient } from "../context/client"
 import { useToast } from "../ui/toast"
+import { Locale } from "../util/locale"
 import { isMissingMedia } from "../util/media"
 import { restoredPromptInput, type ProjectedPrompt } from "./codec"
 import type { PromptInfo } from "./history"
@@ -34,6 +35,9 @@ export function usePromptRestore() {
             : `${missing} images in this message are no longer stored, so they can't be restored`,
         variant: "warning",
       })
-    return { ...promptMentionsToCells(prompt, renderer.widthMethod), pasted: [] }
+    // The quota-rotate plugin appends the send time to the prompt text and the transcript splits it off to
+    // show once, so the composer takes the words back without it.
+    const text = Locale.splitPromptStamp(prompt.text).body
+    return { ...promptMentionsToCells({ ...prompt, text }, renderer.widthMethod), pasted: [] }
   }
 }
