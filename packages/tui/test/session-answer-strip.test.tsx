@@ -54,7 +54,12 @@ test("the answer strip names the reply and folds it", async () => {
       app: { name: "test", version: "test", channel: "test" },
       server: { endpoint: { url: server.url.toString() } },
       config: {
-        get: async () => ({ animations: false, session: { verbosity: "medium" }, tabs: { enabled: false } }),
+        get: async () => ({
+          animations: false,
+          session: { verbosity: "medium" },
+          tabs: { enabled: false },
+          experimental: { "transcript-cards": true },
+        }),
         update: async () => ({}),
       },
       packages: { prepare: async () => ({ directory: "" }) },
