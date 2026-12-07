@@ -51,7 +51,6 @@ export const experiments: Experiment[] = [
     id: "transcript-cards",
     title: "Transcript cards",
     description: "Fold each prompt and its answer into one card; /folding folds or unfolds all",
-    default: true,
   },
 ]
 

@@ -2607,9 +2607,9 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
   const text = () =>
     props.message.status === "failed" ? (cancelled() ? "" : props.message.error.message) : props.message.summary
   const content = createMemo(() => text().trim())
-  // The summary is the whole compacted history: the header already names it, so the body opens on
-  // request. A summary still streaming stays open, otherwise the reader watches an empty block.
-  const [opened, setOpened] = createSignal(false)
+  // The summary is the whole compacted history and stays in view like any other message; the header
+  // folds it on request. A summary still streaming stays open either way.
+  const [opened, setOpened] = createSignal(true)
   const open = () => props.message.status === "running" || opened()
   // The header keeps its viewport row while the summary opens below it, instead of sliding away.
   let header: BoxRenderable | undefined
