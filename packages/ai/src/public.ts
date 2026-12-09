@@ -71,8 +71,6 @@ export {
   TimeoutScope,
   AIErrorReason,
   AIError,
-  isRetryable,
-  isContextOverflow,
 } from "./schema/index.js"
 export type {
   BaseRequest,
