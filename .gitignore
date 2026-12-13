@@ -27,3 +27,13 @@ opencode.exe.*
 
 # Рaw-сканы страниц PDF: в git не нужны (на сайте только инвертированные *_web_inv.png)
 data/documents/page_*.png
+
+# --- артефакт quota-rotate: собирается tools/build-plugin.ts из tools/plugin-src
+# и раскладывается tools/plugin-deploy.ps1; в git не ведём ---
+.opencode/plugins/quota-rotate.ts
+.opencode/plugins/quota-rotate.ts.bak*
+.opencode/plugins/quota-rotate.ts.old
+
+# состояние инстанса (меняется само) и ключи OpenRouter — секрет
+.opencode/quota-rotate.*
+.opencode/identity.json
