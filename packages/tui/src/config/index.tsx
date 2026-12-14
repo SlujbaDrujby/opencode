@@ -433,10 +433,10 @@ export function useCompactionFoldExperiment() {
   return () => config.data.experimental?.compaction_fold === true
 }
 
-/** Reactive accessor for the temporary "transcript-cards" experiment. Off unless the config turns it on. */
+/** Reactive accessor for the temporary "transcript-cards" experiment. On unless the config turns it off. */
 export function useTranscriptCards() {
   const config = useConfig()
-  return () => config.data.experimental?.["transcript-cards"] === true
+  return () => config.data.experimental?.["transcript-cards"] !== false
 }
 
 /** Reactive accessor for the temporary "client-mcp" experiment. */
