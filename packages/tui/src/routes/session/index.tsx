@@ -1910,6 +1910,10 @@ export function Session(props: {
         anchors,
         groupExpanded,
         setGroupExpanded,
+        // A row that opens its own body stays where the reader clicked instead of sliding away.
+        anchorRow: (node) => {
+          if (node) afterLayout(scroll.anchor(node))
+        },
         turn: {
           answerOpen: (promptID) => turnAnswerOpen(promptID),
           promptOpen: (promptID) => turnPromptOpen(promptID),
@@ -3207,22 +3211,19 @@ function UserMessage(props: { message: SessionMessageUser; turn?: TurnRange }) {
           </box>
           {/* The answer strip names the mode and model that answered, keeps the disclosure in the
               middle and the compaction mark on the right. A folded prompt hides its answer, and the
-              newest turn cannot be folded yet, so it carries no disclosure. */}
-          <Show when={props.turn && !folded()}>
+              newest turn cannot be folded yet, so it carries no strip at all. */}
+          <Show when={props.turn && !folded() && !newest()}>
             <AnswerBar
               agent={Locale.titlecase(agent())}
               model={model()}
               color={color()}
               open={answerOpen()}
               compaction={compaction()}
-              onToggle={
-                newest()
-                  ? undefined
-                  : (event) =>
-                      toggle(event, () => {
-                        const promptID = props.turn?.promptID
-                        if (promptID) ctx.turn.toggleAnswer(promptID, card)
-                      })
+              onToggle={(event) =>
+                toggle(event, () => {
+                  const promptID = props.turn?.promptID
+                  if (promptID) ctx.turn.toggleAnswer(promptID, card)
+                })
               }
             />
           </Show>
