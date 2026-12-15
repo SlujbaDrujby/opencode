@@ -30,10 +30,14 @@ export type ClientConnectionOptions = {
   }
 }
 
-const connectTimeout = 2_000
+const connectTimeout = 10_000
 const defaultReconnectDelay = 1_000
 const connectionHistoryLimit = 50
-export const defaultIdleTimeout = 45_000
+// The server sends a keepalive every 15 seconds, but a busy event loop (plugin loading, a build) can
+// delay it. 45 seconds was short enough that a slow but healthy server looked dead and the client
+// replaced it, which restarted the load that caused the delay. Keep the threshold well above the
+// longest observed block.
+export const defaultIdleTimeout = 120_000
 // Longer than one server keepalive interval: a stream that is silent this long when the page
 // returns to the foreground is probably half-open after the device slept.
 export const foregroundIdleThreshold = 20_000
