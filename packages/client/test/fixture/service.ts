@@ -75,6 +75,11 @@ const server = Bun.serve({
     if (pathname !== "/api/info") return new Response(null, { status: 404 })
     if (mode === "protocol" && (await Bun.file(registration + ".missing-health").exists()))
       return new Response(null, { status: 404 })
+    // A busy server that answers one probe late: the client must keep it, not replace it.
+    if (mode === "slow-first-probe" && requests === 0) {
+      requests += 1
+      await Bun.sleep(400)
+    }
     requests += 1
     if (mode === "starting") await writeFile(registration + ".status-request", "")
     if (mode === "hanging" || controlled === "hang") {
