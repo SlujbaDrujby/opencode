@@ -138,7 +138,9 @@ it.effect("compaction describes tool media without embedding base64", () =>
       },
     ])
 
-    expect(recent).toContain("[Tool result]: Image read successfully\n[Attached image/png: pixel.png]")
+    expect(recent).toContain("[Assistant used the read tool with input: {}]")
+    expect(recent).toContain("[Result of read]: Image read successfully\n[Attached image/png: pixel.png]")
+    expect(recent).not.toContain("[Assistant tool call]")
     expect(recent).not.toContain(base64)
   }),
 )
@@ -153,8 +155,8 @@ it.effect("compaction truncation does not split surrogate pairs", () =>
       { type: "text", text: "😀".repeat(1_250) },
     ])
 
-    expect(split).toEndWith(`[Tool result]: ${prefix}😀\n[truncated]`)
-    expect(whole).toEndWith(`[Tool result]: ${"😀".repeat(1_250)}`)
+    expect(split).toEndWith(`[Result of read]: ${prefix}😀\n[truncated]`)
+    expect(whole).toEndWith(`[Result of read]: ${"😀".repeat(1_250)}`)
   }),
 )
 
