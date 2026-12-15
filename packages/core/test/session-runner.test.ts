@@ -3944,7 +3944,7 @@ describe("SessionRunnerLLM", () => {
     expect(s.requests[0]?.messages.some((message) => message.content.some((part) => part.type === "media"))).toBeTrue()
     expect(s.requests[1]?.messages.every((message) => message.role === "user")).toBeTrue()
     expect(userTexts(s.requests[1])[0]).toContain("[image/png omitted]")
-    expect(userTexts(s.requests[1])[0]).toContain("[Tool result]:")
+    expect(userTexts(s.requests[1])[0]).toContain("[Result of web_search]:")
     // Tool output is only cut when the transcript would not fit whole.
     expect(userTexts(s.requests[1])[0]).toContain("x".repeat(5_000))
     expect(s.requests[1]?.system).toEqual(s.requests[0]?.system)
@@ -3989,7 +3989,7 @@ describe("SessionRunnerLLM", () => {
     expect(s.requests).toHaveLength(1)
     expect(userTexts(s.requests[0])[0]).toContain("Request 0")
     // The oldest exchange loses its tool outputs rather than being dropped.
-    expect(userTexts(s.requests[0])[0]).toContain("[Tool result omitted]")
+    expect(userTexts(s.requests[0])[0]).toContain("[Result of web_search omitted]")
     expect(userTexts(s.requests[0])[0]).not.toMatch(/older exchanges? omitted/)
   })
 

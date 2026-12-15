@@ -1290,11 +1290,13 @@ const flattenMessage = (message: Message, level: number) => {
       if (part.type === "media") return [`[${part.media.mediaType} omitted]`]
       if (part.type === "tool-call") {
         const input = JSON.stringify(part.input) ?? ""
-        return [`[Assistant tool call]: ${part.name}(${level >= OUTPUTS_REMOVED ? clip(input) : input})`]
+        return [
+          `[Assistant used the ${part.name} tool with input: ${level >= OUTPUTS_REMOVED ? clip(input) : input}]`,
+        ]
       }
       if (part.type !== "tool-result") return []
       const result = part.result
-      const label = result.type === "error" ? "Tool error" : "Tool result"
+      const label = result.type === "error" ? `Error from ${part.name}` : `Result of ${part.name}`
       if (level >= OUTPUTS_REMOVED) return [`[${label} omitted]`]
       const output =
         result.type === "content"

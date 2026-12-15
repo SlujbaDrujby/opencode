@@ -45,11 +45,12 @@ export const messageToText = (message: SessionMessage.Info | SessionStored.User)
           if (part.type === "reasoning") return []
 
           const input = typeof part.state.input === "string" ? part.state.input : JSON.stringify(part.state.input)
-          const call = `[Assistant tool call]: ${part.name}(${input})`
+          // Neutral wording: a transcript that looks like call syntax invites the model to imitate it as text.
+          const call = `[Assistant used the ${part.name} tool with input: ${input}]`
           if (part.state.status === "completed") {
-            return [call, `[Tool result]: ${truncateToolOutput(serializeToolContent(part.state.content))}`]
+            return [call, `[Result of ${part.name}]: ${truncateToolOutput(serializeToolContent(part.state.content))}`]
           }
-          if (part.state.status === "error") return [call, `[Tool error]: ${part.state.error.message}`]
+          if (part.state.status === "error") return [call, `[Error from ${part.name}]: ${part.state.error.message}`]
           return [call]
         })
         .join("\n")
