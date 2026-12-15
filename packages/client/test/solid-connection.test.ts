@@ -1,6 +1,6 @@
 import { afterEach, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
-import { createClientConnection } from "../src/solid"
+import { createClientConnection, defaultIdleTimeout } from "../src/solid"
 import { OpenCode, type OpenCodeEvent } from "../src/promise"
 import { turn, until } from "./fixture/turn"
 
@@ -98,6 +98,26 @@ test("a stream that goes silent past the idle timeout is replaced", async () => 
     jest.advanceTimersByTime(0)
     expect(ctx.events).toHaveLength(2)
     expect(ctx.connection.error()).toBeUndefined()
+  } finally {
+    ctx.dispose()
+  }
+})
+
+test("a stream quiet for a minute is not treated as stalled", async () => {
+  jest.useFakeTimers()
+  const fake = server()
+  const ctx = setup(fake, defaultIdleTimeout)
+  try {
+    await until(() => fake.streams.length === 1)
+    fake.streams[0].write(`data: ${JSON.stringify(connected)}\n\n`)
+    await until(() => ctx.connection.status() === "connected")
+
+    jest.advanceTimersByTime(60_000)
+    await turn()
+
+    expect(fake.streams).toHaveLength(1)
+    expect(fake.streams[0].aborted).toBe(false)
+    expect(ctx.connection.status()).toBe("connected")
   } finally {
     ctx.dispose()
   }

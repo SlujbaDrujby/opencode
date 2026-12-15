@@ -11,6 +11,7 @@ import {
   stoppedExitCode,
 } from "./fixture/service-fixture"
 import { accelerate } from "./fixture/service-timing"
+import { defaultEnsureTiming } from "../src/service-timing"
 
 const ensure = accelerate(Service.ensure)
 const stop = accelerate(Service.stop)
@@ -186,20 +187,45 @@ test("evicts an unresponsive registered service before starting its replacement"
   const original = await Bun.file(registration).json()
 
   const endpoint = await run(
-    ensure({
-      file: registration,
-      version: "test",
-      command: fixture.command("delayed", "10"),
-    }),
+    ensure(
+      {
+        file: registration,
+        version: "test",
+        command: fixture.command("delayed", "10"),
+      },
+      // Keep a contender from taking over before the threshold: the old service must be evicted first.
+      { requestTimeout: 250, spawnDelay: 60_000 },
+    ),
   )
   const replacement = await Bun.file(registration).json()
   fixture.track(replacement.pid)
 
-  expect((await Bun.file(registration + ".requests").text()).trim().split("\n")).toHaveLength(3)
+  expect((await Bun.file(registration + ".requests").text()).trim().split("\n")).toHaveLength(
+    defaultEnsureTiming.unresponsiveProbes,
+  )
   expect(await existing.exited).toBe(stoppedExitCode)
   expect(replacement.pid).not.toBe(original.pid)
   expect(endpoint.url).toBe(replacement.url)
   expect(await status(endpoint.url)).toMatchObject({ version: "test", pid: replacement.pid })
+})
+
+test("reuses a registered service that answers one probe late", async () => {
+  await using fixture = await serviceFixture()
+  const owner = fixture.spawn("slow-first-probe")
+  await fixture.waitForFile()
+  const original = await Bun.file(fixture.registration).json()
+
+  const endpoint = await run(
+    ensure(
+      { file: fixture.registration, version: "test", command: fixture.command("delayed", "10") },
+      { requestTimeout: 250, spawnDelay: 60_000 },
+    ),
+  )
+
+  expect(endpoint.url).toBe(original.url)
+  expect(owner.exitCode).toBe(null)
+  expect(await Bun.file(fixture.registration + ".signal").exists()).toBe(false)
+  expect(await fixture.starts()).toHaveLength(0)
 })
 
 test("signals an unresponsive registered service process", async () => {
