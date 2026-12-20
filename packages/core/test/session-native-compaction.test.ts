@@ -29,7 +29,6 @@ import { DateTime, Deferred, Effect, Fiber, Layer, Schema } from "effect"
 import { SqlClient } from "effect/sql"
 import { tempGlobalLayer } from "./fixture/global"
 import { testEffect } from "./lib/effect"
-import { confirmation } from "./lib/compaction-confirmation"
 
 const decode = (checkpoint: { readonly native: { readonly messages: unknown } }) =>
   Schema.decodeUnknownSync(SessionHistory.NativeWindow)(checkpoint.native.messages)
@@ -46,7 +45,6 @@ const it = testEffect(
       SessionModelRequest.node,
       PluginHooks.node,
       aiClient,
-      confirmation,
     ]),
     [
       Bus.node.replace(Bus.configured({ persist: true })),

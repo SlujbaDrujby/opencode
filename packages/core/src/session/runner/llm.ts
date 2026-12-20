@@ -332,15 +332,6 @@ const layer = Layer.effect(
         const checkedEstimate = SessionCompaction.estimatePrompt(checked)
         const compacted = yield* compaction.compact({ reason: "auto", context: checked, estimate: checkedEstimate })
         if (compacted.status === "failed") return yield* new StepFailedError({ error: compacted.error })
-        if (compacted.status === "declined") {
-          yield* bus.publish(SessionEvent.Synthetic, {
-            sessionID,
-            text: "Compaction was declined, so this turn stopped without sending a request. Switch to a model with a larger context window, then send your prompt again.",
-            description: "Compaction declined",
-            metadata: { notice: "compaction.declined" },
-          })
-          return false
-        }
         if (compacted.status === "completed") {
           mediaLimits.clearSession(sessionID)
           assistantMessageID = SessionMessage.ID.create()

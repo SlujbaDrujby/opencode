@@ -101,7 +101,6 @@ import { TestClock } from "effect/testing"
 import { and, asc, desc, eq, sql } from "drizzle-orm"
 import { TestDatabase } from "./lib/database"
 import { testEffect } from "./lib/effect"
-import { confirmation } from "./lib/compaction-confirmation"
 import { promptLocationNode } from "./fixture/prompt-location"
 import { httpFailure } from "./fixture/provider-failure"
 import { LocationServiceMap } from "@opencode/core/location-service-map"
@@ -553,7 +552,6 @@ const layer = Layer.unwrap(
         Database.node,
         Bus.node,
         Form.node,
-        confirmation,
         SessionProjector.node,
         SessionStore.node,
         SessionInbox.node,
