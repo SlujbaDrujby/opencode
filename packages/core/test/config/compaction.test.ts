@@ -26,7 +26,6 @@ import { Money } from "@opencode/schema/money"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { DateTime, Effect, Fiber, Layer, Option, Schema, Stream } from "effect"
 import { testEffect } from "../lib/effect"
-import { confirmation } from "../lib/compaction-confirmation"
 import { host } from "../plugin/host"
 import { languageModel } from "../../../ai/test/lib/model"
 
@@ -46,14 +45,7 @@ const it = testEffect(
   Layer.merge(
     config,
     AppNodeBuilder.build(
-      LayerNode.group([
-        SessionCompaction.node,
-        SessionModelRequest.node,
-        Config.node,
-        Flag.node,
-        Bus.node,
-        confirmation,
-      ]),
+      LayerNode.group([SessionCompaction.node, SessionModelRequest.node, Config.node, Flag.node, Bus.node]),
       [
         aiClient.replace(
           TestAI.layer({

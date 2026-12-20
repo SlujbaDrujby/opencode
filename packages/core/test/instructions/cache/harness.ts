@@ -62,7 +62,6 @@ import { FetchHttpClient } from "effect/http"
 import { and, asc, eq, gte } from "drizzle-orm"
 import { TestDatabase } from "../../lib/database"
 import { refuseNetwork } from "../../lib/effect"
-import { confirmation } from "../../lib/compaction-confirmation"
 import { permissionLayer } from "../../lib/permission"
 import { promptLocationNode } from "../../fixture/prompt-location"
 import { agentHost, modelHost, host, noProviders } from "../../plugin/host"
@@ -806,7 +805,6 @@ export class App {
         Database.node,
         Bus.node,
         Form.node,
-        confirmation,
         SessionProjector.node,
         SessionStore.node,
         SessionInbox.node,
