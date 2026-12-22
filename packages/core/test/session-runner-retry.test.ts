@@ -173,6 +173,9 @@ describe("SessionRunnerRetry.policy", () => {
   // A provider's own rate limit clears on its own schedule, so its gaps keep growing.
   it.effect("keeps the growing gaps for a provider's own rate limit", () =>
     Effect.gen(function* () {
+      // 22.12.2026: the five-second free-tier ladder no longer covers every 429, because it ignored the
+      // provider retry-after upstream now honours. A provider's own rate limit is back on the upstream
+      // schedule: exponential from 2s capped at 10s per gap, jittered, ten retries.
       const policy = yield* SessionRunnerRetry.policy(SessionSchema.ID.make("ses_retry"))
       const delays: number[] = []
       for (let i = 0; i < 11; i++) {
@@ -180,7 +183,9 @@ describe("SessionRunnerRetry.policy", () => {
         if (!decision.retry) break
         delays.push(decision.delay)
       }
-      expect(delays).toEqual([20_000, 30_000, 45_000, 60_000, 90_000, 120_000, 180_000, 240_000, 300_000, 300_000])
+      expect(delays).toHaveLength(10)
+      expect(Math.min(...delays)).toBeGreaterThanOrEqual(1_500)
+      expect(Math.max(...delays)).toBeLessThanOrEqual(12_000)
     }),
   )
 

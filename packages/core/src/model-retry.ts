@@ -1,6 +1,6 @@
 export * as ModelRetry from "./model-retry.js"
 
-import { AIError, isFreeTierLimit, isThrottleFailure, Retry } from "@opencode/ai/effect"
+import { AIError, isFreeTierLimit, Retry } from "@opencode/ai/effect"
 import { Clock, Duration, Effect, Pull, Schedule } from "effect"
 
 interface Input {
@@ -20,10 +20,6 @@ const RETRY_MAX_RETRIES =
 // for non-retryable errors and past the timeout cap.
 const schedule = Retry.schedule({ maxRetries: RETRY_MAX_RETRIES, maxDelay: "15 minutes", shouldRetry: () => true })
 
-// A 429 is transient, but the provider's own retry-after for it can point at the next day
-// while the window actually clears within minutes. Throttled attempts get a ladder
-// instead, so a step recovers on its own.
-//
 // OpenCode's free tier reports its per-IP window as a quota error, and that window clears once the
 // public address rotates — which takes about half a minute. Its attempts follow the rotation
 // closely: every 5 seconds, so the one right after the address changes lands within seconds of the
@@ -31,9 +27,11 @@ const schedule = Retry.schedule({ maxRetries: RETRY_MAX_RETRIES, maxDelay: "15 m
 // attempts at 5 seconds cover ten minutes, the worst case for a rotation (the server waits up to
 // seven minutes for an OCI address quota, plus the client's own retries).
 //
-// A provider's own rate limit keeps the growing gaps: its window clears on the provider's
-// schedule, and hammering it every few seconds burns the budget that would have let the next
-// attempt through.
+// A provider's own rate limit keeps the upstream behaviour (the growing exponential gaps, raised by
+// its retry-after): its window clears on the provider's schedule, and hammering it every few
+// seconds burns the budget that would have let the next attempt through. 22.12.2026: the ladder
+// that used to cover every 429 broke the provider retry-after handling upstream added, so it now
+// applies to the free tier only.
 //
 // Overridable for experimentation, in seconds.
 const requestedThrottleDelays = (process.env.OPENCODE_RETRY_429_DELAYS ?? "")
@@ -47,11 +45,6 @@ const FREE_TIER_RETRIES =
     ? Math.min(requestedFreeTierRetries, 600)
     : 120
 const FREE_TIER_GAP = Duration.toMillis(Duration.seconds(5))
-const THROTTLE_DELAYS = requestedThrottleDelays.length
-  ? requestedThrottleDelays
-  : [20, 30, 45, 60, 90, 120, 180, 240, 300, 300].map((seconds) =>
-      Duration.toMillis(Duration.seconds(seconds)),
-    )
 const FREE_TIER_DELAYS = requestedThrottleDelays.length
   ? requestedThrottleDelays
   : Array.from({ length: FREE_TIER_RETRIES }, () => FREE_TIER_GAP)
@@ -98,20 +91,18 @@ export const policy = Effect.gen(function* () {
   const unreachable = yield* Schedule.toStep(unreachableSchedule)
   let attempt = 1
   let timeouts = 0
-  let throttles = 0
   let freeTierThrottles = 0
   return (input: Input) =>
     Effect.gen(function* () {
       if (isCertificateFailure(input.cause.reason)) return undefined
-      // A throttle is transient by definition, so it retries even when the classification calls the
-      // failure fatal: the free tier reports its per-IP window as an account quota, and the window
-      // clears as soon as the public address rotates. Its own retry-after is ignored on purpose.
-      if (isThrottleFailure(input.cause)) {
-        const freeTier = isFreeTierLimit(input.cause)
-        const delay = freeTier ? FREE_TIER_DELAYS[freeTierThrottles] : THROTTLE_DELAYS[throttles]
+      // The free tier reports its per-IP window as an account quota, which the classification calls
+      // fatal, yet the window clears as soon as the public address rotates. Its own retry-after is
+      // ignored on purpose: it points at the next day. Every other throttle follows the upstream
+      // schedule below, which honours the provider's retry-after.
+      if (isFreeTierLimit(input.cause)) {
+        const delay = FREE_TIER_DELAYS[freeTierThrottles]
         if (delay === undefined) return undefined
-        if (freeTier) freeTierThrottles++
-        else throttles++
+        freeTierThrottles++
         attempt++
         return { attempt, delay, retry: true }
       }
