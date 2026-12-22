@@ -3703,28 +3703,52 @@ describe("SessionRunnerLLM", () => {
     })
   }
 
-  for (const response of ["length", "content-filter"] as const) {
-    scenario(`rejects compaction ${response} without retrying or committing its draft`, function* (s) {
-      yield* s.llm.push(TestLLM.text("Earlier answer", "history"))
-      yield* s.runPrompt("Earlier question")
-      s.requests.length = 0
-      yield* s.llm.push(
-        TestLLM.complete(
-          { reason: response },
-          StreamEvent.textDelta({ id: "truncated", text: "## Objective\n- Incomplete summary" }),
-        ),
-      )
-      const compaction = yield* s.session.compact({ sessionID })
-      yield* s.resume
+  scenario("rejects compaction content-filter without retrying or committing its draft", function* (s) {
+    yield* s.llm.push(TestLLM.text("Earlier answer", "history"))
+    yield* s.runPrompt("Earlier question")
+    s.requests.length = 0
+    yield* s.llm.push(
+      TestLLM.complete(
+        { reason: "content-filter" },
+        StreamEvent.textDelta({ id: "truncated", text: "## Objective\n- Incomplete summary" }),
+      ),
+    )
+    const compaction = yield* s.session.compact({ sessionID })
+    yield* s.resume
 
-      expect(s.requests).toHaveLength(1)
-      expect((yield* s.messages).find((message) => message.id === compaction.id)).toMatchObject({ status: "failed" })
-      yield* s.llm.push(TestLLM.text("Continued", "continued"))
-      yield* s.runPrompt("Continue")
-      expect(userTexts(s.requests[1])).toContain("Earlier question")
-      expect(JSON.stringify(s.requests[1])).not.toContain("Incomplete summary")
+    expect(s.requests).toHaveLength(1)
+    expect((yield* s.messages).find((message) => message.id === compaction.id)).toMatchObject({ status: "failed" })
+    yield* s.llm.push(TestLLM.text("Continued", "continued"))
+    yield* s.runPrompt("Continue")
+    expect(userTexts(s.requests[1])).toContain("Earlier question")
+    expect(JSON.stringify(s.requests[1])).not.toContain("Incomplete summary")
+  })
+
+  // 8ecc3c9059 (12.11.2026): a summary the provider cut off at its output limit is resent against a
+  // shorter transcript (80%, 60%, 45%), instead of ending the step on the first refusal.
+  scenario("retries a compaction length against a shorter transcript without committing its draft", function* (s) {
+    yield* s.llm.push(TestLLM.text("Earlier answer", "history"))
+    yield* s.runPrompt("Earlier question")
+    s.requests.length = 0
+    const truncated = () =>
+      TestLLM.complete(
+        { reason: "length" },
+        StreamEvent.textDelta({ id: "truncated", text: "## Objective\n- Incomplete summary" }),
+      )
+    yield* s.llm.push(truncated(), truncated(), truncated(), truncated())
+    const compaction = yield* s.session.compact({ sessionID })
+    yield* s.resume
+
+    expect(s.requests).toHaveLength(4)
+    expect((yield* s.messages).find((message) => message.id === compaction.id)).toMatchObject({
+      status: "failed",
+      error: { type: "compaction.failed", message: "Compaction summary reached the output token limit" },
     })
-  }
+    yield* s.llm.push(TestLLM.text("Continued", "continued"))
+    yield* s.runPrompt("Continue")
+    expect(userTexts(s.requests[4])).toContain("Earlier question")
+    expect(JSON.stringify(s.requests[4])).not.toContain("Incomplete summary")
+  })
 
   scenario("stops after four smaller compaction inputs overflow", function* (s) {
     // Large enough that the conversation, not the system prompt, is most of the request. Twice what `keep` retains,
