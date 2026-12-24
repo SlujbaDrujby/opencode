@@ -2795,6 +2795,19 @@ function CompactionMessage(props: { message: Extract<SessionMessageInfo, { type:
           visible={expanded()}
         />
       </Show>
+      {/* The compaction's own time: right aligned, orange and italic, matching the prompt and reply marks. */}
+      <Show when={status() !== "running"}>
+        <box flexDirection="row" justifyContent="flex-end" width="100%" marginTop={1}>
+          <text
+            fg={theme.text.feedback.warning.base}
+            attributes={TextAttributes.ITALIC}
+            wrapMode="none"
+            truncate
+          >
+            {Locale.timedate(props.message.time.created)}
+          </text>
+        </box>
+      </Show>
     </box>
   )
 }

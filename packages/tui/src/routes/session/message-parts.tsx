@@ -204,6 +204,10 @@ function ReasoningHeader(props: {
   )
 }
 
+// A commentary step (one that ends in tool calls rather than an answer) has no footer, so its
+// time is stamped straight under the comment, pure black as the owner asked.
+const COMMENT_TIME_COLOR = RGBA.fromInts(0, 0, 0, 255)
+
 export function TextPart(props: {
   last: boolean
   part: SessionMessageAssistantText
@@ -221,6 +225,13 @@ export function TextPart(props: {
     partID: props.partID,
     text: props.part.text.trim(),
   }))
+  // A finished tool-calls step is the model talking while it works; anything terminal already
+  // carries its time in AssistantFooter.
+  const commentTime = createMemo(() => {
+    const { finish, error, retry, time } = props.message
+    if (time.completed === undefined || error || retry) return
+    return finish === "tool-calls" || finish === "unknown" ? time.completed : undefined
+  })
   return (
     <Show when={props.part.text.trim()}>
       <box paddingLeft={3} flexShrink={0}>
@@ -242,6 +253,15 @@ export function TextPart(props: {
         />
       </box>
       <SessionMedia match={inPart(props.message.id, props.partID)} />
+      <Show when={commentTime()}>
+        {(value) => (
+          <box flexDirection="row" justifyContent="flex-end" width="100%" marginTop={1}>
+            <text fg={COMMENT_TIME_COLOR} attributes={TextAttributes.ITALIC} wrapMode="none" truncate>
+              {Locale.timedate(value())}
+            </text>
+          </box>
+        )}
+      </Show>
     </Show>
   )
 }
