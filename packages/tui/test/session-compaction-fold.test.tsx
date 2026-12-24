@@ -26,7 +26,7 @@ const compaction = (name: string, status = "completed") => ({
 const open = (messages: object[], verbosity: "medium" | "high") =>
   createAppFixture({
     width: 80,
-    height: 30,
+    height: 40,
     args: { sessionID: id },
     config: {
       animations: false,
