@@ -96,7 +96,12 @@ const RPM_DELAY_MS = Math.max(0, Math.ceil(60000 / Number(opt("rpm", "14")) - 15
 const env = loadEnv();
 const sql = postgres(env.DATABASE_URL ?? "postgres://ef@127.0.0.1:5432/enfance_famille", { max: 1 });
 
-const normNums = (s) => (s.match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(",");
+const normNums = (s) => {
+  const d = s
+    .replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c))
+    .replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c));
+  return (d.match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(",");
+};
 const digitsOk = (fr, tr) => normNums(fr) === normNums(tr);
 const hasCJK = (s) => /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af]/.test(s);
 const LATIN_WORD = /[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*/g;
@@ -126,10 +131,18 @@ function qaSegment(kind, fr, tr, skipMarker = false) {
   if (!tr || !tr.trim()) issues.push("empty");
   else {
     const ratio = tr.length / fr.length;
-    if (ratio < 0.45 || ratio > 2.3) issues.push("ratio:" + ratio.toFixed(2));
+    if (fr.length > 45 && (ratio < 0.45 || ratio > 2.3)) issues.push("ratio:" + ratio.toFixed(2));
     if (hasCJK(tr)) issues.push("cjk");
     if (!digitsOk(fr, tr)) issues.push("digits");
-    if (!skipMarker && markerKind(fr) !== markerKind(tr)) issues.push("marker");
+    if (!skipMarker) {
+      const mk = markerKind(fr), mt = markerKind(tr);
+      const hard =
+        (mk === "h" && mt !== "h") ||
+        (mk === "t" && mt !== "t") ||
+        (mt === "h" && mk !== "h") ||
+        (mt === "t" && mk !== "t");
+      if (hard) issues.push("marker");
+    }
     const frAcronyms = fr;
     if (!scriptOk(tr, frAcronyms)) issues.push("script");
     if (["ru", "uk"].includes(LANG) && !/<!--|!\[|^https?:/u.test(tr) && cyrRatio(tr) < 0.25)

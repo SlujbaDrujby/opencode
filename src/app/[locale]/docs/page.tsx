@@ -1,10 +1,25 @@
+import type { Metadata } from "next";
 import { desc, eq } from "drizzle-orm";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { db } from "@/lib/db";
 import { documents } from "@/db/schema";
+import { alternatesFor } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations("nav");
+  return {
+    title: t("docs"),
+    alternates: alternatesFor(locale, "/docs"),
+  };
+}
 
 export default async function DocsPage({
   params,

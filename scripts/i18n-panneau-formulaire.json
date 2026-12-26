@@ -1,0 +1,178 @@
+{
+  "fr": {
+    "avertissementTitre": "Version officielle : seule la version française peut être déposée",
+    "avertissementTexte": "Le texte français de la lettre est le seul à pouvoir être transmis au Département. Les autres versions servent à comprendre ce que vous rédigez.",
+    "telechargementTitre": "Télécharger la lettre",
+    "telechargementNote": "Pour la lire et la conserver. Seule la version française peut être déposée auprès du Département.",
+    "telechargerPage": "Télécharger la version du site",
+    "telechargerRu": "Télécharger en russe",
+    "telechargerFr": "Télécharger en français",
+    "versionPage": "Français",
+    "versionRu": "Russe"
+  },
+  "en": {
+    "avertissementTitre": "This version is not for filing",
+    "avertissementTexte": "Only the French text of the letter can be sent to the Department. The translation is there so that you understand what you are writing and what you are entitled to.",
+    "telechargementTitre": "Download the letter",
+    "telechargementNote": "To read and keep it. Only the French version can be filed with the Department.",
+    "telechargerPage": "Download in English",
+    "telechargerRu": "Download in Russian",
+    "telechargerFr": "Download in French",
+    "versionPage": "English",
+    "versionRu": "Russian"
+  },
+  "es": {
+    "avertissementTitre": "Esta versión no es para presentar",
+    "avertissementTexte": "Solo el texto en francés de la carta puede enviarse al Departamento. La traducción está ahí para que entienda lo que escribe y a qué tiene derecho.",
+    "telechargementTitre": "Descargar la carta",
+    "telechargementNote": "Para leerla y conservarla. Solo la versión francesa puede presentarse ante el Departamento.",
+    "telechargerPage": "Descargar en español",
+    "telechargerRu": "Descargar en ruso",
+    "telechargerFr": "Descargar en francés",
+    "versionPage": "Español",
+    "versionRu": "Ruso"
+  },
+  "uk": {
+    "avertissementTitre": "Ця версія не для подачі",
+    "avertissementTexte": "Для подачі до Департаменту підходить лише французький текст листа. Переклад потрібен, щоб ви розуміли, що саме пишете і на що маєте право.",
+    "telechargementTitre": "Завантажити лист",
+    "telechargementNote": "Для читання та зберігання. Для подачі до Департаменту підходить лише французький текст.",
+    "telechargerPage": "Завантажити українською",
+    "telechargerRu": "Завантажити російською",
+    "telechargerFr": "Завантажити французькою",
+    "versionPage": "Українською",
+    "versionRu": "Російською"
+  },
+  "ar": {
+    "avertissementTitre": "هذه النسخة ليست للتقديم",
+    "avertissementTexte": "النص الفرنسي للرسالة هو وحده الذي يمكن إرساله إلى القسم. الترجمة موجودة كي تفهم ما تكتبه وما لك الحق فيه.",
+    "telechargementTitre": "تحميل الرسالة",
+    "telechargementNote": "للقراءة والاحتفاظ بها. لا يمكن تقديم سوى النسخة الفرنسية إلى القسم.",
+    "telechargerPage": "تنزيل النسخة العربية",
+    "telechargerRu": "تنزيل النسخة الروسية",
+    "telechargerFr": "تنزيل النسخة الفرنسية",
+    "versionPage": "بالعربية",
+    "versionRu": "بالروسية"
+  },
+  "fa": {
+    "avertissementTitre": "این نسخه برای ارسال نیست",
+    "avertissementTexte": "تنها متن فرانسهٔ نامه را می‌توان به بخش فرستاد. ترجمه برای آن است که بفهمید چه می‌نویسید و به چه حقی واجد هستید.",
+    "telechargementTitre": "دانلود نامه",
+    "telechargementNote": "برای خواندن و نگه‌داشتن. تنها نسخهٔ فرانسه را می‌توان به بخش ارسال کرد.",
+    "telechargerPage": "دانلود نسخهٔ فارسی",
+    "telechargerRu": "دانلود نسخهٔ روسی",
+    "telechargerFr": "دانلود نسخهٔ فرانسه",
+    "versionPage": "فارسی",
+    "versionRu": "روسی"
+  },
+  "ps": {
+    "avertissementTitre": "دا نسخه د پیشکړلو لپاره نه ده",
+    "avertissementTexte": "د لیک فرانسوي متن یوازې هغه دی چې د ډیپارتمانټ ته لېږل کیږي. ژبا په دې ډه ځي چې تاسو پوه شئ څه لیکئ او څه حق لرئ.",
+    "telechargementTitre": "لیک ښکته کړئ",
+    "telechargementNote": "د لوستلو او ساتلو لپاره. د ډیپارتمانټ لپاره یوازې فرانسوي نسخه وړتیا ده.",
+    "telechargerPage": "په پښتو ښکته کړئ",
+    "telechargerRu": "په روسۍ ښکته کړئ",
+    "telechargerFr": "په فرانسوي ښکته کړئ",
+    "versionPage": "پښتو",
+    "versionRu": "روسۍ"
+  },
+  "tr": {
+    "avertissementTitre": "Bu sürüm dosyaya sunulmak için değildir",
+    "avertissementTexte": "Mektubun yalnızca Fransızca metni Departmana iletilebilir. Çeviri, ne yazdığınızı ve ne hakkınız olduğunu anlamanız için vardır.",
+    "telechargementTitre": "Mektubu indirin",
+    "telechargementNote": "Okumak ve saklamak için. Departmana yalnızca Fransızca sürüm sunulabilir.",
+    "telechargerPage": "Türkçe olarak indir",
+    "telechargerRu": "Rusça olarak indir",
+    "telechargerFr": "Fransızca olarak indir",
+    "versionPage": "Türkçe",
+    "versionRu": "Rusça"
+  },
+  "ka": {
+    "avertissementTitre": "ეს ვერსია გადასაცემად არ მიერთხოვნება",
+    "avertissementTexte": "წერილის მხოლოდ ფრანგუზი ტექსტი შეიძლება გაიგზავნოს დეპარტამენტში. თარგმანი იმისთვისაა, რომ გაიგო რას წერთ და რა უფლება გაქვთ.",
+    "telechargementTitre": "წერილის ჩამოტვირთება",
+    "telechargementNote": "წაკითხვისა და შენახვისთვის. დეპარტამენტში მხოლოდ ფრანგუზი ვერსია წარდგენა.",
+    "telechargerPage": "ქართულად ჩამოტვირთება",
+    "telechargerRu": "რუსულად ჩამოტვირთება",
+    "telechargerFr": "ფრანგუზად ჩამოტვირთება",
+    "versionPage": "ქართულად",
+    "versionRu": "რუსულად"
+  },
+  "ru": {
+    "avertissementTitre": "Эта версия не для подачи",
+    "avertissementTexte": "Для подачи в Департамент подходит только французский текст письма. Перевод нужен, чтобы вы понимали, что именно пишете и на что имеете право.",
+    "telechargementTitre": "Скачать письмо",
+    "telechargementNote": "Для чтения и хранения. Для подачи в Департамент подходит только французский текст.",
+    "telechargerPage": "Скачать по-русски",
+    "telechargerRu": "Скачать по-русски",
+    "telechargerFr": "Скачать по-французски",
+    "versionPage": "По-русски",
+    "versionRu": "По-русски"
+  },
+  "hy": {
+    "avertissementTitre": "Այս տարբերակը չի ներկայացվելու համար",
+    "avertissementTexte": "Նամակի միայն ֆրանսերեն տեքստն է կարող ուղարկվել բաժանմանը։ Թարգմանությունն այն է, որպեսզի հասկանաք, թե ինչ եք գրում և ինչ իրավունք ունեք։",
+    "telechargementTitre": "Ներբեռնել նամակը",
+    "telechargementNote": "Ընդունելու և պահելու համար։ Բաժանմանը կարող է ներկայացվել միայն ֆրանսերեն տարբերակը։",
+    "telechargerPage": "Ներբեռնել հայերեն",
+    "telechargerRu": "Ներբեռնել ռուսերեն",
+    "telechargerFr": "Ներբեռնել ֆրանսերեն",
+    "versionPage": "Հայերեն",
+    "versionRu": "Ռուսերեն"
+  },
+  "tg": {
+    "avertissementTitre": "Ин нусха барои пешниҳод кардан не мешавад",
+    "avertissementTexte": "Танҳо матни фаронсии мактуб метавонад ба сарҳати Департамент фиристода шавад. Тарҷума барои он аст, ки шумо донед чӣ менавишӣ ва чӣ ҳуқуқ доред.",
+    "telechargementTitre": "Бардории мактуб",
+    "telechargementNote": "Барои хондан ва нигоҳ доштан. Танҳо нусхаи фаронсӣ метавонад ба Департамент пешниҳод шавад.",
+    "telechargerPage": "Бардории тоҷикӣ",
+    "telechargerRu": "Бардории русӣ",
+    "telechargerFr": "Бардории фаронсӣ",
+    "versionPage": "Тоҷикӣ",
+    "versionRu": "Русӣ"
+  },
+  "am": {
+    "avertissementTitre": "ይህ እትርን ለማስገባ አይደለም",
+    "avertissementTexte": "የደብዳቤው የፍራንስ ጽሑፍ ብቻ ወደ ክፍሉ መላክ ይችላል። ማርጉሚያው እንዲሁም በራስዎ ምልክት እና የሌለዎ መብት እንዲረዳዎ ነው።",
+    "telechargementTitre": "ደብዳቤን አውርድ",
+    "telechargementNote": "ለመንብብና ለማስቀመጥ ። ወደ ክፍሉ የፍራንስ ብቻ ማቅረብ ይችላል።",
+    "telechargerPage": "በአማርኛ አውርድ",
+    "telechargerRu": "በሩሲያኛ አውርድ",
+    "telechargerFr": "በፍራንስኛ አውርድ",
+    "versionPage": "አማርኛ",
+    "versionRu": "ሩሲያኛ"
+  },
+  "ce": {
+    "avertissementTitre": "Ду нусхахь зижна ва йилла йеразгӏе хъуна йе",
+    "avertissementTexte": "Только фаронс мактуб дар гӏоцӀарчу къунал е шъол хуьлум дуз араз дӏаделлу. Тарҷума шъол яз дар сурхат хуьла, къоша дарсан, хӀоччен кӀараз ва кӀараз аз вуйз.",
+    "telechargementTitre": "Мактуб кӏап",
+    "telechargementNote": "Йизгъэм кӀараз хьэлыкӀ ва хьэзыр кӀараз. ГӀоцӀарчу къунал е фаронс нусха дӏаделлу.",
+    "telechargerPage": "Чечен мактуб кӏап",
+    "telechargerRu": "Орус мактуб кӏап",
+    "telechargerFr": "Фаронс мактуб кӏап",
+    "versionPage": "Чечен",
+    "versionRu": "Орус"
+  },
+  "kk": {
+    "avertissementTitre": "Бұл нұсқа тапсыру үшін емес",
+    "avertissementTexte": "Хаттың тек French нұсқасы ғана департаментқа жіберіледі. Аударма сіз не жазып жатқаныңызды және қандай құқығыңыз барын түсіну үшін қажет.",
+    "telechargementTitre": "Хатты жүктеу",
+    "telechargementNote": "Оқу және сақтау үшін. Департаментқа тек French нұсқасы тапсырылады.",
+    "telechargerPage": "Қазақ тілінен жүктеу",
+    "telechargerRu": "Орыс тілінен жүктеу",
+    "telechargerFr": "French тілінен жүктеу",
+    "versionPage": "Қазақша",
+    "versionRu": "Орысша"
+  },
+  "pt": {
+    "avertissementTitre": "Esta versão não é para entrega",
+    "avertissementTexte": "Apenas o texto francês da carta pode ser enviado ao Departamento. A tradução existe para que compreenda o que está a escrever e a que tem direito.",
+    "telechargementTitre": "Descarregar a carta",
+    "telechargementNote": "Para a ler e guardar. Apenas a versão francesa pode ser entregue ao Departamento.",
+    "telechargerPage": "Descarregar em português",
+    "telechargerRu": "Descarregar em russo",
+    "telechargerFr": "Descarregar em francês",
+    "versionPage": "Português",
+    "versionRu": "Russo"
+  }
+}

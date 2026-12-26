@@ -1,0 +1,760 @@
+{
+  "id": "allocations-mensuelles",
+  "titre": "Demande d'allocation mensuelle (aide financière à domicile, ASE)",
+  "statut": "canon-fr",
+  "perimetre": "Maine-et-Loire (49). Le destinataire est la Cellule migrants du Département : l'adresse peut être corrigée avant l'envoi. Le mode de dépôt au choix de l'usager est le courriel, la remise en personne ou la lettre à administration.",
+  "cote": {
+    "marges": "2cm",
+    "police_pt": 11,
+    "interligne": 1.4
+  },
+  "ordre": [
+    "00-header",
+    "01-depot-email",
+    "02-depot-personnel",
+    "03-objet",
+    "04-demandeur",
+    "05-faits",
+    "06-statut-enfant",
+    "07-base-juridique",
+    "08-demande",
+    "09-procedure",
+    "10-pieces",
+    "11-signature",
+    "12-cadre-service"
+  ],
+  "ordre_reduit": [
+    "00-header",
+    "01-depot-email",
+    "02-depot-personnel",
+    "03-objet",
+    "04-demandeur",
+    "05-faits",
+    "08-demande",
+    "11-signature",
+    "12-cadre-service"
+  ],
+  "groupes": [
+    {
+      "id": "destinataire",
+      "titre_fr": "Service destinataire",
+      "champs": [
+        "DEST_EMAIL"
+      ]
+    },
+    {
+      "id": "depot",
+      "titre_fr": "Mode de dépôt",
+      "champs": [
+        "DEPOT_MODE",
+        "DEPOT_LIEU"
+      ]
+    },
+    {
+      "id": "identite",
+      "titre_fr": "Vos coordonnées",
+      "champs": [
+        "NOM",
+        "PRENOM",
+        "ADRESSE",
+        "CODE_POSTAL",
+        "VILLE",
+        "EMAIL",
+        "TEL"
+      ]
+    },
+    {
+      "id": "enfant",
+      "titre_fr": "L'enfant concerné",
+      "champs": [
+        "ENFANT_PRENOM",
+        "ENFANT_NOM",
+        "LIEN_PARENTE"
+      ]
+    },
+    {
+      "id": "demande",
+      "titre_fr": "La demande",
+      "champs": [
+        "MONTANT",
+        "MOIS",
+        "ANNEE",
+        "BESOIN"
+      ]
+    },
+    {
+      "id": "situation",
+      "titre_fr": "Votre situation",
+      "champs": [
+        "REVENU",
+        "DROIT_TRAVAIL",
+        "RESIDENT_ETRANGER"
+      ]
+    },
+    {
+      "id": "paiement",
+      "titre_fr": "Versement",
+      "champs": [
+        "COMPTE"
+      ]
+    },
+    {
+      "id": "pieces",
+      "titre_fr": "Pièces jointes",
+      "champs": [
+        "PIECES_JOINTES",
+        "PIECES"
+      ]
+    },
+    {
+      "id": "signature",
+      "titre_fr": "Signature",
+      "champs": [
+        "LIEU",
+        "DATE"
+      ]
+    }
+  ],
+  "champs": [
+    {
+      "id": "DEST_EMAIL",
+      "libelle_fr": "Adresse email de la Cellule migrants",
+      "type": "email",
+      "requis": true,
+      "remarque": "Adresse à laquelle la Cellule migrants reçoit les saisies. Elle apparaît dans la lettre : vérifiez-la avant d'envoyer."
+    },
+    {
+      "id": "DEPOT_MODE",
+      "libelle_fr": "Comment la demande sera-t-elle déposée ?",
+      "type": "choix",
+      "requis": true,
+      "remarque": "Le courriel est le mode le plus simple et le plus rapide. La remise en personne ajoute au dos un cadre d'accusé de réception à faire viser par le service.",
+      "options": [
+        {
+          "valeur": "email",
+          "libelles": {
+            "fr": "Par courriel (recommandé)",
+            "ru": "По электронной почте (рекомендуется)",
+            "uk": "Електронною поштою (рекомендовано)",
+            "tr": "E-posta ile (önerilir)",
+            "en": "By email (recommended)",
+            "pt": "Por correio eletrónico (recomendado)",
+            "ps": "په برېښنیک لیک (سپارل شوی)",
+            "ka": "ელ. ფოსტით (რეკომენდებულია)",
+            "es": "Por correo electrónico (recomendado)",
+            "ar": "عن طريق البريد الإلكتروني (موصى به)",
+            "fa": "از طریق ایمیل (توصیه می‌شود)",
+            "hy": "Էլ. փոստով (խորհուրդվում է)",
+            "tg": "Бо почтаи электронӣ (тавсия медиҳад)",
+            "am": "በኢሜይል (የሚመከር)",
+            "ce": "Е-почта (гӀоцӀеку)",
+            "kk": "Электрондық поштамен (ұсынылады)"
+          }
+        },
+        {
+          "valeur": "personne",
+          "libelles": {
+            "fr": "En personne, au guichet du service",
+            "ru": "Лично, в приёмной службы",
+            "uk": "Особисто, у службі",
+            "tr": "Yerinde, servis veznesinde",
+            "en": "In person, at the service desk",
+            "pt": "Em mão, no balcão do serviço",
+            "ps": "په شخصي توګه، د ټولنې د پاتې په ځای کې",
+            "ka": "პირადად, სამსახურის მიღებაზე",
+            "es": "En persona, en la ventanilla del servicio",
+            "ar": "شخصيًا، عند مكتب الخدمة",
+            "fa": "حضوری، در باجهٔ خدمت",
+            "hy": "Անձական, ծառայության ստորանոցում",
+            "tg": "Шахсӣ, дар хизмати назардашӣ",
+            "am": "በድም ላይ፣ አገልግሎቱ ንጹህ በተገልጋይ በርቀት",
+            "ce": "ШахсӀа, къунал везана",
+            "kk": "Жеке, қызмет кеңесісте"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEPOT_LIEU",
+      "libelle_fr": "Service où la demande sera remise",
+      "type": "texte",
+      "requis": true,
+      "quand": "DEPOT_MODE=personne",
+      "remarque": "Indiquez le service et, si vous la connaissez, son adresse."
+    },
+    {
+      "id": "NOM",
+      "libelle_fr": "Nom",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "PRENOM",
+      "libelle_fr": "Prénom",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "ADRESSE",
+      "libelle_fr": "Adresse",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "CODE_POSTAL",
+      "libelle_fr": "Code postal",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "VILLE",
+      "libelle_fr": "Ville",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "EMAIL",
+      "libelle_fr": "Votre adresse email",
+      "type": "email",
+      "requis": true
+    },
+    {
+      "id": "TEL",
+      "libelle_fr": "Votre téléphone",
+      "type": "texte",
+      "requis": false
+    },
+    {
+      "id": "ENFANT_PRENOM",
+      "libelle_fr": "Prénom de l'enfant",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "ENFANT_NOM",
+      "libelle_fr": "Nom de l'enfant",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "LIEN_PARENTE",
+      "libelle_fr": "Votre lien avec l'enfant",
+      "type": "choix",
+      "requis": true,
+      "options": [
+        {
+          "valeur": "mere",
+          "libelles": {
+            "fr": "Mère",
+            "ru": "Мать",
+            "uk": "Мати",
+            "tr": "Anne",
+            "en": "Mother",
+            "pt": "Mãe",
+            "ps": "مور",
+            "ka": "დედა",
+            "es": "Madre",
+            "ar": "الأم",
+            "fa": "مادر",
+            "hy": "Մայր",
+            "tg": "Модар",
+            "am": "እናት",
+            "ce": "Ма",
+            "kk": "Ана"
+          },
+          "libelle_lettre": {
+            "fr": "mère",
+            "ru": "мать",
+            "uk": "мати",
+            "tr": "anne",
+            "en": "mother",
+            "pt": "mãe",
+            "ps": "مور",
+            "ka": "დედა",
+            "es": "madre",
+            "ar": "الأم",
+            "fa": "مادر",
+            "hy": "մայր",
+            "tg": "модар",
+            "am": "እናት",
+            "ce": "ма",
+            "kk": "ана"
+          }
+        },
+        {
+          "valeur": "pere",
+          "libelles": {
+            "fr": "Père",
+            "ru": "Отец",
+            "uk": "Батько",
+            "tr": "Baba",
+            "en": "Father",
+            "pt": "Pai",
+            "ps": "پلار",
+            "ka": "მამა",
+            "es": "Padre",
+            "ar": "الأب",
+            "fa": "پدر",
+            "hy": "Հայր",
+            "tg": "Подар",
+            "am": "አባት",
+            "ce": "Цуь",
+            "kk": "Әке"
+          },
+          "libelle_lettre": {
+            "fr": "père",
+            "ru": "отец",
+            "uk": "батько",
+            "tr": "baba",
+            "en": "father",
+            "pt": "pai",
+            "ps": "پلار",
+            "ka": "მამა",
+            "es": "padre",
+            "ar": "الأب",
+            "fa": "پدر",
+            "hy": "հայր",
+            "tg": "подар",
+            "am": "አባት",
+            "ce": "цуь",
+            "kk": "әке"
+          }
+        },
+        {
+          "valeur": "tutrice",
+          "libelles": {
+            "fr": "Tutrice",
+            "ru": "Опекунша",
+            "uk": "Опікунка",
+            "tr": "Vasi",
+            "en": "Legal guardian",
+            "pt": "Tutora",
+            "ps": "ډوله نگهدونکه",
+            "ka": "ქალი მოვლე",
+            "es": "Tutora",
+            "ar": "الوصية",
+            "fa": "قیم سرپرست",
+            "hy": "Օգներուհի",
+            "tg": "Парварандаи занин",
+            "am": "የአስማሽን በአስማሽኝ",
+            "ce": "ТӀаза йицӀе хьэ",
+            "kk": "Қорғаушы (әйел)"
+          },
+          "libelle_lettre": {
+            "fr": "tutrice",
+            "ru": "опекунша",
+            "uk": "опікунка",
+            "tr": "vasi",
+            "en": "legal guardian",
+            "pt": "tutora",
+            "ps": "ډوله نگهدونکه",
+            "ka": "ქალი მოვლე",
+            "es": "tutora",
+            "ar": "الوصية",
+            "fa": "قیم سرپرست",
+            "hy": "օգներուհի",
+            "tg": "парварандаи занин",
+            "am": "የአስማሽን በአስማሽኝ",
+            "ce": "тӀаза йицӀе хьэ",
+            "kk": "қорғаушы (әйел)"
+          }
+        },
+        {
+          "valeur": "tuteur",
+          "libelles": {
+            "fr": "Tuteur",
+            "ru": "Опекун",
+            "uk": "Опікун",
+            "tr": "Vasi",
+            "en": "Legal guardian",
+            "pt": "Tutor",
+            "ka": "მამული მოვლე",
+            "ps": "نگهدونکی",
+            "es": "Tutor",
+            "ar": "الوصي",
+            "fa": "قیم",
+            "hy": "Օգներ",
+            "tg": "Парварандаи мард",
+            "am": "የአስማሽን በአስማሽኝ",
+            "ce": "ТӀаза йицӀе",
+            "kk": "Қорғаушы (ер)"
+          },
+          "libelle_lettre": {
+            "fr": "tuteur",
+            "ru": "опекун",
+            "uk": "опікун",
+            "tr": "vasi",
+            "en": "legal guardian",
+            "pt": "tutor",
+            "ka": "მამული მოვლე",
+            "ps": "نگهدونکی",
+            "es": "tutor",
+            "ar": "الوصي",
+            "fa": "قیم",
+            "hy": "օգներ",
+            "tg": "парварандаи мард",
+            "am": "የአስማሽን በአስማሽኝ",
+            "ce": "тӀаза йицӀе",
+            "kk": "қорғаушы (ер)"
+          }
+        },
+        {
+          "valeur": "autre",
+          "libelles": {
+            "fr": "Autre personne proche",
+            "ru": "Иное лицо",
+            "uk": "Інша близька особа",
+            "tr": "Diğer yakın kişi",
+            "en": "Other relative",
+            "pt": "Outro familiar",
+            "ps": "نور نزدیک کس",
+            "ka": "სხვა ახლოს პირი",
+            "es": "Otro familiar",
+            "ar": "شخص آخر قريب",
+            "fa": "فرد دیگری از نزدیکان",
+            "hy": "Այլ մոտ անձ",
+            "tg": "Шахси дигар — як шахси наздик",
+            "am": "ሌላ ቅርበር ግንድ",
+            "ce": "Ӏакъ шахсӀа, шегӀа",
+            "kk": "Басқа жақын адам"
+          },
+          "libelle_lettre": {
+            "fr": "autre personne proche",
+            "ru": "иное лицо",
+            "uk": "інша близька особа",
+            "tr": "diğer yakın kişi",
+            "en": "other relative",
+            "pt": "outro familiar",
+            "ps": "نور نزدیک کس",
+            "ka": "სხვა ახლოს პირი",
+            "es": "otro familiar",
+            "ar": "شخص آخر قريب",
+            "fa": "فرد دیگری از نزدیکان",
+            "hy": "այլ մոտ անձ",
+            "tg": "шахси дигар — як шахси наздик",
+            "am": "ሌላ ቅርበር ግንድ",
+            "ce": "Ӏакъ шахсӀа, шегӀа",
+            "kk": "басқа жақын адам"
+          }
+        }
+      ]
+    },
+    {
+      "id": "MONTANT",
+      "libelle_fr": "Montant demandé (euros)",
+      "type": "texte",
+      "requis": true,
+      "remarque": "Barème du Règlement, p. 33 : 100 € pour un enfant, 200 € pour deux, 300 € pour trois, 400 € pour quatre, 500 € à partir de cinq."
+    },
+    {
+      "id": "MOIS",
+      "libelle_fr": "Mois concerné",
+      "type": "mois",
+      "requis": true
+    },
+    {
+      "id": "ANNEE",
+      "libelle_fr": "Année",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "BESOIN",
+      "libelle_fr": "Besoins couverts",
+      "type": "texte",
+      "requis": true,
+      "remarque": "À adapter à la situation de l'enfant."
+    },
+    {
+      "id": "REVENU",
+      "libelle_fr": "Ressources du foyer",
+      "type": "texte",
+      "requis": true,
+      "remarque": "Indiquez le montant mensuel total, ou « 0 € » si la famille n'a aucune ressource."
+    },
+    {
+      "id": "DROIT_TRAVAIL",
+      "libelle_fr": "Je ne dispose pas du droit de travailler",
+      "type": "booleen",
+      "requis": false
+    },
+    {
+      "id": "RESIDENT_ETRANGER",
+      "libelle_fr": "Je suis étranger résidant en France, sans condition de régularité de mon séjour",
+      "type": "booleen",
+      "requis": false,
+      "remarque": "Ajoute un paragraphe : le droit de l'enfant ne dépend pas du statut administratif du parent."
+    },
+    {
+      "id": "COMPTE",
+      "libelle_fr": "Je dispose d'un compte bancaire ou postal",
+      "type": "choix",
+      "requis": true,
+      "remarque": "Le Règlement réserve le versement par chèques d'accompagnement personnalisé aux personnes qui n'ont ni compte bancaire ni compte postal.",
+      "options": [
+        {
+          "valeur": "oui",
+          "libelles": {
+            "fr": "Oui, j'ai un compte bancaire ou postal",
+            "ru": "Да, у меня есть банковский или почтовый счёт",
+            "uk": "Так, у мене є банківський або поштовий рахунок",
+            "tr": "Evet, banka veya posta hesabım var",
+            "en": "Yes, I have a bank or postal account",
+            "pt": "Sim, tenho uma conta bancária ou postal",
+            "ka": "დიახ, მაქვს საბანკო ან საფოსტო ანგარიში",
+            "ps": "هو، زه بانکي یا پوڅتي حساب لرم",
+            "es": "Sí, tengo una cuenta bancaria o postal",
+            "ar": "نعم، لديّ حساب بنكي أو بريدي",
+            "fa": "بله، حساب بانکی یا پستی دارم",
+            "hy": "Այո, բանկային կամ փոստային հաշիվ ունեմ",
+            "tg": "Ҳа, ман ҳисоби бонкӣ ё почтаӣ дорам",
+            "am": "አዎ፣ የባንክ ወይም የፖስታ ሂሳብ አለኝ",
+            "ce": "Ой, санун банкӀа я пошта хьэсан акъе",
+            "kk": "Иә, банктік немесе пошталық шотым бар"
+          }
+        },
+        {
+          "valeur": "non",
+          "libelles": {
+            "fr": "Non, je n'ai ni compte bancaire ni compte postal",
+            "ru": "Нет, у меня нет ни банковского, ни почтового счёта",
+            "uk": "Ні, у мене немає ані банківського, ані поштового рахунку",
+            "tr": "Hayır, banka veya posta hesabım yok",
+            "en": "No, I have no bank or postal account",
+            "pt": "Não, não tenho conta bancária nem postal",
+            "ka": "არა, არც საბანკო, არც საფოსტო ანგარიში არ მაქვს",
+            "ps": "نه، زه نه بانکي حساب لرم او نه پوڅتي حساب",
+            "es": "No, no tengo cuenta bancaria ni postal",
+            "ar": "لا، ليس لديّ حساب بنكي ولا بريدي",
+            "fa": "خیر، حساب بانکی یا پستی ندارم",
+            "hy": "Ոչ, բանկային կամ փոստային հաշիվ չունեմ",
+            "tg": "Не, ман ҳисоби бонкӣ ва почтаӣ надорам",
+            "am": "አይደለም፣ የባንክ ወይም የፖስታ ሂሳብ የለልኝ",
+            "ce": "Ай, санун банкӀа я пошта хьэсан уьнш",
+            "kk": "Жоқ, банктік немесе пошталық шотым жоқ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PIECES_JOINTES",
+      "libelle_fr": "Des pièces sont jointes à la demande",
+      "type": "booleen",
+      "requis": false
+    },
+    {
+      "id": "PIECES",
+      "libelle_fr": "Pièces jointes (une par ligne)",
+      "type": "texte",
+      "requis": false,
+      "quand": "PIECES_JOINTES",
+      "multiligne": true
+    },
+    {
+      "id": "LIEU",
+      "libelle_fr": "Lieu",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "DATE",
+      "libelle_fr": "Date",
+      "type": "date",
+      "requis": true
+    }
+  ],
+  "blocs": {
+    "00-header": {
+      "titre": "En-tête",
+      "type": "header",
+      "quand": [],
+      "champs": [
+        "NOM",
+        "PRENOM",
+        "ADRESSE",
+        "CODE_POSTAL",
+        "VILLE",
+        "EMAIL",
+        "TEL",
+        "DEST_EMAIL",
+        "LIEU",
+        "DATE"
+      ]
+    },
+    "01-depot-email": {
+      "titre": "Mode de dépôt : par courriel",
+      "type": "procedure",
+      "quand": [
+        {
+          "champ": "DEPOT_MODE",
+          "op": "==",
+          "valeur": "email"
+        }
+      ],
+      "champs": [
+        "DEPOT_MODE",
+        "DEST_EMAIL"
+      ]
+    },
+    "02-depot-personnel": {
+      "titre": "Mode de dépôt : remise en personne",
+      "type": "procedure",
+      "quand": [
+        {
+          "champ": "DEPOT_MODE",
+          "op": "==",
+          "valeur": "personne"
+        }
+      ],
+      "champs": [
+        "DEPOT_MODE",
+        "DEPOT_LIEU"
+      ]
+    },
+    "03-objet": {
+      "titre": "Objet",
+      "type": "objet",
+      "quand": [],
+      "champs": [
+        "ENFANT_PRENOM",
+        "ENFANT_NOM",
+        "MONTANT",
+        "MOIS",
+        "ANNEE"
+      ]
+    },
+    "04-demandeur": {
+      "titre": "Qualité du demandeur",
+      "type": "situation",
+      "quand": [],
+      "champs": [
+        "NOM",
+        "PRENOM",
+        "LIEN_PARENTE",
+        "ENFANT_PRENOM",
+        "ENFANT_NOM",
+        "ADRESSE",
+        "CODE_POSTAL",
+        "VILLE",
+        "MONTANT",
+        "MOIS",
+        "ANNEE",
+        "BESOIN"
+      ]
+    },
+    "05-faits": {
+      "titre": "Ressources du foyer",
+      "type": "situation",
+      "quand": [],
+      "champs": [
+        "REVENU",
+        "DROIT_TRAVAIL"
+      ]
+    },
+    "06-statut-enfant": {
+      "titre": "Droit de l'enfant indépendant du statut des parents",
+      "type": "motif_juridique",
+      "quand": [
+        {
+          "champ": "RESIDENT_ETRANGER",
+          "op": "==",
+          "valeur": true
+        }
+      ],
+      "champs": [
+        "RESIDENT_ETRANGER"
+      ]
+    },
+    "07-base-juridique": {
+      "titre": "Base juridique de l'allocation mensuelle",
+      "type": "motif_juridique",
+      "quand": [],
+      "champs": []
+    },
+    "08-demande": {
+      "titre": "Les demandes, dans l'ordre imposé",
+      "type": "demande",
+      "quand": [],
+      "champs": [
+        "ENFANT_PRENOM",
+        "ENFANT_NOM",
+        "MONTANT",
+        "MOIS",
+        "ANNEE",
+        "COMPTE"
+      ]
+    },
+    "09-procedure": {
+      "titre": "Délai de traitement",
+      "type": "procedure",
+      "quand": [],
+      "champs": []
+    },
+    "10-pieces": {
+      "titre": "Pièces jointes",
+      "type": "pieces",
+      "quand": [
+        {
+          "champ": "PIECES_JOINTES",
+          "op": "==",
+          "valeur": true
+        }
+      ],
+      "champs": [
+        "PIECES_JOINTES",
+        "PIECES"
+      ]
+    },
+    "11-signature": {
+      "titre": "Signature",
+      "type": "signature",
+      "quand": [],
+      "champs": [
+        "NOM",
+        "PRENOM",
+        "LIEU",
+        "DATE"
+      ]
+    },
+    "12-cadre-service": {
+      "titre": "Cadre réservé au service et signature du demandeur",
+      "type": "signature",
+      "quand": [
+        {
+          "champ": "DEPOT_MODE",
+          "op": "==",
+          "valeur": "personne"
+        }
+      ],
+      "champs": [
+        "DEPOT_MODE"
+      ]
+    }
+  },
+  "valeurs_initiales": {
+    "DEST_EMAIL": "cellulemigrants49@maine-et-loire.fr",
+    "DEPOT_MODE": "email",
+    "DEPOT_LIEU": "Cellule migrants — Département de Maine-et-Loire",
+    "MONTANT": "100",
+    "BESOIN": "alimentation, hygiène, besoins scolaires",
+    "REVENU": "0 €"
+  },
+  "sujet": {
+    "fr": "Demande d'allocation mensuelle — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "ru": "Заявление на ежемесячную выплату — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "uk": "Заява на щомісячну виплату — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "tr": "Aylık ödeme talebi — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "en": "Request for a monthly allowance — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "pt": "Pedido de subsídio mensal — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "ps": "د میاشتیزې مرستې غوښتنه — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "ka": "მოთხარობა თვიური დახმარების შესახებ — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "es": "Solicitud de asignación mensual — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "ar": "طلب بدل شهري — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "fa": "درخواست کمک‌زندهٔ ماهانه — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "hy": "Ամսնական վճարի դիմում — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "tg": "Дархости кумаки моҳӯрӣ — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "am": "የወርስ ክፍያ ጥያቄ — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "ce": "Бутт-бутт хьалха йолу алламан дакъа — {{MONTANT}} € — {{MOIS}} бутт {{ANNEE}} сол а — {{ENFANT_PRENOM}} {{ENFANT_NOM}}",
+    "kk": "Айлық төлем сұрауы — {{MONTANT}} € — {{MOIS}} {{ANNEE}} — {{ENFANT_PRENOM}} {{ENFANT_NOM}}"
+  }
+}

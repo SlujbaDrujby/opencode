@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -11,8 +12,23 @@ import {
 import { getSessionUser } from "@/lib/session";
 import { formatDateTime } from "@/lib/format";
 import { NewTopicForm } from "@/components/forum/NewTopicForm";
+import { alternatesFor } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; category: string }>;
+}): Promise<Metadata> {
+  const { locale, category: categorySlug } = await params;
+  if (!(FORUM_CATEGORY_SLUGS as readonly string[]).includes(categorySlug)) return {};
+  const t = await getTranslations("forum");
+  return {
+    title: t(`categories.${categorySlug}.title`),
+    alternates: alternatesFor(locale, `/forum/c/${categorySlug}`),
+  };
+}
 
 export default async function CategoryPage({
   params,

@@ -283,6 +283,17 @@ export function DocShell({
   }, [collapsed, schedulePersist]);
 
   useEffect(() => {
+    const rawHash = window.location.hash;
+    if (rawHash) {
+      let hashId: string | null = null;
+      try {
+        hashId = decodeURIComponent(rawHash.slice(1)).trim() || null;
+      } catch {
+        hashId = rawHash.slice(1).trim() || null;
+      }
+      const validIds = new Set(all.map((n) => n.id));
+      if (hashId && validIds.has(hashId)) return;
+    }
     const raw = window.localStorage.getItem(docStateKey(slug));
     if (!raw) return;
     try {
@@ -303,13 +314,13 @@ export function DocShell({
           if (saved.boxScrolls && typeof saved.boxScrolls === "object") {
             restoreBoxesRef.current = saved.boxScrolls;
           }
-          setCollapsed(new Set(filtered));
+          queueMicrotask(() => setCollapsed(new Set(filtered)));
         }
       }
     } catch {
       // ignore corrupt state
     }
-  }, [slug, tree]);
+  }, [slug, tree, all]);
 
   useEffect(() => {
     if (!restorePendingRef.current) return;
@@ -403,6 +414,40 @@ export function DocShell({
     },
     [expandPath, scrollTo],
   );
+
+  useEffect(() => {
+    const resolveHash = (): string | null => {
+      const raw = window.location.hash;
+      if (!raw) return null;
+      let id: string;
+      try {
+        id = decodeURIComponent(raw.slice(1)).trim();
+      } catch {
+        id = raw.slice(1).trim();
+      }
+      if (!id) return null;
+      return all.some((n) => n.id === id) ? id : null;
+    };
+
+    const jumpById = (id: string) => {
+      expandPath(id);
+      setTimeout(() => scrollTo(id), 30);
+      setTimeout(() => scrollTo(id), 400);
+      setTimeout(() => scrollTo(id), 900);
+    };
+
+    const id = resolveHash();
+    if (id) {
+      queueMicrotask(() => jumpById(id));
+    }
+
+    const onHashChange = () => {
+      const next = resolveHash();
+      if (next) jumpById(next);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [all, expandPath, scrollTo]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -557,13 +602,13 @@ export function DocShell({
         </div>
       );
       return (
-        <section key={node.id} id={node.id} data-section className="scroll-mt-2">
+        <section key={node.id} id={node.id} data-section className={`scroll-mt-2 ${indent}`}>
           <h5 className={`mt-4 mb-1 border-s-2 ps-3 font-semibold text-zinc-900 dark:text-zinc-100 ${font} ${level.bar}`}>
             {node.title}
           </h5>
           {node.content && (
             <div
-              className={`max-h-[400px] overflow-y-auto rounded border ${DOC_CONTENT_BOX.frame} ${DOC_CONTENT_BOX.bg} p-[15px]`}
+              className={`ms-2 max-h-[400px] overflow-y-auto rounded border ${DOC_CONTENT_BOX.frame} ${DOC_CONTENT_BOX.bg} p-[15px]`}
               data-box-id={node.id}
               onScroll={(e) => {
                 boxScrollsRef.current[node.id] = e.currentTarget.scrollTop;
@@ -610,9 +655,9 @@ export function DocShell({
           }`}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className={`border-s-2 py-3 ps-5 ${level.bar}`}>
-              {node.content && (
-<div className={`rounded border ${DOC_CONTENT_BOX.frame} ${DOC_CONTENT_BOX.bg} prose prose-zinc dark:prose-invert max-h-[400px] max-w-none overflow-y-auto p-[15px] text-[15px] text-zinc-700 dark:text-zinc-300`} data-box-id={node.id} onScroll={(e) => {
+            <div className={`border-s-2 py-3 ${level.bar}`}>
+{node.content && (
+<div className={`ms-2 rounded border ${DOC_CONTENT_BOX.frame} ${DOC_CONTENT_BOX.bg} prose prose-zinc dark:prose-invert max-h-[400px] max-w-none overflow-y-auto p-[15px] text-[15px] text-zinc-700 dark:text-zinc-300`} data-box-id={node.id} onScroll={(e) => {
                   boxScrollsRef.current[node.id] = e.currentTarget.scrollTop;
                   schedulePersist(collapsed);
                 }}>

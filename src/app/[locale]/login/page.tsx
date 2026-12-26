@@ -1,8 +1,22 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { LoginForm } from "@/components/auth/LoginForm";
+import { alternatesFor } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Connexion — Enfance-Famille" };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations("auth");
+  return {
+    title: t("loginTitle"),
+    alternates: alternatesFor(locale, "/login"),
+  };
+}
 
 export default function LoginPage() {
   return (

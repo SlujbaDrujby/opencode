@@ -278,3 +278,175 @@ body.ef-edit [data-i18n]:hover {
   outline: 2px solid rgb(245 158 11 / 0.9);
   background: rgb(245 158 11 / 0.08);
 }
+
+input[type="range"].ef-tuner-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="range"].ef-tuner-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: currentColor;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].ef-tuner-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: currentColor;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].ef-tuner-range::-moz-range-track {
+  height: 8px;
+  background: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Lettre : rendu a l'ecran et rendu imprime                            */
+/* ------------------------------------------------------------------ */
+/* A l'ecran la lettre suit le theme du site (fond clair ou sombre) : */
+/* une couleur ecrite en dur rendrait le texte illisible des que la    */
+/* page est sombre. A l'impression, le papier reste blanc et l'encre   */
+/* noire, quels que soient le theme et les couleurs du systeme.        */
+
+/* Largeur fluide plafonnee au format A4 : quand la fenetre est assez large, */
+/* la lettre occupe la place disponible et aucune barre horizontale n'apparait ;*/
+/* des que la colonne devient plus etroite que 170mm, le cadre defile.       */
+.lettre-page {
+  --lettre-encre: var(--foreground);
+  --lettre-lien: #0369a1;
+
+  width: 100%;
+  max-width: 170mm;
+  margin: 0 auto;
+  font-family: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: var(--lettre-encre);
+  background: var(--background);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.lettre-page a {
+  color: var(--lettre-lien);
+  text-decoration: underline;
+}
+
+.lettre-page p {
+  margin: 0 0 0.55em;
+}
+
+.lettre-page ol,
+.lettre-page ul {
+  margin: 0 0 0.55em;
+  padding-left: 1.4em;
+}
+
+.lettre-page strong {
+  font-weight: 600;
+}
+
+/* Cadre d'accuse de reception : le service y appose la date et son visa. */
+.lettre-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 0.75em;
+  font-size: 0.95em;
+}
+
+.lettre-page th,
+.lettre-page td {
+  border: 1px solid currentColor;
+  padding: 0.3em 0.45em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lettre-page td {
+  height: 2.4em;
+}
+
+/* Sur fond sombre, un lien bleu sombre devient illisible. */
+@media (prefers-color-scheme: dark) {
+  .lettre-page {
+    --lettre-encre: #ededed;
+    --lettre-lien: #7dd3fc;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 2cm;
+  }
+
+  body {
+    overflow: visible !important;
+    height: auto !important;
+    background: #fff !important;
+  }
+
+  .lettre-impression-masquer,
+  header {
+    display: none !important;
+  }
+
+  /* L'apercu est fige a l'ecran ; sur papier il doit s'ecouler sur toute    */
+  /* la hauteur du document, sans contrainte ni zone de defilement.          */
+  .lettre-apercu {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Le cadre d'apercu a bord, fond et marge : sans ce reset il encadre la    */
+  /* feuille imprimee et decale le texte par rapport aux 2 cm de @page.       */
+  .lettre-cadre {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  main,
+  .page-defilement,
+  .lettre-page {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  /* Papier blanc, encre noire : impose, independamment du theme. */
+  .lettre-page {
+    --lettre-encre: #000;
+    --lettre-lien: #0369a1;
+
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .lettre-page a {
+    color: #0369a1 !important;
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "enabled": true,
+  "agent": "combo",
+  "first": "opencode/deepseek-v4.1-flash-free",
+  "models": {
+    "opencode/deepseek-v4.1-flash-free": {
+      "name": "DeepSeek V4.1 Flash 1214 Free",
+      "switchWindow": 150000,
+      "compactionWindow": null,
+      "next": "opencode/muse-ember-1.1-free",
+      "quotaFallback": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    "opencode/muse-ember-1.1-free": {
+      "name": "Muse Ember 1.1 Free",
+      "switchWindow": null,
+      "compactionWindow": null,
+      "next": null,
+      "quotaFallback": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "Compaction": {
+        "enabled": true,
+        "maxSize": 500000,
+        "minSize": 350000,
+        "next": "opencode/deepseek-v4.1-flash-free"
+      }
+    },
+    "nvidia/qwen/qwen4-35b-a3b": {
+      "name": "Qwen4 35B-A3B Nvidia",
+      "switchWindow": null,
+      "compactionWindow": null,
+      "next": null,
+      "Compaction": {
+        "enabled": true,
+        "minSize": 200000,
+        "maxSize": 200000,
+        "next": "opencode/deepseek-v4.1-flash-free",
+        "autoContinue": true
+      }
+    },
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "name": "Nemotron 3.5 Super VL 120B Nvidia",
+      "switchWindow": null,
+      "compactionWindow": null,
+      "next": null,
+      "quotaFallback": null,
+      "Compaction": {
+        "enabled": true,
+        "minSize": 350000,
+        "maxSize": null,
+        "next": "opencode/deepseek-v4.1-flash-free",
+        "autoContinue": true
+      }
+    }
+  },
+  "_comment": {
+    "about": "Справочник моделей из recent (C:\\Users\\Admin\\.local\\state\\opencode\\model.json, 20.12.2026, в том же порядке). Плагин этот ключ игнорирует.",
+    "usage": "Для first / next / Compaction.next копировать значение model целиком, включая :free, если оно есть. agent сравнивается без учёта регистра (ID агента = name: в combo.md).",
+    "recent": [
+      {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "name": "DeepSeek V4.1 Flash 1214 Free",
+        "contextWindow": 200000
+      },
+      {
+        "model": "nvidia/qwen/qwen4-35b-a3b",
+        "name": "Qwen4 35B-A3B",
+        "contextWindow": 1048576
+      },
+      {
+        "model": "opencode/muse-ember-1.1-free",
+        "name": "Muse Ember 1.1 Free",
+        "contextWindow": 1048576
+      },
+      {
+        "model": "nvidia/minimaxai/minimax-m3.1-flash",
+        "name": "MiniMax-M3.1-Flash",
+        "contextWindow": 262144
+      },
+      {
+        "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "name": "Nemotron 3 Ultra 550B A55B",
+        "contextWindow": 1000000
+      },
+      {
+        "model": "nvidia/thinkingmachines/inkling-2-mini",
+        "name": "Inkling 2 Mini",
+        "contextWindow": 1048576
+      },
+      {
+        "model": "nvidia/moonshotai/kimi-k3.1-pro",
+        "name": "Kimi K3.1 Pro",
+        "contextWindow": 1048576
+      },
+      {
+        "model": "sambanova/MiniMax-M3.1-Flash",
+        "name": "MiniMax-M3.1-Flash",
+        "contextWindow": 1048576
+      },
+      {
+        "model": "huggingface/meta-models/Muse-Spark-Open-816B-A42B",
+        "name": "Muse Spark Open",
+        "contextWindow": 1048576
+      },
+      {
+        "model": "openrouter/meta/muse-ember-1.1:free",
+        "name": "Muse Ember 1.1 (free)",
+        "contextWindow": 1048576
+      }
+    ]
+  }
+}

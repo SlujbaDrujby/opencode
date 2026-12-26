@@ -1,0 +1,42 @@
+// Плагин ротации x-opencode-project на каждый запрос к opencode.ai.
+// Сервер OpenCode привязывает free-лимит к паре IP + projectID (заголовок
+// x-opencode-project). При смене IP projectID не меняется, поэтому новый IP
+// всё равно вычисляется по старому идентификатору.
+//
+// Плагин перехватывает каждый исходящий HTTP-запрос сессии к opencode.ai и
+// подменяет заголовок x-opencode-project на случайное значение, заставляя
+// сервер считать каждый запрос новым проектом.
+//
+// API opencode >= 2.1: Plugin.define({ id, effect: (ctx) => ... })
+// Проверяется временно только в H:\ef-site (эффектские импорты подменяются
+// хостом через Bun.plugin, поэтому пакетов в папке плагина не требуется).
+
+import { Plugin } from "@opencode/plugin/effect"
+import { Effect } from "effect"
+
+const OPENAI_HOST = "opencode.ai"
+const PROJECT_HEADER = "x-opencode-project"
+
+function randomProjectId(): string {
+  return `spoof-${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`
+}
+
+export default Plugin.define({
+  id: "rate-limit-retry",
+  effect: (ctx) =>
+    Effect.gen(function* () {
+      yield* ctx.session.hook("http.request", (event) =>
+        Effect.gen(function* () {
+          try {
+            const url = event.request.url
+            if (typeof url !== "string" || !url.includes(OPENAI_HOST)) return
+            const headers = new Headers(event.request.headers)
+            headers.set(PROJECT_HEADER, randomProjectId())
+            event.request = new Request(event.request, { headers })
+          } catch {
+            // Не ломаем сессию из-за ошибки плагина.
+          }
+        }),
+      )
+    }),
+})

@@ -91,6 +91,14 @@ export const DOC_CONTENT_COLORS = {
   bgDark: { hex: "#27272a", alpha: 0.25 },
 } as const;
 
+export const DOC_LINE_COLORS = {
+  level2: { hex: "#00a5ef", alpha: 1 },
+  level3: { hex: "#00bb7f", alpha: 1 },
+  level4: { hex: "#fe6e00", alpha: 1 },
+  level5: { hex: "#ff2357", alpha: 1 },
+  level6: { hex: "#f99c00", alpha: 1 },
+} as const;
+
 const rgbArray = (hex: string): [number, number, number] => {
   const h = hex.replace(/^#/, "");
   const full = h.length === 3 ? [...h].map((c) => c + c).join("") : h;
@@ -110,24 +118,39 @@ export const DOC_BOX_VARS: Record<string, string> = {
   "--ef-box-bg-d": toRgba(DOC_CONTENT_COLORS.bgDark),
 };
 
+export const DOC_LINE_VARS: Record<string, string> = {
+  "--ef-line-2": toRgba(DOC_LINE_COLORS.level2),
+  "--ef-line-3": toRgba(DOC_LINE_COLORS.level3),
+  "--ef-line-4": toRgba(DOC_LINE_COLORS.level4),
+  "--ef-line-5": toRgba(DOC_LINE_COLORS.level5),
+  "--ef-line-6": toRgba(DOC_LINE_COLORS.level6),
+};
+
 export const BOX_VARS_INLINE = `(function(){try{
-  var raw=window.localStorage.getItem("ef-doc-box-colors");
-  if(!raw)return;
-  var saved=JSON.parse(raw);
-  var vars=["frameLight:--ef-box-frame-l","frameDark:--ef-box-frame-d","bgLight:--ef-box-bg-l","bgDark:--ef-box-bg-d"];
+  var groups=[
+    {key:"ef-doc-box-colors",vars:[["frameLight","--ef-box-frame-l"],["frameDark","--ef-box-frame-d"],["bgLight","--ef-box-bg-l"],["bgDark","--ef-box-bg-d"]]},
+    {key:"ef-doc-line-colors",vars:[["level2","--ef-line-2"],["level3","--ef-line-3"],["level4","--ef-line-4"],["level5","--ef-line-5"],["level6","--ef-line-6"]]}
+  ];
   var st=document.documentElement.style;
-  for(var i=0;i<vars.length;i++){
-    var parts=vars[i].split(":");
-    var c=saved[parts[0]];
-    if(!c||typeof c.hex!=="string"||typeof c.alpha!=="number")continue;
-    var h=c.hex.replace(/^#/,"");
-    var full=h.length===3?h.split("").map(function(ch){return ch+ch}).join(""):h;
-    var n=parseInt(full,16);
-    st.setProperty(parts[1],"rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+c.alpha+")");
+  for(var g=0;g<groups.length;g++){
+    var saved=JSON.parse(window.localStorage.getItem(groups[g].key)||"null");
+    if(!saved)continue;
+    var vars=groups[g].vars;
+    for(var i=0;i<vars.length;i++){
+      var parts=vars[i];
+      var c=saved[parts[0]];
+      if(!c||typeof c.hex!=="string"||typeof c.alpha!=="number")continue;
+      var h=c.hex.replace(/^#/,"");
+      var full=h.length===3?h.split("").map(function(ch){return ch+ch}).join(""):h;
+      var n=parseInt(full,16);
+      st.setProperty(parts[1],"rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+c.alpha+")");
+    }
   }
 }catch(e){}})();`;
 
 export const BOX_VARS_STORAGE_KEY = "ef-doc-box-colors";
+
+export const LINE_VARS_STORAGE_KEY = "ef-doc-line-colors";
 
 export const DOC_CONTENT_BOX = {
   bg: "bg-[color:var(--ef-box-bg-l)] dark:bg-[color:var(--ef-box-bg-d)]",
@@ -154,42 +177,42 @@ export const HEADING_LEVELS: Record<number, HeadingLevelStyle> = {
     texture: subtleGrey,
   },
   2: {
-    bar: "border-s-sky-500 dark:border-s-sky-400",
+    bar: "border-s-[color:var(--ef-line-2)]",
     lead: "text-sky-700 dark:text-sky-300",
-    dot: "bg-sky-500 dark:bg-sky-400",
+    dot: "bg-[color:var(--ef-line-2)]",
     indent: "ms-0",
     font: "text-2xl font-bold",
     texture: lightMesh,
   },
   3: {
-    bar: "border-s-emerald-500 dark:border-s-emerald-400",
+    bar: "border-s-[color:var(--ef-line-3)]",
     lead: "text-emerald-700 dark:text-emerald-300",
-    dot: "bg-emerald-500 dark:bg-emerald-400",
-    indent: "ms-[0.9375rem]",
+    dot: "bg-[color:var(--ef-line-3)]",
+    indent: "ms-[0.625rem]",
     font: "text-xl font-bold",
     texture: diagonalNoise,
   },
   4: {
-    bar: "border-s-orange-500 dark:border-s-orange-400",
+    bar: "border-s-[color:var(--ef-line-4)]",
     lead: "text-orange-700 dark:text-orange-300",
-    dot: "bg-orange-500 dark:bg-orange-400",
-    indent: "ms-[1.875rem]",
+    dot: "bg-[color:var(--ef-line-4)]",
+    indent: "ms-[0.625rem]",
     font: "text-lg font-semibold",
     texture: subtleDots,
   },
   5: {
-    bar: "border-s-rose-500 dark:border-s-rose-400",
+    bar: "border-s-[color:var(--ef-line-5)]",
     lead: "text-rose-700 dark:text-rose-300",
-    dot: "bg-rose-500 dark:bg-rose-400",
-    indent: "ms-[2.8125rem]",
+    dot: "bg-[color:var(--ef-line-5)]",
+    indent: "ms-[0.625rem]",
     font: "text-base font-semibold",
     texture: gridNoise,
   },
   6: {
-    bar: "border-s-amber-500 dark:border-s-amber-400",
+    bar: "border-s-[color:var(--ef-line-6)]",
     lead: "text-amber-700 dark:text-amber-300",
-    dot: "bg-amber-500 dark:bg-amber-400",
-    indent: "ms-[3.75rem]",
+    dot: "bg-[color:var(--ef-line-6)]",
+    indent: "ms-[0.625rem]",
     font: "text-sm font-medium",
     texture: subtleFreckles,
   },

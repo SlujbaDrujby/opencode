@@ -2,20 +2,20 @@ import { defineRouting } from "next-intl/routing";
 
 export const locales = [
   "fr",
-  "ru",
+  "en",
+  "es",
   "uk",
   "ar",
   "fa",
   "ps",
-  "tg",
-  "am",
-  "en",
   "tr",
   "ka",
+  "ru",
   "hy",
-  "kk",
+  "tg",
+  "am",
   "ce",
-  "es",
+  "kk",
   "pt",
 ] as const;
 

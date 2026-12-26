@@ -20,12 +20,18 @@ export async function Header() {
             </span>
             <span className="hidden sm:inline">Enfance-Famille</span>
           </Link>
-          <nav>
+          <nav className="flex items-center gap-5">
             <Link
               href="/forum"
               className="text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
             >
               <Tx k="nav.forum">{t("forum")}</Tx>
+            </Link>
+            <Link
+              href="/forms"
+              className="text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              <Tx k="nav.forms">{t("forms")}</Tx>
             </Link>
           </nav>
         </div>

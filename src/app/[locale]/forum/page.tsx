@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getForumCategoryStats } from "@/lib/forum";
+import { alternatesFor } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations("forum");
+  return {
+    title: t("title"),
+    alternates: alternatesFor(locale, "/forum"),
+  };
+}
 
 const CATEGORY_ICONS: Record<string, string> = {
   help: "M12 2a7 7 0 0 0-7 7c0 3.5 2.6 5.5 4 7 .8.8 1 1.6 1 3h4c0-1.4.2-2.2 1-3 1.4-1.5 4-3.5 4-7a7 7 0 0 0-7-7Zm-2 20h4",

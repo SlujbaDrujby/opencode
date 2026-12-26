@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -12,8 +13,30 @@ import { getSessionUser } from "@/lib/session";
 import { formatDateTime } from "@/lib/format";
 import { PostMarkdown } from "@/components/forum/PostMarkdown";
 import { ReplyForm } from "@/components/forum/ReplyForm";
+import { alternatesFor } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
+  const { locale, id } = await params;
+  const thread = await getThreadById(id);
+  if (!thread) return {};
+  const title = await resolveThreadTitle(
+    thread.id,
+    thread.title,
+    thread.lang as Locale,
+    locale as Locale,
+  );
+  return {
+    title: title.text,
+    robots: { index: false, follow: true },
+    alternates: alternatesFor(locale, `/forum/t/${id}`),
+  };
+}
 
 const AVATAR_COLORS = [
   "bg-sky-500",

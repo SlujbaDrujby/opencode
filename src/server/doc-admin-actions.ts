@@ -129,6 +129,11 @@ export type DocBoxColorsInput = Record<
   { hex: string; alpha: number }
 >;
 
+export type LineColorsInput = Record<
+  "level2" | "level3" | "level4" | "level5" | "level6",
+  { hex: string; alpha: number }
+>;
+
 export async function saveColorDefaults(
   colors: DocBoxColorsInput,
 ): Promise<{ ok: boolean; error?: string }> {
@@ -158,6 +163,45 @@ export async function saveColorDefaults(
       (k) => `  ${k}: { hex: "${colors[k].hex}", alpha: ${colors[k].alpha} },`,
     ).join("\n");
     const next = `export const DOC_CONTENT_COLORS = {\n${lines}\n} as const;`;
+    writeFileSync(file, src.replace(blockPattern, next), "utf8");
+  } catch {
+    return { ok: false, error: "write_failed" };
+  }
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function saveLineColorDefaults(
+  colors: LineColorsInput,
+): Promise<{ ok: boolean; error?: string }> {
+  await requireAdmin();
+
+  const KEYS: Array<keyof LineColorsInput> = [
+    "level2",
+    "level3",
+    "level4",
+    "level5",
+    "level6",
+  ];
+  for (const k of KEYS) {
+    const c = colors[k];
+    if (!c || typeof c.alpha !== "number" || !/^#[0-9a-f]{3}$|^#[0-9a-f]{6}$/i.test(c.hex)) {
+      return { ok: false, error: "bad_color" };
+    }
+  }
+
+  const file = join(process.cwd(), "src", "lib", "site-config.ts");
+  try {
+    const src = readFileSync(file, "utf8");
+    const blockPattern = /export const DOC_LINE_COLORS = \{[\s\S]*?\} as const;/;
+    if (!blockPattern.test(src)) {
+      return { ok: false, error: "not_found" };
+    }
+    const lines = KEYS.map(
+      (k) => `  ${k}: { hex: "${colors[k].hex}", alpha: ${colors[k].alpha} },`,
+    ).join("\n");
+    const next = `export const DOC_LINE_COLORS = {\n${lines}\n} as const;`;
     writeFileSync(file, src.replace(blockPattern, next), "utf8");
   } catch {
     return { ok: false, error: "write_failed" };

@@ -10,6 +10,12 @@ export const auth = betterAuth({
     provider: "pg",
     schema,
   }),
+  trustedOrigins: [
+    "http://localhost:3000",
+    "http://89.168.57.4",
+    "https://enfance-famille-49.kdns.fr",
+    "http://enfance-famille-49.kdns.fr",
+  ],
   user: {
     additionalFields: {
       role: {

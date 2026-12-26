@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { getSessionUser } from "@/lib/session";
@@ -8,6 +9,10 @@ import { readDocFile } from "@/lib/document-file";
 import { readTranslationFile } from "@/lib/translation-file";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const DOC_SLUG = "dep49-rdef-2025";
 

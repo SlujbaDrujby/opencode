@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "perimetre": "Maine-et-Loire (49) uniquement",
+  "departement": {
+    "code": "49",
+    "nom": "Maine-et-Loire",
+    "site_officiel": "https://www.maine-et-loire.fr/",
+    "telephone_general": "02 41 21 51 00",
+    "email_general": "",
+    "adresse_siege": "CS 94104, 49941 Angers Cedex 9"
+  },
+
+  "note_organisationnelle": "La Cellule migrants est un service du Departement d'Accueil des Demandeurs d'Asile (ADDA) : elle instruit les saisies des personnes concernees par l'asile et la protection de l'enfance, quelle que soit la Maison du Departement du domicile. Saisine par courriel.",
+
+  "cle_selection": "Le destinataire est unique : la Cellule migrants du Departement. L'adresse reste modifiable dans le formulaire, parce que l'organisation interne du Departement evolve et qu'aucune adresse n'est devinee.",
+
+  "services": [
+    {
+      "id": "cellule-migrants",
+      "nom": "Cellule migrants — Departement de Maine-et-Loire",
+      "commune": "Angers",
+      "adresse": "",
+      "cp_ville": "",
+      "telephone": "02 41 21 51 00",
+      "email": "cellulemigrants49@maine-et-loire.fr",
+      "email_statut": "verifie",
+      "email_source": "Adresse a laquelle la Cellule migrants a recu la demande du 10.11.2026 (allocation mensuelle, RDEF 2025). A reconfirmer sur la page officielle du Departement avant tout envoi massif.",
+      "page_officielle": "https://www.maine-et-loire.fr/",
+      "remarque": "La Cellule migrants instruit les saisies des personnes concernees par l'asile. Le Règlement prevoit par ailleurs que la demande d'aide financiere est formulee aupres d'un travailleur social, en principe celui de la Maison du Departement du domicile (RDEF, p. 33, « 1- Depot et instruction de la demande ») : le choix du canal de saisine appartient a l'usager (art. L. 112-8 CRPA).",
+      "verifie_le": "2026-11-10"
+    }
+  ],
+
+  "regles": [
+    "Aucune adresse electronique n'est devinee : un champ vide reste vide.",
+    "L'adresse du destinataire est reprise telle quelle dans la lettre et dans le lien d'envoi ; l'usager peut la corriger avant l'envoi.",
+    "Le telephone 02 41 21 51 00 est l'accueil general du Departement : il ne remplace pas l'adresse electronique.",
+    "Le mode de depot par courriel est le mode par defaut ; il est reconnu par l'art. L. 112-8 CRPA."
+  ]
+}

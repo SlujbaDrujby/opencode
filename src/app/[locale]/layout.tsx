@@ -13,7 +13,8 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { isRtl } from "@/i18n/routing";
 import type { CSSProperties } from "react";
-import { FONT_VARS, DOC_BOX_VARS, BOX_VARS_INLINE } from "@/lib/site-config";
+import { FONT_VARS, DOC_BOX_VARS, DOC_LINE_VARS, BOX_VARS_INLINE } from "@/lib/site-config";
+import { SITE_URL, alternatesFor, localizedUrl, ogLocale } from "@/lib/seo";
 import { ColorTuner } from "@/components/ColorTuner";
 import { Header } from "@/components/Header";
 import { getSessionUser } from "@/lib/session";
@@ -62,9 +63,39 @@ export async function generateMetadata({
     await import(`../../messages/${locale}.json`)
   ).default;
 
+  const siteTitle = messages.meta?.title ?? "Enfance-Famille";
+  const description = messages.meta?.description;
+
   return {
-    title: messages.meta?.title ?? "Enfance-Famille",
-    description: messages.meta?.description,
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: siteTitle,
+      template: `%s — ${siteTitle}`,
+    },
+    description,
+    alternates: alternatesFor(locale),
+    openGraph: {
+      siteName: "Enfance-Famille 49",
+      title: siteTitle,
+      description,
+      url: localizedUrl(locale),
+      locale: ogLocale(locale),
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteTitle,
+      description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+      },
+    },
   };
 }
 
@@ -108,7 +139,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       lang={locale}
       dir={isRtl[locale as keyof typeof isRtl] ? "rtl" : "ltr"}
-      style={{ ...FONT_VARS, ...DOC_BOX_VARS } as CSSProperties}
+      style={{ ...FONT_VARS, ...DOC_BOX_VARS, ...DOC_LINE_VARS } as CSSProperties}
       className={`${notoSans.variable} ${notoSansArabic.variable} ${notoSansEthiopic.variable} ${notoSansGeorgian.variable} ${notoSansArmenian.variable} h-full antialiased`}
     >
       <head>

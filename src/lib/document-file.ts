@@ -3,6 +3,10 @@ import { join } from "node:path";
 
 const DOCUMENTS_DIR = "data/documents";
 
+export const DOC_TITLES: Record<string, string> = {
+  "dep49-rdef-2025": "Règlement départemental Enfance-Famille 2025",
+};
+
 export type DocFile = {
   slug: string;
   contentMd: string;
